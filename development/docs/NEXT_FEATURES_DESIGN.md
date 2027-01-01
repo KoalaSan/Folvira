@@ -1,3 +1,5 @@
+> **Referencia histórica de Findex (base 23262a5).** No define la identidad, el esquema de firma, el actualizador ni el diseño actual de Folvira. Consulta [documentación vigente](../../README.md#documentación).
+
 # Findex: Next Features Design
 
 Status: design only. Nothing here is implemented yet. Source of truth for the 12 "Next ideas" in

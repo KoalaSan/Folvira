@@ -1,3 +1,5 @@
+> **Referencia histórica de Findex (base 23262a5).** No define la identidad, el esquema de firma, el actualizador ni el diseño actual de Folvira. Consulta [documentación vigente](../../README.md#documentación).
+
 # Findex Design System
 
 Material 3 Expressive on Jetpack Compose. Source of truth for every visual decision.

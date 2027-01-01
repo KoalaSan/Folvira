@@ -1,65 +1,134 @@
 name: Folvira signed release
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the verified signed APK as a GitHub Release?"
+        type: boolean
+        default: false
+        required: true
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: folvira-release
   cancel-in-progress: false
+
 jobs:
-  release:
+  build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - name: Install Android SDK
-        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Configure Folvira release signing
+      - name: Install Android SDK
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0' 'build-tools;37.0.0'
+      - name: Build with persistent Folvira signing identity
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          FOLVIRA_SIGNER_SHA256: ${{ vars.FOLVIRA_SIGNER_SHA256 }}
         run: |
           set -euo pipefail
-          for val in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
-            test -n "${!val}" || { echo "::error::Missing required signing secret $val"; exit 1; }
-          done
-          keystore="$RUNNER_TEMP/folvira.keystore"
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+          test -n "$KEYSTORE_BASE64" || { echo "::error::Folvira persistent signing key has not been configured"; exit 1; }
+          keystore="$(mktemp "$RUNNER_TEMP/folvira-key-XXXXXX")"
           chmod 600 "$keystore"
-          keytool -list -keystore "$keystore" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-          {
-            echo "ANDROID_KEYSTORE_FILE=$keystore"
-            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
-            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
-            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
-          } >> "$GITHUB_ENV"
-      - name: Test and build APK
-        run: ./gradlew :core:testDebugUnitTest :ui:testDebugUnitTest :app:assembleRelease
-      - name: Verify and publish signed release
+          trap 'rm -f -- "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+          export ANDROID_KEYSTORE_FILE="$keystore"
+          unset KEYSTORE_BASE64
+          bash build-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Folvira-signed-${{ github.run_id }}
+          path: |
+            dist/Folvira-*.apk
+            dist/update.json
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: inputs.publish && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android verification tools
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install 'build-tools;37.0.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Folvira-signed-${{ github.run_id }}
+          path: dist
+      - name: Verify artifact and release history, then publish
         env:
           GH_TOKEN: ${{ github.token }}
+          FOLVIRA_SIGNER_SHA256: ${{ vars.FOLVIRA_SIGNER_SHA256 }}
         run: |
           set -euo pipefail
           version="$(sed -n 's/^version=//p' version.properties)"
           code="$(sed -n 's/^build=//p' version.properties)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta)\.[0-9]+)?$ ]]
-          [[ "$code" =~ ^[0-9]+$ ]]
-          source=app/build/outputs/apk/release/app-release.apk
           tools="$ANDROID_HOME/build-tools/37.0.0"
-          "$tools/apksigner" verify --print-certs "$source"
-          "$tools/aapt" dump badging "$source" | grep -F "package: name='es.koalasan.folvira' versionCode='$code' versionName='$version'"
           asset="Folvira-$version.apk"
-          cp "$source" "$asset"
-          sha256sum "$asset" > SHA256SUMS.txt
-          digest="$(sha256sum "$asset" | cut -d' ' -f1)"
-          jq -n --arg packageName "es.koalasan.folvira" --arg versionName "$version" --argjson versionCode "$code" --arg apkName "$asset" --arg sha256 "$digest" '{packageName:$packageName,versionCode:$versionCode,versionName:$versionName,apkName:$apkName,sha256:$sha256}' > update.json
+          python3 scripts/verify-release.py --apk "dist/$asset" --expected-cert "$FOLVIRA_SIGNER_SHA256" --version-name "$version" --version-code "$code" --apksigner "$tools/apksigner" --aapt "$tools/aapt2" --check-metadata
+
+          # Do not silently overwrite releases, downgrade, or change the signing identity.
+          # Compare every existing Folvira release with its update manifest, then verify the highest version's APK.
+          history="$(mktemp -d "$RUNNER_TEMP/folvira-history-XXXXXX")"
+          trap 'rm -rf -- "$history"' EXIT
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s 'add // []' > "$history/releases.json"
+          jq -e --arg tag "v$version" 'all(.[]; .tag_name != $tag)' "$history/releases.json" >/dev/null || { echo "::error::Release tag already exists; choose a new version"; exit 1; }
+          jq -r '.[] | select(.draft == false) | select(any(.assets[]?; .name | startswith("Folvira-") and endswith(".apk"))) | .tag_name' "$history/releases.json" > "$history/tags"
+          highest=0
+          previous=""
+          previous_versions=()
+          while IFS= read -r tag; do
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta)\.[0-9]+)?$ ]] || { echo "::error::Unexpected previous Folvira release tag"; exit 1; }
+            mkdir -p "$history/$tag"
+            gh release download "$tag" --pattern update.json --dir "$history/$tag"
+            old="$history/$tag/update.json"
+            jq -e --arg tag "$tag" '.packageName == "es.koalasan.folvira" and ("v" + .versionName) == $tag and (.versionCode | type == "number" and . > 0) and .apkName == ("Folvira-" + .versionName + ".apk") and (.sha256 | test("^[0-9a-f]{64}$"))' "$old" >/dev/null
+            previous_versions+=("$(jq -r '.versionName' "$old")")
+            old_code="$(jq -er '.versionCode | select(. == floor)' "$old")"
+            (( code > old_code )) || { echo "::error::New release must have a higher version code"; exit 1; }
+            if (( old_code > highest )); then highest="$old_code"; previous="$tag"; fi
+          done < "$history/tags"
+          python3 - "$version" "${previous_versions[@]}" <<'PY'
+          import re, sys
+          def key(text):
+              match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta)\.(\d+))?", text)
+              if not match:
+                  raise SystemExit("Unrecognized release version")
+              major, minor, patch, stage, number = match.groups()
+              return int(major), int(minor), int(patch), {"alpha": 0, "beta": 1, None: 2}[stage], int(number or 0)
+          if any(key(sys.argv[1]) <= key(old) for old in sys.argv[2:]):
+              raise SystemExit("New release versionName must be newer than every existing Folvira release")
+          PY
+          if [[ -n "$previous" ]]; then
+            old="$history/$previous/update.json"
+            previous_asset="$(jq -r '.apkName' "$old")"
+            gh release download "$previous" --pattern "$previous_asset" --dir "$history/$previous"
+            previous_digest="$(sha256sum "$history/$previous/$previous_asset" | cut -d' ' -f1)"
+            [[ "$previous_digest" == "$(jq -r '.sha256' "$old")" ]] || { echo "::error::Previous APK digest mismatch"; exit 1; }
+            python3 scripts/verify-release.py --apk "$history/$previous/$previous_asset" --expected-cert "$FOLVIRA_SIGNER_SHA256" --version-name "$(jq -r '.versionName' "$old")" --version-code "$highest" --apksigner "$tools/apksigner" --aapt "$tools/aapt2"
+          fi
           flags=()
           [[ "$version" == *-* ]] && flags+=(--prerelease) || true
-          gh release create "v$version" "$asset" SHA256SUMS.txt update.json --title "Folvira $version" --notes "Folvira signed APK $version (build $code)" --target "$GITHUB_SHA" "${flags[@]}"
+          gh release create "v$version" "dist/$asset" dist/update.json dist/SHA256SUMS.txt --title "Folvira $version" --notes "Folvira production APK, version $version (build $code)." --target "$GITHUB_SHA" "${flags[@]}"

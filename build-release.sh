@@ -1,51 +1,33 @@
 #!/usr/bin/env bash
+# Builds a signed Folvira APK from a persistent, explicitly provisioned key.
+# Does not publish or create credentials.
 set -euo pipefail
 
-# Findex Release Build Script
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+cd "$(dirname "${BASH_SOURCE[0]}")"
+for var in ANDROID_KEYSTORE_FILE ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD FOLVIRA_SIGNER_SHA256; do
+    [[ -n "${!var:-}" ]] || { echo "Missing required signing configuration: $var" >&2; exit 1; }
+done
+[[ -f "$ANDROID_KEYSTORE_FILE" ]] || { echo "Configured keystore unavailable" >&2; exit 1; }
+[[ "$FOLVIRA_SIGNER_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Invalid expected SHA-256 certificate fingerprint" >&2; exit 1; }
+SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+[[ -n "$SDK" ]] || { echo "Set ANDROID_HOME or ANDROID_SDK_ROOT" >&2; exit 1; }
+APKSIGNER="$SDK/build-tools/37.0.0/apksigner"
+AAPT="$SDK/build-tools/37.0.0/aapt2"
+test -x "$APKSIGNER" && test -x "$AAPT"
+keytool -list -keystore "$ANDROID_KEYSTORE_FILE" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" >/dev/null
 
-echo "=== Findex Release APK Builder ==="
+# Real project tests, not only the app module (which currently has no unit-test sources).
+bash gradlew --no-daemon :core:testDebugUnitTest :ui:testDebugUnitTest :app:assembleRelease
 
-# Key configuration
-export ANDROID_KEYSTORE_FILE="${ANDROID_KEYSTORE_FILE:-$HOME/Keys/aiyu-soft-android-keys.jsk}"
-export ANDROID_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD:-akaAiyu@03}"
-export ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS:-findex}"
-export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-akaAiyu@03}"
+apk=app/build/outputs/apk/release/app-release.apk
+test -f "$apk"
+version="$(sed -n 's/^version=//p' version.properties)"
+code="$(sed -n 's/^build=//p' version.properties)"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta)\.[0-9]+)?$ ]]
+[[ "$code" =~ ^[1-9][0-9]*$ ]]
 
-if [ ! -f "$ANDROID_KEYSTORE_FILE" ]; then
-    echo "ERROR: Keystore file not found at: $ANDROID_KEYSTORE_FILE"
-    exit 1
-fi
-
-echo "Using Keystore: $ANDROID_KEYSTORE_FILE"
-echo "Using Key Alias: $ANDROID_KEY_ALIAS"
-echo "Minify (R8): Enabled"
-echo "Resource Shrinking: Enabled"
-echo ""
-
-echo "--> Building release APK..."
-./gradlew :app:assembleRelease
-
-APK_PATH="$SCRIPT_DIR/app/build/outputs/apk/release/app-release.apk"
-
-if [ -f "$APK_PATH" ]; then
-    echo ""
-    echo "=== Release APK Built Successfully! ==="
-    echo "File: $APK_PATH"
-    echo "Size: $(du -h "$APK_PATH" | cut -f1)"
-    echo "SHA-256: $(sha256sum "$APK_PATH" | cut -d' ' -f1)"
-    echo ""
-
-    # Optional signature check if apksigner exists in SDK
-    APKSIGNER=$(find "${ANDROID_HOME:-$HOME/Android/Sdk}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)
-    if [ -n "$APKSIGNER" ] && [ -x "$APKSIGNER" ]; then
-        echo "--> Verifying signature with apksigner..."
-        "$APKSIGNER" verify --verbose "$APK_PATH" || true
-    fi
-    echo ""
-    echo "Ready for installation or distribution."
-else
-    echo "ERROR: Release APK not found at expected location: $APK_PATH"
-    exit 1
-fi
+mkdir -p dist
+asset="Folvira-$version.apk"
+cp "$apk" "dist/$asset"
+python3 scripts/verify-release.py --apk "dist/$asset" --expected-cert "$FOLVIRA_SIGNER_SHA256" --version-name "$version" --version-code "$code" --apksigner "$APKSIGNER" --aapt "$AAPT" --write-metadata
+echo "Verified signed artifact: dist/$asset. Publication requires an explicit action."

@@ -20,10 +20,10 @@ local.properties
 .DS_Store
 Thumbs.db
 
-# Firebase connect file; CI writes it from the GOOGLE_SERVICES_JSON secret
+# Legacy service configuration files (never commit)
 google-services.json
 
-# Dwell connect file (server address and app key); CI writes it from the DWELL_SERVICES_JSON secret
+# Legacy upstream feedback configuration (never commit)
 dwell-services.json
 
 # Release signing
@@ -33,3 +33,11 @@ keystore.properties
 
 # Release build outputs
 /app/release/
+
+# Independent release/test output
+/dist/
+/reports/
+.env
+*.p12
+__pycache__/
+*.pyc

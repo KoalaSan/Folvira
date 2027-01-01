@@ -21,7 +21,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p reports
-          bash gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee reports/build.log
+          bash gradlew --no-daemon :core:testDebugUnitTest :ui:testDebugUnitTest :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee reports/build.log
       - name: Verificar paquete y firma de prueba
         run: |
           set -euo pipefail
@@ -39,6 +39,10 @@ jobs:
           name: Folvira-diagnostico-${{ github.run_id }}
           path: |
             reports/
+            core/build/reports/tests/
+            core/build/test-results/
+            ui/build/reports/tests/
+            ui/build/test-results/
             app/build/reports/tests/
             app/build/test-results/
           retention-days: 14

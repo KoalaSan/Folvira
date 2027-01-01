@@ -32,7 +32,7 @@ android {
         applicationId = "es.koalasan.folvira"
         minSdk = 26
         targetSdk = 35
-        // Written by scripts/set-version.mjs in the release PR.
+        // Independent Folvira version, maintained in version.properties.
         val version = Properties().apply { rootProject.file("version.properties").inputStream().use(::load) }
         versionCode = version.getProperty("build").toInt()
         versionName = version.getProperty("version")

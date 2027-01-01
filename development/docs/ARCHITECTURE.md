@@ -1,3 +1,5 @@
+> **Referencia histórica de Findex (base 23262a5).** No define la identidad, el esquema de firma, el actualizador ni el diseño actual de Folvira. Consulta [documentación vigente](../../README.md#documentación).
+
 # Findex Architecture
 
 Findex is a native Android file explorer built with Kotlin, Jetpack Compose, Material 3 Expressive design, and Hilt. It is designed to support rich file operations, storage analytics, clean-up tools (including WhatsApp media cleanup), multi-format archive creation and extraction (7z, RAR, ZIP), multitasking tabs, and network storage (e.g. Windows SMB).

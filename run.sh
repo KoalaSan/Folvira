@@ -2,14 +2,14 @@
 set -e
 
 # ==============================================================================
-# Findex - Android Build & Emulator Runner
+# Folvira - Android Build & Emulator Runner
 # Works standalone without Android Studio installed.
 # ==============================================================================
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
-PACKAGE_NAME="com.aiyu.findex.debug"
+PACKAGE_NAME="es.koalasan.folvira.debug"
 ACTIVITY_NAME="com.aiyu.findex.MainActivity"
 
 LOGS=0
@@ -66,14 +66,12 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-echo "🚀 [Findex] Preparing environment..."
+echo "🚀 [Folvira] Preparing environment..."
 
 # 1. Resolve Android SDK
 if [ -z "$ANDROID_HOME" ]; then
     if [ -d "$HOME/Android/Sdk" ]; then
         export ANDROID_HOME="$HOME/Android/Sdk"
-    elif [ -d "/home/aiyu/Android/Sdk" ]; then
-        export ANDROID_HOME="/home/aiyu/Android/Sdk"
     fi
 fi
 
@@ -114,9 +112,9 @@ if [ "$DEVICE_COUNT" -eq 0 ]; then
     fi
 
     echo "📱 Launching emulator AVD: '$TARGET_AVD' in background..."
-    nohup emulator -avd "$TARGET_AVD" -netdelay none -netspeed full > /tmp/findex_emulator.log 2>&1 &
+    nohup emulator -avd "$TARGET_AVD" -netdelay none -netspeed full > /tmp/folvira_emulator.log 2>&1 &
     EMULATOR_PID=$!
-    echo "   Emulator started (PID: $EMULATOR_PID, log: /tmp/findex_emulator.log)"
+    echo "   Emulator started (PID: $EMULATOR_PID, log: /tmp/folvira_emulator.log)"
 
     echo "⏳ Waiting for emulator to connect to adb..."
     adb wait-for-device
@@ -143,7 +141,7 @@ fi
 OVERRIDE_SIZE=$(adb shell wm size 2>/dev/null | grep -i "Override" || true)
 OVERRIDE_DENSITY=$(adb shell wm density 2>/dev/null | grep -i "Override" || true)
 
-if [ "$RESET_DISPLAY" -eq 1 ] || [ -n "$OVERRIDE_SIZE" ] || [ -n "$OVERRIDE_DENSITY" ]; then
+if [ "$RESET_DISPLAY" -eq 1 ]; then
     if [ -n "$OVERRIDE_SIZE" ] || [ -n "$OVERRIDE_DENSITY" ]; then
         echo "⚠️  Detected display override ($OVERRIDE_SIZE $OVERRIDE_DENSITY)."
     fi
@@ -160,14 +158,14 @@ if [ "$DO_CLEAN" -eq 1 ]; then
 fi
 
 # 5. Build and install debug APK
-echo "📦 Building and installing Findex debug APK (:app:installDebug)..."
+echo "📦 Building and installing Folvira debug APK (:app:installDebug)..."
 ./gradlew :app:installDebug
 
 # 6. Launch the MainActivity
 echo "⚡ Launching $PACKAGE_NAME..."
 adb shell am start -n "$PACKAGE_NAME/$ACTIVITY_NAME" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER
 
-echo "🎉 Findex launched successfully on device!"
+echo "🎉 Folvira launched successfully on device!"
 
 # 7. Stream logcat if requested
 if [ "$LOGS" -eq 1 ]; then
@@ -177,6 +175,6 @@ if [ "$LOGS" -eq 1 ]; then
     if [ -n "$APP_PID" ]; then
         adb logcat -v color --pid="$APP_PID"
     else
-        adb logcat -v color -s "Findex:*" "AndroidRuntime:E" "*:E"
+        adb logcat -v color -s "Folvira:*" "AndroidRuntime:E" "*:E"
     fi
 fi
