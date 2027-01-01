@@ -1,0 +1,28 @@
+name: Publish verified Folvira v0.1.1
+on:
+  push:
+    branches: ['release/icons-v0.1.1']
+    paths: ['.github/workflows/publish-icons-v0.1.1.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch signed build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: KoalaSan/Folvira
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/KoalaSan/Folvira/commits/HEAD --jq .sha)" = "558524593228498ae4b7ad2caeb1da2f4dd1e82a"
+          test "$(gh release view --json tagName --jq .tagName)" = "v0.1.0"
+          gh run download 53147712837 --name "Folvira-signed-53147712837" --dir candidate
+          cp "$(find candidate -name 'Folvira-0.1.1.apk')" .
+          cp "$(find candidate -name update.json)" .
+          echo '7c54dce6c13a59cfa9d6c35ba5f6d4da1909cf07b039eca8d5e472ad29717743  Folvira-0.1.1.apk' > SHA256SUMS.txt
+          echo 'c709d583b2aa54184ae135e5358c91d2154703a586a419f287f7a68348d5cbc2  update.json' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create v0.1.1 Folvira-0.1.1.apk update.json SHA256SUMS.txt --target 558524593228498ae4b7ad2caeb1da2f4dd1e82a --title 'Folvira 0.1.1' --notes 'Nuevo icono adaptativo de estilo gótico y variante monocromática para Android 13 y posteriores. Se conserva la firma anterior.'
+          gh release view v0.1.1 --json assets --jq '.assets[].digest' | grep -Fx 'sha256:7c54dce6c13a59cfa9d6c35ba5f6d4da1909cf07b039eca8d5e472ad29717743'
