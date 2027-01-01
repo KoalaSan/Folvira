@@ -9,6 +9,8 @@ class FindexStoreTest {
         assertTrue(isInFindexStore("/storage/emulated/0/.FindexTrash/clip.mp4"))
         assertTrue(isInFindexStore("/storage/1234-5678/.FindexTrash/folder/clip.mp4"))
         assertTrue(isInFindexStore("/storage/emulated/0/.FindexVault/blob"))
+        assertTrue(isInFindexStore("/storage/emulated/0/.FolviraVault/blob"))
+        assertTrue(isInFindexStore("/storage/emulated/0/.FolviraTrash/clip.mp4"))
     }
 
     @Test fun otherFilesStay() {

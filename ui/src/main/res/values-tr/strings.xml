@@ -42,7 +42,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">Dosyalarınız, harika bir düzende</string>
-    <string name="onboarding_body">Findex; dosyalarınıza göz atmak, kopyalamak, sıkıştırmak ve depolamanızı temizlemek için tüm dosyalara erişim iznine ihtiyaç duyar.</string>
+    <string name="onboarding_body">Folvira; dosyalarınıza göz atmak, kopyalamak, sıkıştırmak ve depolamanızı temizlemek için tüm dosyalara erişim iznine ihtiyaç duyar.</string>
     <string name="onboarding_point_access">Her klasöre, SD karta ve USB sürücüye göz atın</string>
     <string name="onboarding_point_fast">Arka planda kopyalayın, taşıyın ve sıkıştırın</string>
     <string name="onboarding_point_private">Her şey cihazınızda kalır</string>
@@ -56,11 +56,11 @@
     <string name="onboarding_granted">İzin verildi</string>
     <string name="onboarding_continue">Devam et</string>
     <string name="onboarding_storage_required">Devam etmek için tüm dosyalara erişime izin verin</string>
-    <string name="onboarding_notify_hint">Bildirimler olmadan ilerleme yalnızca Findex içinde gösterilir</string>
+    <string name="onboarding_notify_hint">Bildirimler olmadan ilerleme yalnızca Folvira içinde gösterilir</string>
     <string name="error_no_app">Bu dosyayı açabilecek uygulama yok</string>
-    <string name="save_to_findex">Findex\'e kaydet</string>
+    <string name="save_to_findex">Folvira\'e kaydet</string>
     <string name="save_to_findex_hint">Bir klasör açın, ardından Kaydet\'e dokunun</string>
-    <string name="error_open_unsupported">Findex bu dosyayı açamıyor</string>
+    <string name="error_open_unsupported">Folvira bu dosyayı açamıyor</string>
 
     <!-- Tabs -->
     <string name="tab_device">Cihaz</string>
@@ -238,7 +238,7 @@
     <string name="ig_not_found">Bu cihazda Instagram medyası bulunamadı.</string>
     <string name="app_media_files">Belgeler ve diğer dosyalar</string>
     <string name="app_cleaner_title">Uygulama Temizleyici</string>
-    <string name="app_cleaner_hint">Kaldırılan uygulamaların artıkları ve Findex\'in erişebildiği önbellek.</string>
+    <string name="app_cleaner_hint">Kaldırılan uygulamaların artıkları ve Folvira\'in erişebildiği önbellek.</string>
     <string name="app_cleaner_empty">Artık dosya bulunamadı. Android 11 ve üzeri sürümler diğer uygulamaların özel önbelleğine erişimi kısıtlar.</string>
     <string name="app_leftovers">Artık klasörler</string>
     <string name="app_leftovers_desc">Kaldırılan uygulamaların Android/media, data ve obb içindeki klasörleri</string>
@@ -284,7 +284,7 @@
     <string name="settings_updates">Güncellemeler</string>
     <string name="settings_updates_subtitle">Otomatik güncellemeler, yayın kanalı ve yeni sürüm denetimi</string>
     <string name="settings_auto_update">Otomatik güncellemeler</string>
-    <string name="settings_auto_update_desc">Arka planda günlük olarak ve Findex açıldığında GitHub\'ı denetle</string>
+    <string name="settings_auto_update_desc">Arka planda günlük olarak ve Folvira açıldığında GitHub\'ı denetle</string>
     <string name="updates_title">Güncellemeler</string>
     <string name="updates_current">Yüklü sürüm %1$s</string>
     <string name="settings_channel">Yayın kanalı</string>
@@ -307,7 +307,7 @@
     <string name="update_notification_channel_name">Uygulama Güncellemeleri</string>
     <string name="update_notification_title">Güncelleme mevcut: %1$s</string>
     <string name="update_notification_body">Sürüm notlarını görmek ve yüklemek için dokunun</string>
-    <string name="about_title">Findex Hakkında</string>
+    <string name="about_title">Folvira Hakkında</string>
     <string name="about_section_app">Uygulama</string>
     <string name="about_version_build">Sürüm %1$s · derleme %2$d</string>
     <string name="about_source_code">Kaynak kodu</string>
@@ -316,7 +316,7 @@
     <string name="about_portfolio">Portföy</string>
     <string name="about_section_open_source">Açık kaynak</string>
     <string name="about_acknowledgements">Teşekkürler</string>
-    <string name="about_acknowledgements_subtitle">Findex\'in üzerine inşa edildiği kütüphaneler ve projeler</string>
+    <string name="about_acknowledgements_subtitle">Folvira\'in üzerine inşa edildiği kütüphaneler ve projeler</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Arşiv Oluştur</string>
@@ -489,11 +489,11 @@
     <string name="network_edit_title">Ağ sunucusunu düzenle</string>
     <string name="network_save">Sına ve kaydet</string>
     <string name="network_password_keep_note">Mevcut parolayı korumak için boş bırakın.</string>
-    <string name="network_password_not_saved_note">Kaydedilmedi. Findex\'i her açtığınızda bir kez sorulacaktır.</string>
+    <string name="network_password_not_saved_note">Kaydedilmedi. Folvira\'i her açtığınızda bir kez sorulacaktır.</string>
     <string name="network_error_password_required">Bağlanmak için parola gerekli</string>
     <string name="network_unlock">Kilidi aç</string>
     <string name="network_unlock_title">“%1$s” sunucusuna bağlan</string>
-    <string name="network_unlock_body">%1$s için parola. Findex\'i kapatana kadar saklanır.</string>
+    <string name="network_unlock_body">%1$s için parola. Folvira\'i kapatana kadar saklanır.</string>
     <string name="network_status_offline">Bağlantı kesildi. %1$s</string>
     <string name="network_retry">Bağlantıyı yeniden dene</string>
     <string name="network_remove">Sunucuyu kaldır</string>
@@ -658,7 +658,7 @@
     <string name="vault_password_new">Yeni parola</string>
     <string name="vault_password_changed">Parola değiştirildi</string>
     <string name="vault_unreadable_title">Kasa anahtarı okunamıyor</string>
-    <string name="vault_unreadable_body">Şifrelenmiş dosyalar .FindexVault klasöründe, ancak vault.key dosyası eksik veya bozuk. Bunları açmak için vault.key dosyasını bir yedekten geri yükleyin. Dosyaların kurtarılabilir kalması için yeni bir kasa oluşturulmadı.</string>
+    <string name="vault_unreadable_body">Şifrelenmiş dosyalar .FolviraVault klasöründe, ancak vault.key dosyası eksik veya bozuk. Bunları açmak için vault.key dosyasını bir yedekten geri yükleyin. Dosyaların kurtarılabilir kalması için yeni bir kasa oluşturulmadı.</string>
     <string name="vault_rebuild_title">Önceki bir kurulumdan kalan dosyalar</string>
     <string name="vault_rebuild_body">Kasa klasöründe şifrelenmiş dosyalar bulundu. Listeye geri yüklensin mi?</string>
     <string name="vault_rebuild_action">Listeyi geri yükle</string>
@@ -749,11 +749,11 @@
     <string name="growth_range_1y">1 yıl</string>
     <string name="growth_delta_up">%1$s arttı</string>
     <string name="growth_delta_down">%1$s azaldı</string>
-    <string name="growth_empty">Henüz yeterli geçmiş yok. Findex depolamayı günlük olarak kaydeder.</string>
+    <string name="growth_empty">Henüz yeterli geçmiş yok. Folvira depolamayı günlük olarak kaydeder.</string>
     <string name="viewer_pdf_dark_pages">Koyu sayfalar</string>
     <string name="settings_builtin_viewers">Yerleşik görüntüleyiciler</string>
-    <string name="settings_builtin_viewers_desc">Fotoğrafları, videoları, PDF\'leri, metinleri ve sesleri Findex\'te açın. Kapalıysa varsayılan uygulamalarınız kullanılır</string>
-    <string name="widget_label">Findex depolama</string>
+    <string name="settings_builtin_viewers_desc">Fotoğrafları, videoları, PDF\'leri, metinleri ve sesleri Folvira\'te açın. Kapalıysa varsayılan uygulamalarınız kullanılır</string>
+    <string name="widget_label">Folvira depolama</string>
     <string name="widget_description">Depolama kullanımı, hızlı temizlik ve yer imine eklediğiniz klasörler</string>
     <string name="widget_used">%%%1$d kullanıldı</string>
     <string name="widget_free">%2$s içinde %1$s boş</string>
@@ -780,7 +780,7 @@
     <string name="share_start">Paylaşımı başlat</string>
     <string name="share_starting">Başlatılıyor…</string>
     <string name="share_intro_title">Dosyalarınızı bir bilgisayarda açın</string>
-    <string name="share_intro_body">Findex bu telefonda küçük bir web sunucusu başlatır. Aynı Wi-Fi veya erişim noktasındaki herhangi bir tarayıcı tek kullanımlık bir PIN ile açabilir.</string>
+    <string name="share_intro_body">Folvira bu telefonda küçük bir web sunucusu başlatır. Aynı Wi-Fi veya erişim noktasındaki herhangi bir tarayıcı tek kullanımlık bir PIN ile açabilir.</string>
     <string name="share_no_network">Önce Wi-Fi\'ye bağlanın veya erişim noktasını açın.</string>
     <string name="share_open_url">Bilgisayarınızdaki bir tarayıcıda açın</string>
     <string name="share_pin">PIN</string>
@@ -903,7 +903,7 @@
     <string name="sync_conflict_skip">Atla</string>
     <string name="sync_conflict_skip_desc">İkisine de dokunma ve çakışmayı bildir.</string>
     <string name="sync_mirror_deletes">Silmeleri eşitle</string>
-    <string name="sync_mirror_deletes_desc">Bir tarafta silinen dosya diğer taraftan da kaldırılır: telefonda Geri dönüşüm kutusuna, sunucuda .findex-deleted klasörüne taşınır. Kapalıysa: dosya geri kopyalanır.</string>
+    <string name="sync_mirror_deletes_desc">Bir tarafta silinen dosya diğer taraftan da kaldırılır: telefonda Geri dönüşüm kutusuna, sunucuda .folvira-deleted klasörüne taşınır. Kapalıysa: dosya geri kopyalanır.</string>
     <string name="sync_skip_hidden">Gizli dosyaları atla</string>
     <string name="sync_skip_hidden_desc">.nomedia ve .thumbnails gibi nokta ile başlayan adlar</string>
     <string name="sync_excludes">Hariç tut</string>
@@ -964,7 +964,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Çekilme veya eklenme tarihi</string>
     <string name="analyzer_apps">Uygulamalar</string>
-    <string name="analyzer_apps_access">Her uygulamanın ne kadar yer kapladığını görmek için Findex\'e kullanım erişimi verin.</string>
+    <string name="analyzer_apps_access">Her uygulamanın ne kadar yer kapladığını görmek için Folvira\'e kullanım erişimi verin.</string>
     <string name="analyzer_apps_allow">Kullanım erişimi ver</string>
     <string name="analyzer_other_files">Diğer dosyalar</string>
 
@@ -975,7 +975,7 @@
     <string name="settings_feedback">Geri bildirim gönder</string>
     <string name="settings_feedback_desc">Uygulamayı değerlendirin, fikir paylaşın veya sorun bildirin</string>
     <string name="feedback_device_note">Geri bildiriminizle gönderilir: Android sürümü, telefon modeli, dil, %1$s</string>
-    <string name="rate_title">Findex\'i nasıl buldunuz?</string>
+    <string name="rate_title">Folvira\'i nasıl buldunuz?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">Ne görmek istersiniz?</string>

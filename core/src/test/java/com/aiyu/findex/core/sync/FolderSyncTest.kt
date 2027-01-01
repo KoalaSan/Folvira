@@ -65,7 +65,7 @@ class FolderSyncTest {
             writeText("updated phone version")
             setLastModified(9_000L)
         }
-        // Simulate a network drop right after renaming target -> .findex-bak and before renaming .findex-part -> target.
+        // Simulate a network drop right after renaming target -> .folvira-bak and before renaming .folvira-part -> target.
         val remote = FakeSyncRemote().apply {
             mkdirSync("sync")
             putFile("sync/doc.txt${FolderSync.BACKUP_SUFFIX}", "old server version", mtime = 2_000L)
@@ -74,7 +74,7 @@ class FolderSyncTest {
         val dao = FakeSyncJobDao().apply {
             upsertFile(SyncFileEntity(1L, "doc.txt", 18L, 1_000L, 18L, 2_000L))
         }
-        // Run with DOWNLOAD direction first to confirm backup is restored (not treated as deleted!) and .findex-part cleaned.
+        // Run with DOWNLOAD direction first to confirm backup is restored (not treated as deleted!) and .folvira-part cleaned.
         val sync = FolderSync(remote, dao) {}
         val inspectJob = SyncJobEntity(
             id = 1L,
@@ -100,9 +100,9 @@ class FolderSyncTest {
         val localDir = temp.newFolder("local")
         val remote = FakeSyncRemote().apply {
             mkdirSync("sync")
-            // Missing target -> .findex-part must NOT be wiped.
+            // Missing target -> .folvira-part must NOT be wiped.
             putFile("sync/inflight.bin${FolderSync.PART_SUFFIX}", "partial upload", mtime = 3_000L)
-            // Existing target -> stale .findex-part SHOULD be cleaned up.
+            // Existing target -> stale .folvira-part SHOULD be cleaned up.
             putFile("sync/done.txt", "finished", mtime = 3_000L)
             putFile("sync/done.txt${FolderSync.PART_SUFFIX}", "old temp", mtime = 2_000L)
         }
@@ -120,11 +120,11 @@ class FolderSyncTest {
         sync.run(job)
 
         assertNotNull(
-            "in-flight .findex-part with missing target must not be deleted",
+            "in-flight .folvira-part with missing target must not be deleted",
             remote.readTextOrNull("sync/inflight.bin${FolderSync.PART_SUFFIX}")
         )
         assertNull(
-            "stale .findex-part with existing target should be cleaned up",
+            "stale .folvira-part with existing target should be cleaned up",
             remote.readTextOrNull("sync/done.txt${FolderSync.PART_SUFFIX}")
         )
         assertEquals("finished", remote.readText("sync/done.txt"))

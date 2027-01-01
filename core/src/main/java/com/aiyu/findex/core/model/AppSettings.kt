@@ -24,7 +24,7 @@ enum class SharePermission {
 
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    val dynamicColor: Boolean = false,
     /** Pure black backgrounds while the app is in dark theme. */
     val amoled: Boolean = false,
     val showHidden: Boolean = false,
@@ -41,8 +41,8 @@ data class AppSettings(
     val cleanupReminder: Boolean = false,
     /** Daily storage snapshots for the growth graph. */
     val storageHistory: Boolean = true,
-    /** Usage statistics through Dwell and Firebase Analytics, not crash reports; feedback is sent only when the user writes it. */
-    val analytics: Boolean = true,
+    /** Legacy setting retained for schema compatibility. Folvira does not transmit usage statistics. */
+    val analytics: Boolean = false,
     /** When to ask for a rating: time and launches since the first open or the last ask. */
     val ratingSince: Long = 0,
     val opens: Int = 0,

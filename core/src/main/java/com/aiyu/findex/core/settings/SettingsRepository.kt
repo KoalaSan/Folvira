@@ -58,7 +58,7 @@ class SettingsRepository @Inject constructor(
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
         AppSettings(
             themeMode = p[Keys.themeMode].toEnum(ThemeMode.SYSTEM),
-            dynamicColor = p[Keys.dynamicColor] ?: true,
+            dynamicColor = p[Keys.dynamicColor] ?: false,
             amoled = p[Keys.amoled] ?: false,
             showHidden = p[Keys.showHidden] ?: false,
             gridView = p[Keys.gridView] ?: false,
@@ -69,7 +69,7 @@ class SettingsRepository @Inject constructor(
             updateChannel = p[Keys.updateChannel]?.let { n -> UpdateChannel.entries.firstOrNull { it.name == n } },
             storageHistory = p[Keys.storageHistory] ?: true,
             textWrap = p[Keys.textWrap] ?: true,
-            analytics = p[Keys.analytics] ?: true,
+            analytics = false,
             ratingSince = p[Keys.ratingSince] ?: 0,
             opens = p[Keys.opens] ?: 0,
             ratingAsks = p[Keys.ratingAsks] ?: 0,

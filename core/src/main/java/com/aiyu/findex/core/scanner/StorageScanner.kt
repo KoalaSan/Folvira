@@ -61,14 +61,14 @@ class StorageScanner @Inject constructor() {
 
         /**
          * Walks [root] while skipping private app directories, the recycle bin and the encrypted vault,
-         * so cleaner, duplicate finder and large-files finder never touch `.FindexVault` or `.FindexTrash`.
+         * so cleaner, duplicate finder and large-files finder never touch `.FolviraVault` or `.FolviraTrash`.
          */
         internal fun walk(root: File): Sequence<File> {
             val dataDir = File(root, "Android/data").absolutePath
             val obbDir = File(root, "Android/obb").absolutePath
             fun isExcluded(f: File): Boolean =
                 f.name == VaultKeyManager.DIR_NAME ||
-                    f.name == ".FindexTrash" ||
+                    f.name in setOf(".FolviraTrash", ".FindexTrash", ".FindexVault") ||
                     f.absolutePath.startsWith(dataDir) ||
                     f.absolutePath.startsWith(obbDir)
             return root.walkTopDown().onEnter { !isExcluded(it) }.filterNot(::isExcluded)
@@ -209,7 +209,7 @@ class StorageScanner @Inject constructor() {
         for (file in walk()) {
             currentCoroutineContext().ensureActive()
             // Skip the bin: trashed copies are already on their way out.
-            if (file.isDirectory || file.absolutePath.contains("/.FindexTrash")) continue
+            if (file.isDirectory || listOf("/.FolviraTrash", "/.FindexTrash", "/.FindexVault").any { file.absolutePath.contains(it) }) continue
             val length = file.length()
             if (length >= minSize) bySize.getOrPut(length) { mutableListOf() } += file
         }

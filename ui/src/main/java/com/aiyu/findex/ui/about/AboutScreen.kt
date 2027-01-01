@@ -48,7 +48,7 @@ import com.aiyu.findex.ui.components.SettingItem
 import com.aiyu.findex.ui.components.readableGutter
 import com.aiyu.findex.ui.theme.Dimens
 
-private const val REPO_URL = "https://github.com/aiyu-ayaan/Findex"
+private const val REPO_URL = "https://github.com/KoalaSan/Folvira"
 private const val GITHUB_URL = "https://github.com/aiyu-ayaan"
 private const val PORTFOLIO_URL = "https://aiyu.co.in"
 
@@ -64,7 +64,7 @@ private val libraries = listOf(
     Library("AndroidX Core, Lifecycle, Activity, Navigation, DataStore, Room, WorkManager, SplashScreen", "https://developer.android.com/jetpack/androidx"),
     Library("Hilt", "https://github.com/google/dagger"),
     Library("Coil", "https://github.com/coil-kt/coil"),
-    Library("Dwell", "https://central.sonatype.com/artifact/io.github.aiyu-ayaan/dwell", "MIT"),
+    Library("Findex (upstream)", "https://github.com/aiyu-ayaan/Findex"),
     Library("AndroidX Media3", "https://github.com/androidx/media"),
     Library("Zip4j", "https://github.com/srikanth-lingala/zip4j"),
     Library("Apache Commons Compress", "https://commons.apache.org/proper/commons-compress/"),
@@ -93,7 +93,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenAcknowledgements: () -> Unit) {
     AboutScaffold(R.string.about_title, onBack) {
         item { SectionHeader(stringResource(R.string.about_section_app)) }
         item { Row(stringResource(R.string.app_name), stringResource(R.string.about_version_build, version, build), Icons.Rounded.Info, groupedShape(0, 2)) }
-        item { Row(stringResource(R.string.about_source_code), "github.com/aiyu-ayaan/Findex", Icons.Rounded.Code, groupedShape(1, 2), external = true) { open(REPO_URL) } }
+        item { Row(stringResource(R.string.about_source_code), "github.com/KoalaSan/Folvira", Icons.Rounded.Code, groupedShape(1, 2), external = true) { open(REPO_URL) } }
 
         item { SectionHeader(stringResource(R.string.about_section_developer)) }
         item {

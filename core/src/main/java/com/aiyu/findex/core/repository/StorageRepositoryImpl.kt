@@ -316,7 +316,7 @@ class StorageRepositoryImpl @Inject constructor(
  * MediaStore query must leave these out: deleting a listed bin file a second time erases it for good.
  */
 internal fun isInFindexStore(path: String): Boolean =
-    "/${FileOperationExecutor.TRASH_DIR}/" in "$path/" || "/${VaultKeyManager.DIR_NAME}/" in "$path/"
+    listOf(FileOperationExecutor.TRASH_DIR, VaultKeyManager.DIR_NAME, ".FindexTrash", ".FindexVault").any { "/$it/" in "$path/" }
 
 fun File.toStorageItem(): StorageItem {
     val isDir = isDirectory

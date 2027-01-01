@@ -169,7 +169,7 @@ class FolderSync internal constructor(
         val entries = remote.list(serverId, join(remoteRoot, rel))
         val presentNames = entries.mapTo(HashSet()) { it.name }
 
-        // Pass 1: recover or clean up .findex-bak backups left by an interrupted replace.
+        // Pass 1: recover or clean up .folvira-bak backups left by an interrupted replace.
         for (item in entries) {
             currentCoroutineContext().ensureActive()
             if (!item.name.endsWith(BACKUP_SUFFIX) || item.isDirectory) continue
@@ -196,7 +196,7 @@ class FolderSync internal constructor(
             }
         }
 
-        // Pass 2: clean up .findex-part files ONLY when their target already exists on the server,
+        // Pass 2: clean up .folvira-part files ONLY when their target already exists on the server,
         // so an in-flight or unrenamed upload is never wiped when target is missing.
         for (item in entries) {
             currentCoroutineContext().ensureActive()
@@ -291,7 +291,7 @@ class FolderSync internal constructor(
         }
     }
 
-    /** Moves a server file into `<remote root>/.findex-deleted/<path>`, replacing an older deleted copy. */
+    /** Moves a server file into `<remote root>/.folvira-deleted/<path>`, replacing an older deleted copy. */
     private suspend fun trashRemote(serverId: Long, remoteRoot: String, path: String, madeDirs: MutableSet<String>) {
         val target = join(join(remoteRoot, DELETED_DIR), path)
         ensureDir(serverId, target.substringBeforeLast('/', ""), madeDirs)
@@ -341,9 +341,9 @@ class FolderSync internal constructor(
     }
 
     companion object {
-        const val PART_SUFFIX = ".findex-part"
-        const val BACKUP_SUFFIX = ".findex-bak"
-        const val DELETED_DIR = ".findex-deleted"
+        const val PART_SUFFIX = ".folvira-part"
+        const val BACKUP_SUFFIX = ".folvira-bak"
+        const val DELETED_DIR = ".folvira-deleted"
         const val ERROR_SOURCE_MISSING = "source-missing"
         const val ERROR_SERVER_MISSING = "server-missing"
         const val ERROR_LOCKED = "locked"

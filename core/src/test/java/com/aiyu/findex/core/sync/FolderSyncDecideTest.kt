@@ -81,7 +81,7 @@ class FolderSyncDecideTest {
         assertFalse(f.keeps("a/b.TMP", "b.TMP"))
         assertFalse(f.keeps("cache/x/y.jpg", "y.jpg"))
         assertFalse(f.keeps("Thumbs.db", "Thumbs.db"))
-        assertFalse(f.keeps("a.jpg.findex-part", "a.jpg.findex-part"))
+        assertFalse(f.keeps("a.jpg.folvira-part", "a.jpg.folvira-part"))
         assertTrue(f.keeps("a/photo.jpg", "photo.jpg"))
     }
 

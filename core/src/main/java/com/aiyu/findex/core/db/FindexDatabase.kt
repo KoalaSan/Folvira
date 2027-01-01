@@ -81,7 +81,7 @@ interface RecentFileDao {
     suspend fun trim(keep: Int)
 }
 
-/** A file or folder moved into a volume's `.FindexTrash` folder; [batchId] is the trashing operation's id. */
+/** A file or folder moved into a volume's `.FolviraTrash` folder; [batchId] is the trashing operation's id. */
 @Entity(tableName = "trash", indices = [Index("batchId")])
 data class TrashEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -229,7 +229,7 @@ data class SyncJobEntity(
     val remoteDir: String,
     val direction: String = "TWO_WAY",
     val conflict: String = "NEWER",
-    /** A file deleted on one side is deleted on the other (Recycle Bin on the phone, `.findex-deleted` on the server). */
+    /** A file deleted on one side is deleted on the other (Recycle Bin on the phone, `.folvira-deleted` on the server). */
     val mirrorDeletes: Boolean = false,
     val skipHidden: Boolean = true,
     /** Comma-separated globs matched against the name or the relative path, e.g. `*.tmp` or `cache/` followed by two stars. */

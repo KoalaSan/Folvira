@@ -3,6 +3,8 @@ package com.aiyu.findex.ui.theme
 import android.os.Build
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
@@ -44,7 +46,7 @@ private fun ColorScheme.toPureBlack(): ColorScheme = copy(
 @Composable
 fun FindexTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     amoled: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -72,7 +74,7 @@ fun FindexTheme(
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),
-        shapes = Shapes(),
+        shapes = Shapes(extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp), extraLarge = RoundedCornerShape(32.dp)),
         typography = Typography,
         content = content
     )

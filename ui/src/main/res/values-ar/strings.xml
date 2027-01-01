@@ -46,7 +46,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">ملفاتك، منظّمة بأناقة</string>
-    <string name="onboarding_body">يحتاج Findex إلى إذن الوصول إلى جميع الملفات لتصفح مساحتك التخزينية ونسخها وضغطها وتنظيفها.</string>
+    <string name="onboarding_body">يحتاج Folvira إلى إذن الوصول إلى جميع الملفات لتصفح مساحتك التخزينية ونسخها وضغطها وتنظيفها.</string>
     <string name="onboarding_point_access">تصفح كل مجلد وبطاقة SD ومحرك USB</string>
     <string name="onboarding_point_fast">نسخ ونقل وضغط الملفات في الخلفية</string>
     <string name="onboarding_point_private">كل شيء يبقى على جهازك</string>
@@ -60,11 +60,11 @@
     <string name="onboarding_granted">تم المنح</string>
     <string name="onboarding_continue">متابعة</string>
     <string name="onboarding_storage_required">اسمح بالوصول إلى جميع الملفات للمتابعة</string>
-    <string name="onboarding_notify_hint">بدون الإشعارات، يظهر التقدم داخل Findex فقط</string>
+    <string name="onboarding_notify_hint">بدون الإشعارات، يظهر التقدم داخل Folvira فقط</string>
     <string name="error_no_app">لا يوجد تطبيق يمكنه فتح هذا الملف</string>
-    <string name="save_to_findex">حفظ في Findex</string>
+    <string name="save_to_findex">حفظ في Folvira</string>
     <string name="save_to_findex_hint">افتح مجلدًا، ثم انقر على حفظ</string>
-    <string name="error_open_unsupported">لا يمكن لـ Findex فتح هذا الملف</string>
+    <string name="error_open_unsupported">لا يمكن لـ Folvira فتح هذا الملف</string>
 
     <!-- Tabs -->
     <string name="tab_device">الجهاز</string>
@@ -268,7 +268,7 @@
     <string name="ig_not_found">لم يتم العثور على وسائط إنستغرام على هذا الجهاز.</string>
     <string name="app_media_files">المستندات وملفات أخرى</string>
     <string name="app_cleaner_title">منظّف التطبيقات</string>
-    <string name="app_cleaner_hint">بقايا التطبيقات المحذوفة والذاكرة المؤقتة التي يمكن لـ Findex الوصول إليها.</string>
+    <string name="app_cleaner_hint">بقايا التطبيقات المحذوفة والذاكرة المؤقتة التي يمكن لـ Folvira الوصول إليها.</string>
     <string name="app_cleaner_empty">لم يتم العثور على بقايا. يمنع Android 11 والإصدارات الأحدث الوصول إلى الذاكرة المؤقتة الخاصة بالتطبيقات الأخرى.</string>
     <string name="app_leftovers">مجلدات متبقية</string>
     <string name="app_leftovers_desc">مجلدات التطبيقات المثبتة مسبقًا والمحذوفة في Android/media وdata وobb</string>
@@ -314,7 +314,7 @@
     <string name="settings_updates">التحديثات</string>
     <string name="settings_updates_subtitle">التحديثات التلقائية وقناة الإصدار والتحقق من وجود إصدار جديد</string>
     <string name="settings_auto_update">التحديثات التلقائية</string>
-    <string name="settings_auto_update_desc">التحقق من GitHub يوميًا في الخلفية وعند فتح Findex</string>
+    <string name="settings_auto_update_desc">التحقق من GitHub يوميًا في الخلفية وعند فتح Folvira</string>
     <string name="updates_title">التحديثات</string>
     <string name="updates_current">الإصدار المثبت %1$s</string>
     <string name="settings_channel">قناة الإصدار</string>
@@ -337,7 +337,7 @@
     <string name="update_notification_channel_name">تحديثات التطبيق</string>
     <string name="update_notification_title">تحديث متاح: %1$s</string>
     <string name="update_notification_body">انقر لعرض ملاحظات الإصدار والتثبيت</string>
-    <string name="about_title">حول Findex</string>
+    <string name="about_title">حول Folvira</string>
     <string name="about_section_app">التطبيق</string>
     <string name="about_version_build">الإصدار %1$s · البنية %2$d</string>
     <string name="about_source_code">الشيفرة المصدرية</string>
@@ -346,7 +346,7 @@
     <string name="about_portfolio">معرض الأعمال</string>
     <string name="about_section_open_source">مصدر مفتوح</string>
     <string name="about_acknowledgements">شكر وتقدير</string>
-    <string name="about_acknowledgements_subtitle">المكتبات والمشاريع التي يعتمد عليها Findex</string>
+    <string name="about_acknowledgements_subtitle">المكتبات والمشاريع التي يعتمد عليها Folvira</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">إنشاء أرشيف</string>
@@ -535,11 +535,11 @@
     <string name="network_edit_title">تعديل خادم الشبكة</string>
     <string name="network_save">اختبار وحفظ</string>
     <string name="network_password_keep_note">اتركه فارغًا للاحتفاظ بكلمة المرور الحالية.</string>
-    <string name="network_password_not_saved_note">غير محفوظة. سيُطلب منك إدخالها مرة واحدة في كل مرة تفتح فيها Findex.</string>
+    <string name="network_password_not_saved_note">غير محفوظة. سيُطلب منك إدخالها مرة واحدة في كل مرة تفتح فيها Folvira.</string>
     <string name="network_error_password_required">كلمة المرور مطلوبة للاتصال</string>
     <string name="network_unlock">فتح القفل</string>
     <string name="network_unlock_title">الاتصال بـ “%1$s”</string>
-    <string name="network_unlock_body">كلمة مرور %1$s. تُحفظ حتى تغلق Findex.</string>
+    <string name="network_unlock_body">كلمة مرور %1$s. تُحفظ حتى تغلق Folvira.</string>
     <string name="network_status_offline">غير متصل. %1$s</string>
     <string name="network_retry">إعادة محاولة الاتصال</string>
     <string name="network_remove">إزالة الخادم</string>
@@ -716,7 +716,7 @@
     <string name="vault_password_new">كلمة المرور الجديدة</string>
     <string name="vault_password_changed">تم تغيير كلمة المرور</string>
     <string name="vault_unreadable_title">تعذر قراءة مفتاح الخزنة</string>
-    <string name="vault_unreadable_body">توجد ملفات مشفّرة في مجلد .FindexVault، لكن ملف vault.key مفقود أو تالف. استعد vault.key من نسخة احتياطية لفتحها. لن يتم إنشاء خزنة جديدة حتى تبقى الملفات قابلة للاسترداد.</string>
+    <string name="vault_unreadable_body">توجد ملفات مشفّرة في مجلد .FolviraVault، لكن ملف vault.key مفقود أو تالف. استعد vault.key من نسخة احتياطية لفتحها. لن يتم إنشاء خزنة جديدة حتى تبقى الملفات قابلة للاسترداد.</string>
     <string name="vault_rebuild_title">ملفات من تثبيت سابق</string>
     <string name="vault_rebuild_body">تم العثور على ملفات مشفّرة في مجلد الخزنة. هل تريد استعادتها إلى القائمة؟</string>
     <string name="vault_rebuild_action">استعادة القائمة</string>
@@ -807,11 +807,11 @@
     <string name="growth_range_1y">سنة واحدة</string>
     <string name="growth_delta_up">زيادة %1$s</string>
     <string name="growth_delta_down">انخفاض %1$s</string>
-    <string name="growth_empty">لا يوجد سجل كافٍ بعد. يسجل Findex مساحة التخزين يوميًا.</string>
+    <string name="growth_empty">لا يوجد سجل كافٍ بعد. يسجل Folvira مساحة التخزين يوميًا.</string>
     <string name="viewer_pdf_dark_pages">صفحات داكنة</string>
     <string name="settings_builtin_viewers">العارضات المدمجة</string>
-    <string name="settings_builtin_viewers_desc">افتح الصور والفيديوهات وملفات PDF والنصوص والصوتيات داخل Findex. عند الإيقاف تُستخدم تطبيقاتك الافتراضية</string>
-    <string name="widget_label">تخزين Findex</string>
+    <string name="settings_builtin_viewers_desc">افتح الصور والفيديوهات وملفات PDF والنصوص والصوتيات داخل Folvira. عند الإيقاف تُستخدم تطبيقاتك الافتراضية</string>
+    <string name="widget_label">تخزين Folvira</string>
     <string name="widget_description">استخدام التخزين والتنظيف السريع ومجلداتك المفضلة</string>
     <string name="widget_used">%1$d%% مستخدم</string>
     <string name="widget_free">%1$s متاحة من %2$s</string>
@@ -838,7 +838,7 @@
     <string name="share_start">بدء المشاركة</string>
     <string name="share_starting">جارٍ البدء…</string>
     <string name="share_intro_title">افتح ملفاتك على الكمبيوتر</string>
-    <string name="share_intro_body">يشغّل Findex خادم ويب صغير على هذا الهاتف. يمكن لأي متصفح على نفس شبكة Wi-Fi أو نقطة الاتصال فتحه برمز PIN لمرة واحدة.</string>
+    <string name="share_intro_body">يشغّل Folvira خادم ويب صغير على هذا الهاتف. يمكن لأي متصفح على نفس شبكة Wi-Fi أو نقطة الاتصال فتحه برمز PIN لمرة واحدة.</string>
     <string name="share_no_network">اتصل بشبكة Wi-Fi أو فعّل نقطة الاتصال أولًا.</string>
     <string name="share_open_url">افتح في متصفح على جهاز الكمبيوتر</string>
     <string name="share_pin">PIN</string>
@@ -977,7 +977,7 @@
     <string name="sync_conflict_skip">تخطي</string>
     <string name="sync_conflict_skip_desc">ترك النسختين كما هما والإبلاغ عن التعارض.</string>
     <string name="sync_mirror_deletes">مزامنة عمليات الحذف</string>
-    <string name="sync_mirror_deletes_desc">عند حذف ملف من أحد الجانبين يُزال من الجانب الآخر: إلى سلة المحذوفات على الهاتف، وإلى ‎.findex-deleted على الخادم. عند الإيقاف: يُنسخ مجددًا.</string>
+    <string name="sync_mirror_deletes_desc">عند حذف ملف من أحد الجانبين يُزال من الجانب الآخر: إلى سلة المحذوفات على الهاتف، وإلى ‎.folvira-deleted على الخادم. عند الإيقاف: يُنسخ مجددًا.</string>
     <string name="sync_skip_hidden">تخطي الملفات المخفية</string>
     <string name="sync_skip_hidden_desc">الأسماء التي تبدأ بنقطة، مثل ‎.nomedia و‎.thumbnails</string>
     <string name="sync_excludes">استثناء</string>
@@ -1054,7 +1054,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">تاريخ الالتقاط أو الإضافة</string>
     <string name="analyzer_apps">التطبيقات</string>
-    <string name="analyzer_apps_access">لمعرفة المساحة التي يشغلها كل تطبيق، اسمح لـ Findex بالوصول إلى بيانات الاستخدام.</string>
+    <string name="analyzer_apps_access">لمعرفة المساحة التي يشغلها كل تطبيق، اسمح لـ Folvira بالوصول إلى بيانات الاستخدام.</string>
     <string name="analyzer_apps_allow">السماح بالوصول</string>
     <string name="analyzer_other_files">ملفات أخرى</string>
 
@@ -1065,7 +1065,7 @@
     <string name="settings_feedback">إرسال ملاحظات</string>
     <string name="settings_feedback_desc">قيّم التطبيق أو شارك فكرة أو أبلغ عن مشكلة</string>
     <string name="feedback_device_note">يُرسل مع ملاحظاتك: إصدار Android، طراز الهاتف، اللغة، %1$s</string>
-    <string name="rate_title">ما رأيك في Findex؟</string>
+    <string name="rate_title">ما رأيك في Folvira؟</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">ماذا تودّ أن ترى؟</string>

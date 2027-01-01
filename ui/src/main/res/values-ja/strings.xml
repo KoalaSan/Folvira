@@ -41,7 +41,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">ファイルを美しく整理</string>
-    <string name="onboarding_body">Findex がストレージの参照、コピー、圧縮、クリーンアップを行うには、すべてのファイルへのアクセス権限が必要です。</string>
+    <string name="onboarding_body">Folvira がストレージの参照、コピー、圧縮、クリーンアップを行うには、すべてのファイルへのアクセス権限が必要です。</string>
     <string name="onboarding_point_access">すべてのフォルダー、SDカード、USBドライブを参照</string>
     <string name="onboarding_point_fast">バックグラウンドでコピー、移動、圧縮を実行</string>
     <string name="onboarding_point_private">すべてデバイス内に保持されます</string>
@@ -55,11 +55,11 @@
     <string name="onboarding_granted">許可済み</string>
     <string name="onboarding_continue">続行</string>
     <string name="onboarding_storage_required">続行するにはすべてのファイルへのアクセスを許可してください</string>
-    <string name="onboarding_notify_hint">通知がオフの場合、進行状況は Findex 内でのみ表示されます</string>
+    <string name="onboarding_notify_hint">通知がオフの場合、進行状況は Folvira 内でのみ表示されます</string>
     <string name="error_no_app">このファイルを開けるアプリがありません</string>
-    <string name="save_to_findex">Findex に保存</string>
+    <string name="save_to_findex">Folvira に保存</string>
     <string name="save_to_findex_hint">フォルダーを開いて「保存」をタップしてください</string>
-    <string name="error_open_unsupported">Findex はこのファイルを開けません</string>
+    <string name="error_open_unsupported">Folvira はこのファイルを開けません</string>
 
     <!-- Tabs -->
     <string name="tab_device">デバイス</string>
@@ -228,7 +228,7 @@
     <string name="ig_not_found">このデバイスに Instagram のメディアが見つかりません。</string>
     <string name="app_media_files">ドキュメントとその他のファイル</string>
     <string name="app_cleaner_title">アプリクリーナー</string>
-    <string name="app_cleaner_hint">削除されたアプリの残留ファイルと Findex がアクセスできるキャッシュ。</string>
+    <string name="app_cleaner_hint">削除されたアプリの残留ファイルと Folvira がアクセスできるキャッシュ。</string>
     <string name="app_cleaner_empty">残留ファイルは見つかりませんでした。Android 11 以降では他のアプリのプライベートキャッシュにアクセスできません。</string>
     <string name="app_leftovers">残留フォルダー</string>
     <string name="app_leftovers_desc">Android/media、data、obb 内のアンインストール済みアプリのフォルダー</string>
@@ -274,7 +274,7 @@
     <string name="settings_updates">アップデート</string>
     <string name="settings_updates_subtitle">自動更新、リリースチャンネル、新バージョンの確認</string>
     <string name="settings_auto_update">自動更新</string>
-    <string name="settings_auto_update_desc">バックグラウンドで毎日および Findex の起動時に GitHub を確認</string>
+    <string name="settings_auto_update_desc">バックグラウンドで毎日および Folvira の起動時に GitHub を確認</string>
     <string name="updates_title">アップデート</string>
     <string name="updates_current">インストール済みバージョン %1$s</string>
     <string name="settings_channel">リリースチャンネル</string>
@@ -297,7 +297,7 @@
     <string name="update_notification_channel_name">アプリのアップデート</string>
     <string name="update_notification_title">アップデートが利用可能: %1$s</string>
     <string name="update_notification_body">タップしてリリースノートを表示しインストール</string>
-    <string name="about_title">Findex について</string>
+    <string name="about_title">Folvira について</string>
     <string name="about_section_app">アプリ</string>
     <string name="about_version_build">バージョン %1$s · ビルド %2$d</string>
     <string name="about_source_code">ソースコード</string>
@@ -306,7 +306,7 @@
     <string name="about_portfolio">ポートフォリオ</string>
     <string name="about_section_open_source">オープンソース</string>
     <string name="about_acknowledgements">謝辞</string>
-    <string name="about_acknowledgements_subtitle">Findex が利用しているライブラリーとプロジェクト</string>
+    <string name="about_acknowledgements_subtitle">Folvira が利用しているライブラリーとプロジェクト</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">アーカイブを作成</string>
@@ -475,11 +475,11 @@
     <string name="network_edit_title">ネットワークサーバーを編集</string>
     <string name="network_save">テストして保存</string>
     <string name="network_password_keep_note">現在のパスワードを保持する場合は空欄にしてください。</string>
-    <string name="network_password_not_saved_note">保存されません。Findex を開くたびに1回入力を求められます。</string>
+    <string name="network_password_not_saved_note">保存されません。Folvira を開くたびに1回入力を求められます。</string>
     <string name="network_error_password_required">接続にはパスワードが必要です</string>
     <string name="network_unlock">ロック解除</string>
     <string name="network_unlock_title">「%1$s」に接続</string>
-    <string name="network_unlock_body">%1$s のパスワード。Findex を閉じるまで保持されます。</string>
+    <string name="network_unlock_body">%1$s のパスワード。Folvira を閉じるまで保持されます。</string>
     <string name="network_status_offline">切断済み。%1$s</string>
     <string name="network_retry">再接続</string>
     <string name="network_remove">サーバーを削除</string>
@@ -641,7 +641,7 @@
     <string name="vault_password_new">新しいパスワード</string>
     <string name="vault_password_changed">パスワードを変更しました</string>
     <string name="vault_unreadable_title">保管庫の鍵を読み取れません</string>
-    <string name="vault_unreadable_body">暗号化されたファイルは .FindexVault フォルダーにありますが、vault.key ファイルが見つからないか破損しています。開くにはバックアップから vault.key を復元してください。ファイルを復元可能な状態に保つため、新しい保管庫は作成されません。</string>
+    <string name="vault_unreadable_body">暗号化されたファイルは .FolviraVault フォルダーにありますが、vault.key ファイルが見つからないか破損しています。開くにはバックアップから vault.key を復元してください。ファイルを復元可能な状態に保つため、新しい保管庫は作成されません。</string>
     <string name="vault_rebuild_title">以前のインストールのファイル</string>
     <string name="vault_rebuild_body">保管庫フォルダーに暗号化されたファイルが見つかりました。リストに復元しますか？</string>
     <string name="vault_rebuild_action">リストを復元</string>
@@ -739,11 +739,11 @@
     <string name="growth_range_1y">1年間</string>
     <string name="growth_delta_up">%1$s 増加</string>
     <string name="growth_delta_down">%1$s 減少</string>
-    <string name="growth_empty">履歴がまだ十分ではありません。Findex は毎日ストレージを記録します。</string>
+    <string name="growth_empty">履歴がまだ十分ではありません。Folvira は毎日ストレージを記録します。</string>
     <string name="viewer_pdf_dark_pages">ダークページ</string>
     <string name="settings_builtin_viewers">内蔵ビューアー</string>
-    <string name="settings_builtin_viewers_desc">写真、動画、PDF、テキスト、音声を Findex で開きます。オフにするとデフォルトアプリを使用します</string>
-    <string name="widget_label">Findex ストレージ</string>
+    <string name="settings_builtin_viewers_desc">写真、動画、PDF、テキスト、音声を Folvira で開きます。オフにするとデフォルトアプリを使用します</string>
+    <string name="widget_label">Folvira ストレージ</string>
     <string name="widget_description">ストレージ使用量、クイッククリーン、ブックマークしたフォルダー</string>
     <string name="widget_used">%1$d%% 使用済み</string>
     <string name="widget_free">%2$s 中 %1$s 空き</string>
@@ -770,7 +770,7 @@
     <string name="share_start">共有を開始</string>
     <string name="share_starting">開始中…</string>
     <string name="share_intro_title">パソコンでファイルを開く</string>
-    <string name="share_intro_body">Findex がこのスマートフォン上で小さな Web サーバーを起動します。同じ Wi-Fi またはテザリング上のブラウザーからワンタイム PIN で開けます。</string>
+    <string name="share_intro_body">Folvira がこのスマートフォン上で小さな Web サーバーを起動します。同じ Wi-Fi またはテザリング上のブラウザーからワンタイム PIN で開けます。</string>
     <string name="share_no_network">先に Wi-Fi に接続するかテザリングをオンにしてください。</string>
     <string name="share_open_url">パソコンのブラウザーで開く</string>
     <string name="share_pin">PIN</string>
@@ -883,7 +883,7 @@
     <string name="sync_conflict_skip">スキップ</string>
     <string name="sync_conflict_skip_desc">両方ともそのまま残し、競合として報告します。</string>
     <string name="sync_mirror_deletes">削除を同期</string>
-    <string name="sync_mirror_deletes_desc">一方で削除されたファイルはもう一方からも削除されます（スマートフォンではゴミ箱へ、サーバーでは .findex-deleted へ移動）。オフの場合はコピーして戻されます。</string>
+    <string name="sync_mirror_deletes_desc">一方で削除されたファイルはもう一方からも削除されます（スマートフォンではゴミ箱へ、サーバーでは .folvira-deleted へ移動）。オフの場合はコピーして戻されます。</string>
     <string name="sync_skip_hidden">隠しファイルをスキップ</string>
     <string name="sync_skip_hidden_desc">.nomedia や .thumbnails など、ドットで始まる名前</string>
     <string name="sync_excludes">除外</string>
@@ -940,7 +940,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">撮影日または追加日</string>
     <string name="analyzer_apps">アプリ</string>
-    <string name="analyzer_apps_access">各アプリの使用容量を表示するには、Findex に使用状況へのアクセスを許可してください。</string>
+    <string name="analyzer_apps_access">各アプリの使用容量を表示するには、Folvira に使用状況へのアクセスを許可してください。</string>
     <string name="analyzer_apps_allow">アクセスを許可</string>
     <string name="analyzer_other_files">その他のファイル</string>
 
@@ -950,7 +950,7 @@
     <string name="settings_analytics_desc">使用された画面や機能と、おおよその都市を送信します。ファイル名や内容は送信されません。これがオフのときでもクラッシュレポートは送信されます。</string>
     <string name="settings_feedback">フィードバックを送信</string>
     <string name="settings_feedback_desc">アプリを評価したり、アイデアの共有や問題の報告を行ったりします</string>
-    <string name="rate_title">Findex の使い心地はいかがですか？</string>
+    <string name="rate_title">Folvira の使い心地はいかがですか？</string>
 
     <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
     <string name="feedback_device_note">フィードバックと一緒に送信される情報: Android バージョン、端末モデル、言語、%1$s</string>

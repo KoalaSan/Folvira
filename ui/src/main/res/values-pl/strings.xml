@@ -43,7 +43,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">Twoje pliki, pięknie uporządkowane</string>
-    <string name="onboarding_body">Findex potrzebuje dostępu do wszystkich plików, aby przeglądać, kopiować, kompresować i czyścić pamięć.</string>
+    <string name="onboarding_body">Folvira potrzebuje dostępu do wszystkich plików, aby przeglądać, kopiować, kompresować i czyścić pamięć.</string>
     <string name="onboarding_point_access">Przeglądaj każdy folder, kartę SD i dysk USB</string>
     <string name="onboarding_point_fast">Kopiuj, przenoś i pakuj do ZIP w tle</string>
     <string name="onboarding_point_private">Wszystko pozostaje na Twoim urządzeniu</string>
@@ -57,11 +57,11 @@
     <string name="onboarding_granted">Przyznano</string>
     <string name="onboarding_continue">Dalej</string>
     <string name="onboarding_storage_required">Zezwól na dostęp do wszystkich plików, aby kontynuować</string>
-    <string name="onboarding_notify_hint">Bez powiadomień postęp jest widoczny tylko w aplikacji Findex</string>
+    <string name="onboarding_notify_hint">Bez powiadomień postęp jest widoczny tylko w aplikacji Folvira</string>
     <string name="error_no_app">Żadna aplikacja nie może otworzyć tego pliku</string>
-    <string name="save_to_findex">Zapisz w Findex</string>
+    <string name="save_to_findex">Zapisz w Folvira</string>
     <string name="save_to_findex_hint">Otwórz folder, a następnie dotknij Zapisz</string>
-    <string name="error_open_unsupported">Findex nie może otworzyć tego pliku</string>
+    <string name="error_open_unsupported">Folvira nie może otworzyć tego pliku</string>
 
     <!-- Tabs -->
     <string name="tab_device">Urządzenie</string>
@@ -251,7 +251,7 @@
     <string name="ig_not_found">Nie znaleziono multimediów Instagrama na tym urządzeniu.</string>
     <string name="app_media_files">Dokumenty i inne pliki</string>
     <string name="app_cleaner_title">Czyszczenie aplikacji</string>
-    <string name="app_cleaner_hint">Pozostałości po usuniętych aplikacjach i pamięć podręczna dostępna dla Findex.</string>
+    <string name="app_cleaner_hint">Pozostałości po usuniętych aplikacjach i pamięć podręczna dostępna dla Folvira.</string>
     <string name="app_cleaner_empty">Nie znaleziono pozostałości. Android 11 i nowsze ograniczają dostęp do prywatnej pamięci podręcznej innych aplikacji.</string>
     <string name="app_leftovers">Pozostałe foldery</string>
     <string name="app_leftovers_desc">Foldery odinstalowanych aplikacji w Android/media, data i obb</string>
@@ -295,7 +295,7 @@
     <string name="settings_updates">Aktualizacje</string>
     <string name="settings_updates_subtitle">Automatyczne aktualizacje, kanał wydań i sprawdzanie nowej wersji</string>
     <string name="settings_auto_update">Automatyczne aktualizacje</string>
-    <string name="settings_auto_update_desc">Sprawdzaj GitHub codziennie w tle oraz przy uruchomieniu Findex</string>
+    <string name="settings_auto_update_desc">Sprawdzaj GitHub codziennie w tle oraz przy uruchomieniu Folvira</string>
     <string name="updates_title">Aktualizacje</string>
     <string name="updates_current">Zainstalowana wersja %1$s</string>
     <string name="settings_channel">Kanał wydań</string>
@@ -318,7 +318,7 @@
     <string name="update_notification_channel_name">Aktualizacje aplikacji</string>
     <string name="update_notification_title">Dostępna aktualizacja: %1$s</string>
     <string name="update_notification_body">Dotknij, aby zobaczyć opis wydania i zainstalować</string>
-    <string name="about_title">O aplikacji Findex</string>
+    <string name="about_title">O aplikacji Folvira</string>
     <string name="about_section_app">Aplikacja</string>
     <string name="about_version_build">Wersja %1$s · kompilacja %2$d</string>
     <string name="about_source_code">Kod źródłowy</string>
@@ -327,7 +327,7 @@
     <string name="about_portfolio">Portfolio</string>
     <string name="about_section_open_source">Otwarte oprogramowanie</string>
     <string name="about_acknowledgements">Podziękowania</string>
-    <string name="about_acknowledgements_subtitle">Biblioteki i projekty, na których oparto Findex</string>
+    <string name="about_acknowledgements_subtitle">Biblioteki i projekty, na których oparto Folvira</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Utwórz archiwum</string>
@@ -507,11 +507,11 @@
     <string name="network_edit_title">Edytuj serwer sieciowy</string>
     <string name="network_save">Przetestuj i zapisz</string>
     <string name="network_password_keep_note">Pozostaw puste, aby zachować bieżące hasło.</string>
-    <string name="network_password_not_saved_note">Nie zapisano. Zostaniesz poproszony o hasło raz przy każdym otwarciu aplikacji Findex.</string>
+    <string name="network_password_not_saved_note">Nie zapisano. Zostaniesz poproszony o hasło raz przy każdym otwarciu aplikacji Folvira.</string>
     <string name="network_error_password_required">Do połączenia wymagane jest hasło</string>
     <string name="network_unlock">Odblokuj</string>
     <string name="network_unlock_title">Połącz z „%1$s”</string>
-    <string name="network_unlock_body">Hasło dla %1$s. Przechowywane do momentu zamknięcia aplikacji Findex.</string>
+    <string name="network_unlock_body">Hasło dla %1$s. Przechowywane do momentu zamknięcia aplikacji Folvira.</string>
     <string name="network_status_offline">Rozłączono. %1$s</string>
     <string name="network_retry">Ponów połączenie</string>
     <string name="network_remove">Usuń serwer</string>
@@ -682,7 +682,7 @@
     <string name="vault_password_new">Nowe hasło</string>
     <string name="vault_password_changed">Hasło zostało zmienione</string>
     <string name="vault_unreadable_title">Nie można odczytać klucza sejfu</string>
-    <string name="vault_unreadable_body">Zaszyfrowane pliki znajdują się w folderze .FindexVault, ale plik vault.key zaginął lub jest uszkodzony. Przywróć vault.key z kopii zapasowej, aby je otworzyć. Nowy sejf nie został utworzony, więc pliki można nadal odzyskać.</string>
+    <string name="vault_unreadable_body">Zaszyfrowane pliki znajdują się w folderze .FolviraVault, ale plik vault.key zaginął lub jest uszkodzony. Przywróć vault.key z kopii zapasowej, aby je otworzyć. Nowy sejf nie został utworzony, więc pliki można nadal odzyskać.</string>
     <string name="vault_rebuild_title">Pliki z poprzedniej instalacji</string>
     <string name="vault_rebuild_body">W folderze sejfu znaleziono zaszyfrowane pliki. Przywrócić je na listę?</string>
     <string name="vault_rebuild_action">Przywróć listę</string>
@@ -773,11 +773,11 @@
     <string name="growth_range_1y">1 rok</string>
     <string name="growth_delta_up">Wzrost o %1$s</string>
     <string name="growth_delta_down">Spadek o %1$s</string>
-    <string name="growth_empty">Za mało danych historycznych. Findex codziennie zapisuje stan pamięci.</string>
+    <string name="growth_empty">Za mało danych historycznych. Folvira codziennie zapisuje stan pamięci.</string>
     <string name="viewer_pdf_dark_pages">Ciemne strony</string>
     <string name="settings_builtin_viewers">Wbudowane przeglądarki</string>
-    <string name="settings_builtin_viewers_desc">Otwieraj zdjęcia, filmy, PDF-y, tekst i dźwięk w Findex. Wyłączenie używa domyślnych aplikacji</string>
-    <string name="widget_label">Pamięć Findex</string>
+    <string name="settings_builtin_viewers_desc">Otwieraj zdjęcia, filmy, PDF-y, tekst i dźwięk w Folvira. Wyłączenie używa domyślnych aplikacji</string>
+    <string name="widget_label">Pamięć Folvira</string>
     <string name="widget_description">Wykorzystanie pamięci, szybkie czyszczenie i foldery z zakładek</string>
     <string name="widget_used">Zajęto %1$d%%</string>
     <string name="widget_free">Wolne %1$s z %2$s</string>
@@ -804,7 +804,7 @@
     <string name="share_start">Rozpocznij udostępnianie</string>
     <string name="share_starting">Uruchamianie…</string>
     <string name="share_intro_title">Otwórz swoje pliki na komputerze</string>
-    <string name="share_intro_body">Findex uruchamia mały serwer WWW na tym telefonie. Dowolna przeglądarka w tej samej sieci Wi-Fi lub hotspocie może go otworzyć za pomocą jednorazowego kodu PIN.</string>
+    <string name="share_intro_body">Folvira uruchamia mały serwer WWW na tym telefonie. Dowolna przeglądarka w tej samej sieci Wi-Fi lub hotspocie może go otworzyć za pomocą jednorazowego kodu PIN.</string>
     <string name="share_no_network">Najpierw połącz się z Wi-Fi lub włącz hotspot.</string>
     <string name="share_open_url">Otwórz w przeglądarce na komputerze</string>
     <string name="share_pin">PIN</string>
@@ -924,7 +924,7 @@
     <string name="sync_conflict_skip">Pomiń</string>
     <string name="sync_conflict_skip_desc">Pozostaw oba pliki bez zmian i zgłoś konflikt.</string>
     <string name="sync_mirror_deletes">Synchronizuj usunięcia</string>
-    <string name="sync_mirror_deletes_desc">Plik usunięty po jednej stronie jest usuwany po drugiej: do Kosza na telefonie, do .findex-deleted na serwerze. Wyłączone: jest kopiowany z powrotem.</string>
+    <string name="sync_mirror_deletes_desc">Plik usunięty po jednej stronie jest usuwany po drugiej: do Kosza na telefonie, do .folvira-deleted na serwerze. Wyłączone: jest kopiowany z powrotem.</string>
     <string name="sync_skip_hidden">Pomiń ukryte pliki</string>
     <string name="sync_skip_hidden_desc">Nazwy zaczynające się od kropki, np. .nomedia i .thumbnails</string>
     <string name="sync_excludes">Wyklucz</string>
@@ -993,7 +993,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Data wykonania lub dodania</string>
     <string name="analyzer_apps">Aplikacje</string>
-    <string name="analyzer_apps_access">Aby zobaczyć, ile miejsca zajmuje każda aplikacja, przyznaj Findex dostęp do danych o użyciu.</string>
+    <string name="analyzer_apps_access">Aby zobaczyć, ile miejsca zajmuje każda aplikacja, przyznaj Folvira dostęp do danych o użyciu.</string>
     <string name="analyzer_apps_allow">Przyznaj dostęp</string>
     <string name="analyzer_other_files">Inne pliki</string>
 
@@ -1003,7 +1003,7 @@
     <string name="settings_analytics_desc">Wysyłaj informacje o używanych ekranach i funkcjach wraz z przybliżonym miastem. Nigdy nazwy ani zawartość plików. Raporty o awariach są wysyłane nawet wtedy, gdy ta opcja jest wyłączona.</string>
     <string name="settings_feedback">Prześlij opinię</string>
     <string name="settings_feedback_desc">Oceń aplikację, podziel się pomysłem lub zgłoś problem</string>
-    <string name="rate_title">Jak oceniasz Findex?</string>
+    <string name="rate_title">Jak oceniasz Folvira?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">Co chcesz zobaczyć w aplikacji?</string>

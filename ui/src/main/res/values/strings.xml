@@ -1,10 +1,10 @@
 <resources>
     <!-- App & Branding -->
-    <string name="app_name" translatable="false">Findex</string>
+    <string name="app_name" translatable="false">Folvira</string>
     <string name="app_tagline">Material 3 Expressive File Explorer</string>
 
     <!-- Navigation Drawer -->
-    <string name="drawer_title" translatable="false">Findex</string>
+    <string name="drawer_title" translatable="false">Folvira</string>
     <string name="drawer_subtitle">Files &amp; Cloud Storage</string>
     <string name="nav_home">Home</string>
     <string name="nav_storage_graph">Storage Graph</string>
@@ -44,7 +44,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">Your files, beautifully organised</string>
-    <string name="onboarding_body">Findex needs access to all files to browse, copy, compress and clean your storage.</string>
+    <string name="onboarding_body">Folvira needs access to all files to browse, copy, compress and clean your storage.</string>
     <string name="onboarding_point_access">Browse every folder, SD card and USB drive</string>
     <string name="onboarding_point_fast">Copy, move and zip in the background</string>
     <string name="onboarding_point_private">Everything stays on your device</string>
@@ -58,11 +58,11 @@
     <string name="onboarding_granted">Granted</string>
     <string name="onboarding_continue">Continue</string>
     <string name="onboarding_storage_required">Allow all files access to continue</string>
-    <string name="onboarding_notify_hint">Without notifications, progress shows only inside Findex</string>
+    <string name="onboarding_notify_hint">Without notifications, progress shows only inside Folvira</string>
     <string name="error_no_app">No app can open this file</string>
-    <string name="save_to_findex">Save to Findex</string>
+    <string name="save_to_findex">Save to Folvira</string>
     <string name="save_to_findex_hint">Open a folder, then tap Save</string>
-    <string name="error_open_unsupported">Findex can\'t open this file</string>
+    <string name="error_open_unsupported">Folvira can\'t open this file</string>
 
     <!-- Tabs -->
     <string name="tab_device">Device</string>
@@ -242,7 +242,7 @@
     <string name="ig_not_found">Instagram media not found on this device.</string>
     <string name="app_media_files">Documents &amp; other files</string>
     <string name="app_cleaner_title">App Cleaner</string>
-    <string name="app_cleaner_hint">Leftovers of removed apps and cache Findex can reach.</string>
+    <string name="app_cleaner_hint">Leftovers of removed apps and cache Folvira can reach.</string>
     <string name="app_cleaner_empty">No leftovers found. Android 11 and later keep other apps\' private cache out of reach.</string>
     <string name="app_leftovers">Leftover folders</string>
     <string name="app_leftovers_desc">Folders of uninstalled apps in Android/media, data and obb</string>
@@ -288,7 +288,7 @@
     <string name="settings_updates">Updates</string>
     <string name="settings_updates_subtitle">Automatic updates, release channel and checking for a new version</string>
     <string name="settings_auto_update">Automatic updates</string>
-    <string name="settings_auto_update_desc">Check GitHub daily in the background and when Findex opens</string>
+    <string name="settings_auto_update_desc">Check GitHub daily in the background and when Folvira opens</string>
     <string name="updates_title">Updates</string>
     <string name="updates_current">Installed version %1$s</string>
     <string name="settings_channel">Release channel</string>
@@ -311,7 +311,7 @@
     <string name="update_notification_channel_name">App Updates</string>
     <string name="update_notification_title">Update available: %1$s</string>
     <string name="update_notification_body">Tap to view release notes and install</string>
-    <string name="about_title">About Findex</string>
+    <string name="about_title">About Folvira</string>
     <string name="about_section_app">App</string>
     <string name="about_version_build">Version %1$s · build %2$d</string>
     <string name="about_source_code">Source code</string>
@@ -321,7 +321,7 @@
     <string name="about_portfolio">Portfolio</string>
     <string name="about_section_open_source">Open source</string>
     <string name="about_acknowledgements">Acknowledgements</string>
-    <string name="about_acknowledgements_subtitle">Libraries and projects Findex is built on</string>
+    <string name="about_acknowledgements_subtitle">Libraries and projects Folvira is built on</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Create Archive</string>
@@ -502,11 +502,11 @@
     <string name="network_edit_title">Edit network server</string>
     <string name="network_save">Test and save</string>
     <string name="network_password_keep_note">Leave empty to keep the current password.</string>
-    <string name="network_password_not_saved_note">Not saved. You will be asked once each time you open Findex.</string>
+    <string name="network_password_not_saved_note">Not saved. You will be asked once each time you open Folvira.</string>
     <string name="network_error_password_required">Password needed to connect</string>
     <string name="network_unlock">Unlock</string>
     <string name="network_unlock_title">Connect to “%1$s”</string>
-    <string name="network_unlock_body">Password for %1$s. Kept until you close Findex.</string>
+    <string name="network_unlock_body">Password for %1$s. Kept until you close Folvira.</string>
     <string name="network_status_offline">Disconnected. %1$s</string>
     <string name="network_retry">Retry connection</string>
     <string name="network_remove">Remove server</string>
@@ -669,7 +669,7 @@
     <string name="vault_password_new">New password</string>
     <string name="vault_password_changed">Password changed</string>
     <string name="vault_unreadable_title">Vault key can\'t be read</string>
-    <string name="vault_unreadable_body">Encrypted files are in the .FindexVault folder, but its vault.key file is missing or damaged. Restore vault.key from a backup to open them. A new vault is not created, so the files stay recoverable.</string>
+    <string name="vault_unreadable_body">Encrypted files are in the .FolviraVault folder, but its vault.key file is missing or damaged. Restore vault.key from a backup to open them. A new vault is not created, so the files stay recoverable.</string>
     <string name="vault_rebuild_title">Files from an earlier install</string>
     <string name="vault_rebuild_body">Encrypted files were found in the vault folder. Restore them to the list?</string>
     <string name="vault_rebuild_action">Restore list</string>
@@ -769,11 +769,11 @@
     <string name="growth_range_1y">1 year</string>
     <string name="growth_delta_up">Up %1$s</string>
     <string name="growth_delta_down">Down %1$s</string>
-    <string name="growth_empty">Not enough history yet. Findex records storage daily.</string>
+    <string name="growth_empty">Not enough history yet. Folvira records storage daily.</string>
     <string name="viewer_pdf_dark_pages">Dark pages</string>
     <string name="settings_builtin_viewers">Built-in viewers</string>
-    <string name="settings_builtin_viewers_desc">Open photos, videos, PDFs, text and audio in Findex. Off uses your default apps</string>
-    <string name="widget_label">Findex storage</string>
+    <string name="settings_builtin_viewers_desc">Open photos, videos, PDFs, text and audio in Folvira. Off uses your default apps</string>
+    <string name="widget_label">Folvira storage</string>
     <string name="widget_description">Storage use, quick clean and your bookmarked folders</string>
     <string name="widget_used">%1$d%% used</string>
     <string name="widget_free">%1$s free of %2$s</string>
@@ -799,7 +799,7 @@
     <string name="share_start">Start sharing</string>
     <string name="share_starting">Starting…</string>
     <string name="share_intro_title">Open your files on a computer</string>
-    <string name="share_intro_body">Findex starts a small web server on this phone. Any browser on the same Wi-Fi or hotspot can open it with a one-time PIN.</string>
+    <string name="share_intro_body">Folvira starts a small web server on this phone. Any browser on the same Wi-Fi or hotspot can open it with a one-time PIN.</string>
     <string name="share_no_network">Connect to Wi-Fi or turn on the hotspot first.</string>
     <string name="share_open_url">Open in a browser on your computer</string>
     <string name="share_pin">PIN</string>
@@ -912,7 +912,7 @@
     <string name="sync_conflict_skip">Skip</string>
     <string name="sync_conflict_skip_desc">Leave both alone and report the conflict.</string>
     <string name="sync_mirror_deletes">Sync deletions</string>
-    <string name="sync_mirror_deletes_desc">A file deleted on one side is removed on the other: to the Recycle Bin on the phone, to .findex-deleted on the server. Off: it is copied back.</string>
+    <string name="sync_mirror_deletes_desc">A file deleted on one side is removed on the other: to the Recycle Bin on the phone, to .folvira-deleted on the server. Off: it is copied back.</string>
     <string name="sync_skip_hidden">Skip hidden files</string>
     <string name="sync_skip_hidden_desc">Names starting with a dot, like .nomedia and .thumbnails</string>
     <string name="sync_excludes">Exclude</string>
@@ -973,7 +973,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Date taken or added</string>
     <string name="analyzer_apps">Apps</string>
-    <string name="analyzer_apps_access">To see how much space each app takes, allow usage access for Findex.</string>
+    <string name="analyzer_apps_access">To see how much space each app takes, allow usage access for Folvira.</string>
     <string name="analyzer_apps_allow">Allow usage access</string>
     <string name="analyzer_other_files">Other files</string>
 
@@ -983,7 +983,7 @@
     <string name="settings_analytics_desc">Send which screens and features are used, with an approximate city. Never file names or contents. Crash reports are sent even when this is off.</string>
     <string name="settings_feedback">Send feedback</string>
     <string name="settings_feedback_desc">Rate the app, share an idea or report a problem</string>
-    <string name="rate_title">How do you like Findex?</string>
+    <string name="rate_title">How do you like Folvira?</string>
 
     <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
     <string name="feedback_device_note">Sent with your feedback: Android version, phone model, language, %1$s</string>
@@ -1014,4 +1014,6 @@
     <string name="dwell_thanks">Thank you</string>
     <string name="dwell_title">Send feedback</string>
     <string name="dwell_too_long">Too long. Letters to remove: %1$d</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="report_problem_desc">Review an optional diagnostic report before opening GitHub.</string>
 </resources>

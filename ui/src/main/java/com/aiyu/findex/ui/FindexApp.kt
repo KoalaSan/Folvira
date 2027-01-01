@@ -1,9 +1,5 @@
 package com.aiyu.findex.ui
 
-import io.github.aiyuayaan.dwell.FeedbackKind
-import com.aiyu.findex.ui.components.FeedbackDialog
-import io.github.aiyuayaan.dwell.feedback.FeedbackOptions
-import io.github.aiyuayaan.dwell.feedback.FeedbackTexts
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -271,16 +267,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val onHome = backStackEntry?.destination?.hasRoute(HomeRoute::class) == true
-    // Only on Home, so it never lands on top of a file being viewed.
-    if (askRating && onHome) {
-        LaunchedEffect(Unit) { onRatingShown() }
-        FeedbackDialog(
-            onDismiss = onRatingClosed,
-            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) onRated() },
-            options = FeedbackOptions(kind = FeedbackKind.RATING),
-            texts = FeedbackTexts.defaults().copy(title = stringResource(R.string.rate_title)),
-        )
-    }
+    // This fork does not prompt for ratings or send usage data.
     // Onboarding is the only place permissions are asked: storage is required, notifications once.
     val startDestination: Any = remember {
         val context = navController.context

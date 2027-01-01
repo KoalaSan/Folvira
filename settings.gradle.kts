@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Findex"
+rootProject.name = "Folvira"
 include(":app")
 include(":core")
 include(":ui")

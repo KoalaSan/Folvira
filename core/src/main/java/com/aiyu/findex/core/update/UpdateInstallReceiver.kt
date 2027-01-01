@@ -26,7 +26,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> Unit
             PackageInstaller.STATUS_FAILURE_ABORTED -> updates.dismiss()
-            PackageInstaller.STATUS_FAILURE_CONFLICT -> updates.fail("This APK is signed with a different key from the installed build. Uninstall the installed copy first; that removes its data.")
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> updates.fail("This APK has a different signature. Keep the installed copy and wait for a compatible update.")
             else -> updates.fail(intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "The install failed")
         }
     }

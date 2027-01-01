@@ -5,8 +5,11 @@ import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import io.github.aiyuayaan.dwell.FeedbackKind
 import android.os.Build
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import es.koalasan.suite.report.SuiteReports
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -70,7 +73,6 @@ import com.aiyu.findex.ui.components.readableGutter
 import com.aiyu.findex.ui.components.SectionHeader
 import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.SettingItem
-import com.aiyu.findex.ui.components.FeedbackDialog
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.theme.isDark
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -110,14 +112,7 @@ fun SettingsScreen(
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val appearanceCount = if (dynamicSupported) 4 else 3
     val currentLanguage = AppLocale.current(LocalContext.current)
-    var feedback by rememberSaveable { mutableStateOf(false) }
-    if (feedback) {
-        FeedbackDialog(
-            onDismiss = { feedback = false },
-            // A rating given here ends the asking.
-            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) viewModel.rated() },
-        )
-    }
+    val context = LocalContext.current
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -210,14 +205,12 @@ fun SettingsScreen(
                     modifier = Modifier.clip(groupedShape(0, 1)).clickable(onClick = onOpenUpdates)
                 )
             }
-            item { SectionHeader(stringResource(R.string.settings_analytics_section)) }
-            item { SwitchRow(Icons.Rounded.BarChart, R.string.settings_analytics, R.string.settings_analytics_desc, settings.analytics, viewModel::setAnalytics, groupedShape(0, 2)) }
             item {
                 SettingItem(
-                    headlineContent = { Text(stringResource(R.string.settings_feedback)) },
-                    supportingContent = { Text(stringResource(R.string.settings_feedback_desc)) },
+                    headlineContent = { Text(stringResource(R.string.report_problem)) },
+                    supportingContent = { Text(stringResource(R.string.report_problem_desc)) },
                     leadingContent = { Icon(Icons.Rounded.Feedback, null) },
-                    modifier = Modifier.clip(groupedShape(1, 2)).clickable { feedback = true }
+                    modifier = Modifier.clip(groupedShape(0, 1)).clickable { context.findActivity()?.let { SuiteReports.show(it, "KoalaSan/Folvira") } }
                 )
             }
             item { SectionHeader(stringResource(R.string.settings_about)) }
@@ -256,3 +249,11 @@ private fun SwitchRow(
     )
 }
 
+
+
+// Compose may wrap the Activity when applying the app's selected locale.
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> if (baseContext === this) null else baseContext.findActivity()
+    else -> null
+}

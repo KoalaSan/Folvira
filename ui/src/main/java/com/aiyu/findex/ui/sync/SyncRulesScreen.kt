@@ -107,7 +107,7 @@ class SyncRulesViewModel @Inject constructor(
                 name = "",
                 sourceDir = source,
                 serverId = 0,
-                remoteDir = "Findex/${File(source).name}"
+                remoteDir = "Folvira/${File(source).name}"
             )
         }
     }
@@ -210,7 +210,7 @@ fun SyncRulesScreen(onBack: () -> Unit, viewModel: SyncRulesViewModel = hiltView
                         if (File(path).isDirectory) {
                             FilterChip(
                                 selected = source == path,
-                                onClick = { source = path; remote = "Findex/${File(path).name}" },
+                                onClick = { source = path; remote = "Folvira/${File(path).name}" },
                                 label = { Text(sub.substringAfterLast('/')) }
                             )
                         }

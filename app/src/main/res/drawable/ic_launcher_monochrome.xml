@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Findex mark: an F built from list rows, the dot is the found item. Drawn on a 256 grid, scaled into the 66dp safe zone. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group android:scaleX="0.3" android:scaleY="0.3" android:translateX="15" android:translateY="15.6">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M88,48 H176 A20,20 0 0 1 176,88 H108 V118 H124 A20,20 0 0 1 124,158 H108 V188 A20,20 0 0 1 68,188 V68 A20,20 0 0 1 88,48 Z" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M152,138 A20,20 0 1 1 192,138 A20,20 0 1 1 152,138 Z" />
-    </group>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M24,32 Q24,27 29,27 H46 L55,37 H79 Q84,37 84,42 V76 Q84,81 79,81 H29 Q24,81 24,76 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M31,38 H77 Q81,38 81,42 V47 H31 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M34,59 H68 Q70,59 70,61 Q70,63 68,63 H34 Q32,63 32,61 Q32,59 34,59 Z M34,69 H59 Q61,69 61,71 Q61,73 59,73 H34 Q32,73 32,71 Q32,69 34,69 Z"/>
 </vector>

@@ -44,7 +44,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">Ваши файлы в идеальном порядке</string>
-    <string name="onboarding_body">Findex нужен доступ ко всем файлам для просмотра, копирования, сжатия и очистки памяти.</string>
+    <string name="onboarding_body">Folvira нужен доступ ко всем файлам для просмотра, копирования, сжатия и очистки памяти.</string>
     <string name="onboarding_point_access">Просмотр всех папок, SD-карты и USB-накопителя</string>
     <string name="onboarding_point_fast">Копирование, перемещение и архивация в фоне</string>
     <string name="onboarding_point_private">Всё остаётся на вашем устройстве</string>
@@ -58,11 +58,11 @@
     <string name="onboarding_granted">Предоставлено</string>
     <string name="onboarding_continue">Продолжить</string>
     <string name="onboarding_storage_required">Разрешите доступ ко всем файлам, чтобы продолжить</string>
-    <string name="onboarding_notify_hint">Без уведомлений прогресс отображается только внутри Findex</string>
+    <string name="onboarding_notify_hint">Без уведомлений прогресс отображается только внутри Folvira</string>
     <string name="error_no_app">Нет приложения для открытия этого файла</string>
-    <string name="save_to_findex">Сохранить в Findex</string>
+    <string name="save_to_findex">Сохранить в Folvira</string>
     <string name="save_to_findex_hint">Откройте папку и нажмите «Сохранить»</string>
-    <string name="error_open_unsupported">Findex не может открыть этот файл</string>
+    <string name="error_open_unsupported">Folvira не может открыть этот файл</string>
 
     <!-- Tabs -->
     <string name="tab_device">Устройство</string>
@@ -252,7 +252,7 @@
     <string name="ig_not_found">Медиафайлы Instagram не найдены на этом устройстве.</string>
     <string name="app_media_files">Документы и прочие файлы</string>
     <string name="app_cleaner_title">Очистка приложений</string>
-    <string name="app_cleaner_hint">Остатки удалённых приложений и кэш, доступный Findex.</string>
+    <string name="app_cleaner_hint">Остатки удалённых приложений и кэш, доступный Folvira.</string>
     <string name="app_cleaner_empty">Остатки не найдены. На Android 11 и выше личный кэш других приложений недоступен.</string>
     <string name="app_leftovers">Оставшиеся папки</string>
     <string name="app_leftovers_desc">Папки удалённых приложений в Android/media, data и obb</string>
@@ -298,7 +298,7 @@
     <string name="settings_updates">Обновления</string>
     <string name="settings_updates_subtitle">Автообновления, канал обновлений и проверка новой версии</string>
     <string name="settings_auto_update">Автообновления</string>
-    <string name="settings_auto_update_desc">Ежедневно проверять GitHub в фоне и при открытии Findex</string>
+    <string name="settings_auto_update_desc">Ежедневно проверять GitHub в фоне и при открытии Folvira</string>
     <string name="updates_title">Обновления</string>
     <string name="updates_current">Установлена версия %1$s</string>
     <string name="settings_channel">Канал обновлений</string>
@@ -321,7 +321,7 @@
     <string name="update_notification_channel_name">Обновления приложения</string>
     <string name="update_notification_title">Доступно обновление: %1$s</string>
     <string name="update_notification_body">Нажмите, чтобы посмотреть список изменений и установить</string>
-    <string name="about_title">О Findex</string>
+    <string name="about_title">О Folvira</string>
     <string name="about_section_app">Приложение</string>
     <string name="about_version_build">Версия %1$s · сборка %2$d</string>
     <string name="about_source_code">Исходный код</string>
@@ -330,7 +330,7 @@
     <string name="about_portfolio">Портфолио</string>
     <string name="about_section_open_source">Открытый код</string>
     <string name="about_acknowledgements">Благодарности</string>
-    <string name="about_acknowledgements_subtitle">Библиотеки и проекты, на которых построен Findex</string>
+    <string name="about_acknowledgements_subtitle">Библиотеки и проекты, на которых построен Folvira</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Создать архив</string>
@@ -511,11 +511,11 @@
     <string name="network_edit_title">Редактировать сетевой сервер</string>
     <string name="network_save">Проверить и сохранить</string>
     <string name="network_password_keep_note">Оставьте пустым, чтобы сохранить текущий пароль.</string>
-    <string name="network_password_not_saved_note">Не сохраняется. Запрашивается один раз при каждом запуске Findex.</string>
+    <string name="network_password_not_saved_note">Не сохраняется. Запрашивается один раз при каждом запуске Folvira.</string>
     <string name="network_error_password_required">Для подключения нужен пароль</string>
     <string name="network_unlock">Разблокировать</string>
     <string name="network_unlock_title">Подключение к «%1$s»</string>
-    <string name="network_unlock_body">Пароль для %1$s. Хранится до закрытия Findex.</string>
+    <string name="network_unlock_body">Пароль для %1$s. Хранится до закрытия Folvira.</string>
     <string name="network_status_offline">Отключено. %1$s</string>
     <string name="network_retry">Повторить подключение</string>
     <string name="network_remove">Удалить сервер</string>
@@ -686,7 +686,7 @@
     <string name="vault_password_new">Новый пароль</string>
     <string name="vault_password_changed">Пароль изменён</string>
     <string name="vault_unreadable_title">Не удаётся прочитать ключ сейфа</string>
-    <string name="vault_unreadable_body">Зашифрованные файлы находятся в папке .FindexVault, но файл vault.key отсутствует или повреждён. Восстановите vault.key из резервной копии, чтобы открыть их. Новый сейф не создаётся, поэтому файлы остаются доступными для восстановления.</string>
+    <string name="vault_unreadable_body">Зашифрованные файлы находятся в папке .FolviraVault, но файл vault.key отсутствует или повреждён. Восстановите vault.key из резервной копии, чтобы открыть их. Новый сейф не создаётся, поэтому файлы остаются доступными для восстановления.</string>
     <string name="vault_rebuild_title">Файлы от прежней установки</string>
     <string name="vault_rebuild_body">В папке сейфа найдены зашифрованные файлы. Восстановить их в списке?</string>
     <string name="vault_rebuild_action">Восстановить список</string>
@@ -777,11 +777,11 @@
     <string name="growth_range_1y">1 год</string>
     <string name="growth_delta_up">Плюс %1$s</string>
     <string name="growth_delta_down">Минус %1$s</string>
-    <string name="growth_empty">Пока недостаточно данных. Findex записывает состояние памяти ежедневно.</string>
+    <string name="growth_empty">Пока недостаточно данных. Folvira записывает состояние памяти ежедневно.</string>
     <string name="viewer_pdf_dark_pages">Тёмные страницы</string>
     <string name="settings_builtin_viewers">Встроенные просмотрщики</string>
-    <string name="settings_builtin_viewers_desc">Открывать фото, видео, PDF, текст и аудио в Findex. Если выключено, используются приложения по умолчанию</string>
-    <string name="widget_label">Память Findex</string>
+    <string name="settings_builtin_viewers_desc">Открывать фото, видео, PDF, текст и аудио в Folvira. Если выключено, используются приложения по умолчанию</string>
+    <string name="widget_label">Память Folvira</string>
     <string name="widget_description">Использование памяти, быстрая очистка и папки в закладках</string>
     <string name="widget_used">Занято %1$d%%</string>
     <string name="widget_free">Свободно %1$s из %2$s</string>
@@ -808,7 +808,7 @@
     <string name="share_start">Начать обмен</string>
     <string name="share_starting">Запуск…</string>
     <string name="share_intro_title">Откройте файлы на компьютере</string>
-    <string name="share_intro_body">Findex запускает небольшой веб-сервер на этом телефоне. Любой браузер в той же сети Wi-Fi или точке доступа сможет открыть его с помощью одноразового PIN-кода.</string>
+    <string name="share_intro_body">Folvira запускает небольшой веб-сервер на этом телефоне. Любой браузер в той же сети Wi-Fi или точке доступа сможет открыть его с помощью одноразового PIN-кода.</string>
     <string name="share_no_network">Сначала подключитесь к Wi-Fi или включите точку доступа.</string>
     <string name="share_open_url">Откройте в браузере на компьютере</string>
     <string name="share_pin">PIN</string>
@@ -939,7 +939,7 @@
     <string name="sync_conflict_skip">Пропустить</string>
     <string name="sync_conflict_skip_desc">Оставить оба файла без изменений и сообщить о конфликте.</string>
     <string name="sync_mirror_deletes">Синхронизировать удаления</string>
-    <string name="sync_mirror_deletes_desc">Файл, удалённый на одной стороне, удаляется на другой: в Корзину на телефоне, в .findex-deleted на сервере. Выкл.: копируется обратно.</string>
+    <string name="sync_mirror_deletes_desc">Файл, удалённый на одной стороне, удаляется на другой: в Корзину на телефоне, в .folvira-deleted на сервере. Выкл.: копируется обратно.</string>
     <string name="sync_skip_hidden">Пропускать скрытые файлы</string>
     <string name="sync_skip_hidden_desc">Имена, начинающиеся с точки, например .nomedia и .thumbnails</string>
     <string name="sync_excludes">Исключить</string>
@@ -1008,7 +1008,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Дата съёмки или добавления</string>
     <string name="analyzer_apps">Приложения</string>
-    <string name="analyzer_apps_access">Чтобы увидеть, сколько места занимает каждое приложение, разрешите Findex доступ к данным об использовании.</string>
+    <string name="analyzer_apps_access">Чтобы увидеть, сколько места занимает каждое приложение, разрешите Folvira доступ к данным об использовании.</string>
     <string name="analyzer_apps_allow">Разрешить доступ</string>
     <string name="analyzer_other_files">Другие файлы</string>
 
@@ -1019,7 +1019,7 @@
     <string name="settings_feedback">Отправить отзыв</string>
     <string name="settings_feedback_desc">Оцените приложение, поделитесь идеей или сообщите о проблеме</string>
     <string name="feedback_device_note">Отправляется с отзывом: версия Android, модель телефона, язык, %1$s</string>
-    <string name="rate_title">Как вам Findex?</string>
+    <string name="rate_title">Как вам Folvira?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">Что бы вы хотели увидеть?</string>

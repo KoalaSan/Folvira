@@ -41,7 +41,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">Tệp của bạn, được sắp xếp gọn gàng</string>
-    <string name="onboarding_body">Findex cần quyền truy cập tất cả tệp để duyệt, sao chép, nén và dọn dẹp bộ nhớ của bạn.</string>
+    <string name="onboarding_body">Folvira cần quyền truy cập tất cả tệp để duyệt, sao chép, nén và dọn dẹp bộ nhớ của bạn.</string>
     <string name="onboarding_point_access">Duyệt mọi thư mục, thẻ SD và ổ USB</string>
     <string name="onboarding_point_fast">Sao chép, di chuyển và nén trong nền</string>
     <string name="onboarding_point_private">Mọi thứ đều nằm trên thiết bị của bạn</string>
@@ -55,11 +55,11 @@
     <string name="onboarding_granted">Đã cấp quyền</string>
     <string name="onboarding_continue">Tiếp tục</string>
     <string name="onboarding_storage_required">Cho phép truy cập tất cả tệp để tiếp tục</string>
-    <string name="onboarding_notify_hint">Nếu không có thông báo, tiến trình chỉ hiển thị bên trong Findex</string>
+    <string name="onboarding_notify_hint">Nếu không có thông báo, tiến trình chỉ hiển thị bên trong Folvira</string>
     <string name="error_no_app">Không có ứng dụng nào mở được tệp này</string>
-    <string name="save_to_findex">Lưu vào Findex</string>
+    <string name="save_to_findex">Lưu vào Folvira</string>
     <string name="save_to_findex_hint">Mở một thư mục, sau đó nhấn Lưu</string>
-    <string name="error_open_unsupported">Findex không thể mở tệp này</string>
+    <string name="error_open_unsupported">Folvira không thể mở tệp này</string>
 
     <!-- Tabs -->
     <string name="tab_device">Thiết bị</string>
@@ -230,7 +230,7 @@
     <string name="ig_not_found">Không tìm thấy phương tiện Instagram trên thiết bị này.</string>
     <string name="app_media_files">Tài liệu &amp; tệp khác</string>
     <string name="app_cleaner_title">Dọn dẹp ứng dụng</string>
-    <string name="app_cleaner_hint">Dữ liệu thừa của ứng dụng đã gỡ và bộ nhớ đệm mà Findex có thể truy cập.</string>
+    <string name="app_cleaner_hint">Dữ liệu thừa của ứng dụng đã gỡ và bộ nhớ đệm mà Folvira có thể truy cập.</string>
     <string name="app_cleaner_empty">Không tìm thấy dữ liệu thừa. Từ Android 11 trở lên, hệ thống chặn quyền truy cập bộ nhớ đệm riêng tư của ứng dụng khác.</string>
     <string name="app_leftovers">Thư mục còn sót lại</string>
     <string name="app_leftovers_desc">Thư mục của ứng dụng đã gỡ trong Android/media, data và obb</string>
@@ -276,7 +276,7 @@
     <string name="settings_updates">Cập nhật</string>
     <string name="settings_updates_subtitle">Tự động cập nhật, kênh phát hành và kiểm tra phiên bản mới</string>
     <string name="settings_auto_update">Tự động cập nhật</string>
-    <string name="settings_auto_update_desc">Kiểm tra GitHub hằng ngày trong nền và khi mở Findex</string>
+    <string name="settings_auto_update_desc">Kiểm tra GitHub hằng ngày trong nền và khi mở Folvira</string>
     <string name="updates_title">Cập nhật</string>
     <string name="updates_current">Phiên bản đã cài %1$s</string>
     <string name="settings_channel">Kênh phát hành</string>
@@ -299,7 +299,7 @@
     <string name="update_notification_channel_name">Cập nhật ứng dụng</string>
     <string name="update_notification_title">Có bản cập nhật mới: %1$s</string>
     <string name="update_notification_body">Nhấn để xem ghi chú phát hành và cài đặt</string>
-    <string name="about_title">Giới thiệu về Findex</string>
+    <string name="about_title">Giới thiệu về Folvira</string>
     <string name="about_section_app">Ứng dụng</string>
     <string name="about_version_build">Phiên bản %1$s · bản dựng %2$d</string>
     <string name="about_source_code">Mã nguồn</string>
@@ -308,7 +308,7 @@
     <string name="about_portfolio">Hồ sơ năng lực</string>
     <string name="about_section_open_source">Mã nguồn mở</string>
     <string name="about_acknowledgements">Ghi nhận</string>
-    <string name="about_acknowledgements_subtitle">Các thư viện và dự án tạo nên Findex</string>
+    <string name="about_acknowledgements_subtitle">Các thư viện và dự án tạo nên Folvira</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Tạo tệp nén</string>
@@ -477,11 +477,11 @@
     <string name="network_edit_title">Chỉnh sửa máy chủ mạng</string>
     <string name="network_save">Kiểm tra và lưu</string>
     <string name="network_password_keep_note">Để trống để giữ mật khẩu hiện tại.</string>
-    <string name="network_password_not_saved_note">Chưa lưu. Bạn sẽ được hỏi một lần mỗi khi mở Findex.</string>
+    <string name="network_password_not_saved_note">Chưa lưu. Bạn sẽ được hỏi một lần mỗi khi mở Folvira.</string>
     <string name="network_error_password_required">Cần mật khẩu để kết nối</string>
     <string name="network_unlock">Mở khóa</string>
     <string name="network_unlock_title">Kết nối tới “%1$s”</string>
-    <string name="network_unlock_body">Mật khẩu cho %1$s. Được giữ cho đến khi bạn đóng Findex.</string>
+    <string name="network_unlock_body">Mật khẩu cho %1$s. Được giữ cho đến khi bạn đóng Folvira.</string>
     <string name="network_status_offline">Đã ngắt kết nối. %1$s</string>
     <string name="network_retry">Thử kết nối lại</string>
     <string name="network_remove">Xóa máy chủ</string>
@@ -643,7 +643,7 @@
     <string name="vault_password_new">Mật khẩu mới</string>
     <string name="vault_password_changed">Đã đổi mật khẩu</string>
     <string name="vault_unreadable_title">Không thể đọc khóa két bảo mật</string>
-    <string name="vault_unreadable_body">Các tệp đã mã hóa nằm trong thư mục .FindexVault, nhưng tệp vault.key bị thiếu hoặc hỏng. Hãy khôi phục vault.key từ bản sao lưu để mở chúng. Két mới không được tạo để các tệp vẫn có thể khôi phục.</string>
+    <string name="vault_unreadable_body">Các tệp đã mã hóa nằm trong thư mục .FolviraVault, nhưng tệp vault.key bị thiếu hoặc hỏng. Hãy khôi phục vault.key từ bản sao lưu để mở chúng. Két mới không được tạo để các tệp vẫn có thể khôi phục.</string>
     <string name="vault_rebuild_title">Tệp từ lần cài đặt trước</string>
     <string name="vault_rebuild_body">Đã tìm thấy các tệp được mã hóa trong thư mục két bảo mật. Khôi phục chúng vào danh sách?</string>
     <string name="vault_rebuild_action">Khôi phục danh sách</string>
@@ -741,11 +741,11 @@
     <string name="growth_range_1y">1 năm</string>
     <string name="growth_delta_up">Tăng %1$s</string>
     <string name="growth_delta_down">Giảm %1$s</string>
-    <string name="growth_empty">Chưa đủ dữ liệu lịch sử. Findex ghi lại dung lượng bộ nhớ hằng ngày.</string>
+    <string name="growth_empty">Chưa đủ dữ liệu lịch sử. Folvira ghi lại dung lượng bộ nhớ hằng ngày.</string>
     <string name="viewer_pdf_dark_pages">Trang tối</string>
     <string name="settings_builtin_viewers">Trình xem tích hợp</string>
-    <string name="settings_builtin_viewers_desc">Mở ảnh, video, PDF, văn bản và âm thanh trong Findex. Tắt sẽ dùng ứng dụng mặc định của bạn</string>
-    <string name="widget_label">Bộ nhớ Findex</string>
+    <string name="settings_builtin_viewers_desc">Mở ảnh, video, PDF, văn bản và âm thanh trong Folvira. Tắt sẽ dùng ứng dụng mặc định của bạn</string>
+    <string name="widget_label">Bộ nhớ Folvira</string>
     <string name="widget_description">Mức sử dụng bộ nhớ, dọn nhanh và các thư mục đã đánh dấu của bạn</string>
     <string name="widget_used">Đã dùng %1$d%%</string>
     <string name="widget_free">Còn trống %1$s / %2$s</string>
@@ -772,7 +772,7 @@
     <string name="share_start">Bắt đầu chia sẻ</string>
     <string name="share_starting">Đang khởi động…</string>
     <string name="share_intro_title">Mở tệp của bạn trên máy tính</string>
-    <string name="share_intro_body">Findex khởi chạy một máy chủ web nhỏ trên điện thoại này. Mọi trình duyệt trên cùng mạng Wi-Fi hoặc điểm phát sóng đều có thể mở bằng mã PIN dùng một lần.</string>
+    <string name="share_intro_body">Folvira khởi chạy một máy chủ web nhỏ trên điện thoại này. Mọi trình duyệt trên cùng mạng Wi-Fi hoặc điểm phát sóng đều có thể mở bằng mã PIN dùng một lần.</string>
     <string name="share_no_network">Hãy kết nối Wi-Fi hoặc bật điểm phát sóng trước.</string>
     <string name="share_open_url">Mở trong trình duyệt trên máy tính của bạn</string>
     <string name="share_pin">PIN</string>
@@ -885,7 +885,7 @@
     <string name="sync_conflict_skip">Bỏ qua</string>
     <string name="sync_conflict_skip_desc">Giữ nguyên cả hai và báo cáo xung đột.</string>
     <string name="sync_mirror_deletes">Đồng bộ thao tác xóa</string>
-    <string name="sync_mirror_deletes_desc">Tệp bị xóa ở một bên sẽ bị xóa ở bên kia: vào Thùng rác trên điện thoại, vào .findex-deleted trên máy chủ. Khi tắt: tệp sẽ được chép lại.</string>
+    <string name="sync_mirror_deletes_desc">Tệp bị xóa ở một bên sẽ bị xóa ở bên kia: vào Thùng rác trên điện thoại, vào .folvira-deleted trên máy chủ. Khi tắt: tệp sẽ được chép lại.</string>
     <string name="sync_skip_hidden">Bỏ qua tệp ẩn</string>
     <string name="sync_skip_hidden_desc">Tên bắt đầu bằng dấu chấm, như .nomedia và .thumbnails</string>
     <string name="sync_excludes">Loại trừ</string>
@@ -942,7 +942,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Ngày chụp hoặc thêm</string>
     <string name="analyzer_apps">Ứng dụng</string>
-    <string name="analyzer_apps_access">Để xem mỗi ứng dụng chiếm bao nhiêu dung lượng, hãy cho Findex quyền truy cập dữ liệu sử dụng.</string>
+    <string name="analyzer_apps_access">Để xem mỗi ứng dụng chiếm bao nhiêu dung lượng, hãy cho Folvira quyền truy cập dữ liệu sử dụng.</string>
     <string name="analyzer_apps_allow">Cho phép truy cập</string>
     <string name="analyzer_other_files">Tệp khác</string>
 
@@ -953,7 +953,7 @@
     <string name="settings_feedback">Gửi phản hồi</string>
     <string name="settings_feedback_desc">Đánh giá ứng dụng, chia sẻ ý tưởng hoặc báo cáo sự cố</string>
     <string name="feedback_device_note">Được gửi kèm phản hồi của bạn: phiên bản Android, mẫu điện thoại, ngôn ngữ, %1$s</string>
-    <string name="rate_title">Bạn thấy Findex thế nào?</string>
+    <string name="rate_title">Bạn thấy Folvira thế nào?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">Bạn muốn thấy điều gì?</string>

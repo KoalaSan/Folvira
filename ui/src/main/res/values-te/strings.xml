@@ -42,7 +42,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">మీ ఫైళ్లు, అందంగా అమర్చబడ్డాయి</string>
-    <string name="onboarding_body">మీ నిల్వను బ్రౌజ్ చేయడానికి, కాపీ చేయడానికి, కుదించడానికి మరియు శుభ్రం చేయడానికి Findexకు అన్ని ఫైళ్ల యాక్సెస్ అవసరం.</string>
+    <string name="onboarding_body">మీ నిల్వను బ్రౌజ్ చేయడానికి, కాపీ చేయడానికి, కుదించడానికి మరియు శుభ్రం చేయడానికి Folviraకు అన్ని ఫైళ్ల యాక్సెస్ అవసరం.</string>
     <string name="onboarding_point_access">ప్రతి ఫోల్డర్, SD కార్డ్ మరియు USB డ్రైవ్‌ను బ్రౌజ్ చేయండి</string>
     <string name="onboarding_point_fast">బ్యాక్‌గ్రౌండ్‌లో కాపీ చేయండి, తరలించండి మరియు జిప్ చేయండి</string>
     <string name="onboarding_point_private">అన్నీ మీ పరికరంలోనే ఉంటాయి</string>
@@ -56,11 +56,11 @@
     <string name="onboarding_granted">అనుమతించబడింది</string>
     <string name="onboarding_continue">కొనసాగించండి</string>
     <string name="onboarding_storage_required">కొనసాగడానికి అన్ని ఫైళ్ల యాక్సెస్‌ను అనుమతించండి</string>
-    <string name="onboarding_notify_hint">నోటిఫికేషన్‌లు లేకుండా, పురోగతి Findex లోపల మాత్రమే కనిపిస్తుంది</string>
+    <string name="onboarding_notify_hint">నోటిఫికేషన్‌లు లేకుండా, పురోగతి Folvira లోపల మాత్రమే కనిపిస్తుంది</string>
     <string name="error_no_app">ఈ ఫైల్‌ను ఏ యాప్ తెరవలేదు</string>
-    <string name="save_to_findex">Findexలో సేవ్ చేయండి</string>
+    <string name="save_to_findex">Folviraలో సేవ్ చేయండి</string>
     <string name="save_to_findex_hint">ఒక ఫోల్డర్‌ను తెరిచి, ఆపై సేవ్‌పై ట్యాప్ చేయండి</string>
-    <string name="error_open_unsupported">Findex ఈ ఫైల్‌ను తెరవలేదు</string>
+    <string name="error_open_unsupported">Folvira ఈ ఫైల్‌ను తెరవలేదు</string>
 
     <!-- Tabs -->
     <string name="tab_device">పరికరం</string>
@@ -236,7 +236,7 @@
     <string name="ig_not_found">ఈ పరికరంలో Instagram మీడియా కనుగొనబడలేదు.</string>
     <string name="app_media_files">పత్రాలు &amp; ఇతర ఫైళ్లు</string>
     <string name="app_cleaner_title">యాప్ క్లీనర్</string>
-    <string name="app_cleaner_hint">తొలగించిన యాప్‌ల అవశేషాలు మరియు Findex చేరుకోగల క్యాష్.</string>
+    <string name="app_cleaner_hint">తొలగించిన యాప్‌ల అవశేషాలు మరియు Folvira చేరుకోగల క్యాష్.</string>
     <string name="app_cleaner_empty">అవశేషాలు ఏవీ కనుగొనబడలేదు. Android 11 మరియు ఆ తర్వాత వెర్షన్లు ఇతర యాప్‌ల ప్రైవేట్ క్యాష్‌ను అందుబాటులో ఉంచవు.</string>
     <string name="app_leftovers">మిగిలిపోయిన ఫోల్డర్లు</string>
     <string name="app_leftovers_desc">Android/media, data మరియు obb లోని అన్‌ఇన్‌స్టాల్ చేసిన యాప్‌ల ఫోల్డర్లు</string>
@@ -280,7 +280,7 @@
     <string name="settings_updates">అప్‌డేట్‌లు</string>
     <string name="settings_updates_subtitle">స్వయంచాలక అప్‌డేట్‌లు, విడుదల ఛానెల్ మరియు కొత్త వెర్షన్ కోసం తనిఖీ</string>
     <string name="settings_auto_update">స్వయంచాలక అప్‌డేట్‌లు</string>
-    <string name="settings_auto_update_desc">బ్యాక్‌గ్రౌండ్‌లో ప్రతిరోజూ మరియు Findex తెరిచినప్పుడు GitHubను తనిఖీ చేయండి</string>
+    <string name="settings_auto_update_desc">బ్యాక్‌గ్రౌండ్‌లో ప్రతిరోజూ మరియు Folvira తెరిచినప్పుడు GitHubను తనిఖీ చేయండి</string>
     <string name="updates_title">అప్‌డేట్‌లు</string>
     <string name="updates_current">ఇన్‌స్టాల్ చేసిన వెర్షన్ %1$s</string>
     <string name="settings_channel">విడుదల ఛానెల్</string>
@@ -303,7 +303,7 @@
     <string name="update_notification_channel_name">యాప్ అప్‌డేట్‌లు</string>
     <string name="update_notification_title">అప్‌డేట్ అందుబాటులో ఉంది: %1$s</string>
     <string name="update_notification_body">విడుదల గమనికలను చూసి ఇన్‌స్టాల్ చేయడానికి ట్యాప్ చేయండి</string>
-    <string name="about_title">Findex గురించి</string>
+    <string name="about_title">Folvira గురించి</string>
     <string name="about_section_app">యాప్</string>
     <string name="about_version_build">వెర్షన్ %1$s · బిల్డ్ %2$d</string>
     <string name="about_source_code">సోర్స్ కోడ్</string>
@@ -312,7 +312,7 @@
     <string name="about_portfolio">పోర్ట్‌ఫోలియో</string>
     <string name="about_section_open_source">ఓపెన్ సోర్స్</string>
     <string name="about_acknowledgements">కృతజ్ఞతలు</string>
-    <string name="about_acknowledgements_subtitle">Findex నిర్మించబడిన లైబ్రరీలు మరియు ప్రాజెక్ట్‌లు</string>
+    <string name="about_acknowledgements_subtitle">Folvira నిర్మించబడిన లైబ్రరీలు మరియు ప్రాజెక్ట్‌లు</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">ఆర్కైవ్‌ను సృష్టించండి</string>
@@ -484,11 +484,11 @@
     <string name="network_edit_title">నెట్‌వర్క్ సర్వర్‌ను సవరించండి</string>
     <string name="network_save">పరీక్షించి సేవ్ చేయండి</string>
     <string name="network_password_keep_note">ప్రస్తుత పాస్‌వర్డ్‌ను ఉంచడానికి ఖాళీగా ఉంచండి.</string>
-    <string name="network_password_not_saved_note">సేవ్ చేయబడలేదు. మీరు Findexను తెరిచిన ప్రతిసారీ ఒకసారి అడుగుతుంది.</string>
+    <string name="network_password_not_saved_note">సేవ్ చేయబడలేదు. మీరు Folviraను తెరిచిన ప్రతిసారీ ఒకసారి అడుగుతుంది.</string>
     <string name="network_error_password_required">కనెక్ట్ చేయడానికి పాస్‌వర్డ్ అవసరం</string>
     <string name="network_unlock">అన్‌లాక్ చేయి</string>
     <string name="network_unlock_title">“%1$s”కి కనెక్ట్ చేయండి</string>
-    <string name="network_unlock_body">%1$s కోసం పాస్‌వర్డ్. మీరు Findexను మూసివేసే వరకు ఉంచబడుతుంది.</string>
+    <string name="network_unlock_body">%1$s కోసం పాస్‌వర్డ్. మీరు Folviraను మూసివేసే వరకు ఉంచబడుతుంది.</string>
     <string name="network_status_offline">డిస్‌కనెక్ట్ చేయబడింది. %1$s</string>
     <string name="network_retry">కనెక్షన్‌ను మళ్లీ ప్రయత్నించండి</string>
     <string name="network_remove">సర్వర్‌ను తీసివేయండి</string>
@@ -653,7 +653,7 @@
     <string name="vault_password_new">కొత్త పాస్‌వర్డ్</string>
     <string name="vault_password_changed">పాస్‌వర్డ్ మార్చబడింది</string>
     <string name="vault_unreadable_title">వాల్ట్ కీని చదవడం సాధ్యం కాలేదు</string>
-    <string name="vault_unreadable_body">ఎన్‌క్రిప్ట్ చేసిన ఫైళ్లు .FindexVault ఫోల్డర్‌లో ఉన్నాయి, కానీ దాని vault.key ఫైల్ లేదు లేదా దెబ్బతింది. వాటిని తెరవడానికి బ్యాకప్ నుండి vault.keyని పునరుద్ధరించండి. కొత్త వాల్ట్ సృష్టించబడదు, కాబట్టి ఫైళ్లు తిరిగి పొందగలిగే స్థితిలోనే ఉంటాయి.</string>
+    <string name="vault_unreadable_body">ఎన్‌క్రిప్ట్ చేసిన ఫైళ్లు .FolviraVault ఫోల్డర్‌లో ఉన్నాయి, కానీ దాని vault.key ఫైల్ లేదు లేదా దెబ్బతింది. వాటిని తెరవడానికి బ్యాకప్ నుండి vault.keyని పునరుద్ధరించండి. కొత్త వాల్ట్ సృష్టించబడదు, కాబట్టి ఫైళ్లు తిరిగి పొందగలిగే స్థితిలోనే ఉంటాయి.</string>
     <string name="vault_rebuild_title">మునుపటి ఇన్‌స్టాల్ నుండి ఫైళ్లు</string>
     <string name="vault_rebuild_body">వాల్ట్ ఫోల్డర్‌లో ఎన్‌క్రిప్ట్ చేసిన ఫైళ్లు కనుగొనబడ్డాయి. వాటిని జాబితాకు పునరుద్ధరించాలా?</string>
     <string name="vault_rebuild_action">జాబితాను పునరుద్ధరించండి</string>
@@ -750,11 +750,11 @@
     <string name="growth_range_1y">1 సంవత్సరం</string>
     <string name="growth_delta_up">%1$s పెరుగుదల</string>
     <string name="growth_delta_down">%1$s తగ్గుదల</string>
-    <string name="growth_empty">ఇంకా తగినంత చరిత్ర లేదు. Findex ప్రతిరోజూ నిల్వను రికార్డ్ చేస్తుంది.</string>
+    <string name="growth_empty">ఇంకా తగినంత చరిత్ర లేదు. Folvira ప్రతిరోజూ నిల్వను రికార్డ్ చేస్తుంది.</string>
     <string name="viewer_pdf_dark_pages">చీకటి పేజీలు</string>
     <string name="settings_builtin_viewers">అంతర్నిర్మిత వ్యూయర్లు</string>
-    <string name="settings_builtin_viewers_desc">ఫోటోలు, వీడియోలు, PDFలు, టెక్స్ట్ మరియు ఆడియోను Findexలో తెరవండి. ఆఫ్‌లో ఉంటే మీ డిఫాల్ట్ యాప్‌లు ఉపయోగించబడతాయి</string>
-    <string name="widget_label">Findex నిల్వ</string>
+    <string name="settings_builtin_viewers_desc">ఫోటోలు, వీడియోలు, PDFలు, టెక్స్ట్ మరియు ఆడియోను Folviraలో తెరవండి. ఆఫ్‌లో ఉంటే మీ డిఫాల్ట్ యాప్‌లు ఉపయోగించబడతాయి</string>
+    <string name="widget_label">Folvira నిల్వ</string>
     <string name="widget_description">నిల్వ వినియోగం, త్వరిత శుభ్రత మరియు మీ బుక్‌మార్క్ చేసిన ఫోల్డర్లు</string>
     <string name="widget_used">%1$d%% ఉపయోగించబడింది</string>
     <string name="widget_free">%2$sలో %1$s ఖాళీ</string>
@@ -781,7 +781,7 @@
     <string name="share_start">భాగస్వామ్యం ప్రారంభించండి</string>
     <string name="share_starting">ప్రారంభమవుతోంది…</string>
     <string name="share_intro_title">కంప్యూటర్‌లో మీ ఫైళ్లను తెరవండి</string>
-    <string name="share_intro_body">Findex ఈ ఫోన్‌లో ఒక చిన్న వెబ్ సర్వర్‌ను ప్రారంభిస్తుంది. అదే Wi-Fi లేదా హాట్‌స్పాట్‌లో ఉన్న ఏ బ్రౌజర్ అయినా వన్-టైమ్ PINతో దాన్ని తెరవగలదు.</string>
+    <string name="share_intro_body">Folvira ఈ ఫోన్‌లో ఒక చిన్న వెబ్ సర్వర్‌ను ప్రారంభిస్తుంది. అదే Wi-Fi లేదా హాట్‌స్పాట్‌లో ఉన్న ఏ బ్రౌజర్ అయినా వన్-టైమ్ PINతో దాన్ని తెరవగలదు.</string>
     <string name="share_no_network">ముందుగా Wi-Fiకి కనెక్ట్ చేయండి లేదా హాట్‌స్పాట్‌ను ఆన్ చేయండి.</string>
     <string name="share_open_url">మీ కంప్యూటర్‌లోని బ్రౌజర్‌లో తెరవండి</string>
     <string name="share_pin">PIN</string>
@@ -888,7 +888,7 @@
     <string name="sync_conflict_skip">వదిలేయండి</string>
     <string name="sync_conflict_skip_desc">రెండింటినీ అలాగే ఉంచి వైరుధ్యాన్ని నివేదించండి.</string>
     <string name="sync_mirror_deletes">తొలగింపులను సింక్ చేయండి</string>
-    <string name="sync_mirror_deletes_desc">ఒక వైపు తొలగించిన ఫైల్ మరొక వైపు కూడా తొలగించబడుతుంది: ఫోన్‌లో రీసైకిల్ బిన్‌కు, సర్వర్‌లో .findex-deleted కు. ఆఫ్: అది తిరిగి కాపీ అవుతుంది.</string>
+    <string name="sync_mirror_deletes_desc">ఒక వైపు తొలగించిన ఫైల్ మరొక వైపు కూడా తొలగించబడుతుంది: ఫోన్‌లో రీసైకిల్ బిన్‌కు, సర్వర్‌లో .folvira-deleted కు. ఆఫ్: అది తిరిగి కాపీ అవుతుంది.</string>
     <string name="sync_skip_hidden">దాచిన ఫైల్‌లను వదిలేయండి</string>
     <string name="sync_skip_hidden_desc">.nomedia మరియు .thumbnails వంటి చుక్కతో మొదలయ్యే పేర్లు</string>
     <string name="sync_excludes">మినహాయించండి</string>
@@ -949,7 +949,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">తీసిన లేదా జోడించిన తేదీ</string>
     <string name="analyzer_apps">యాప్‌లు</string>
-    <string name="analyzer_apps_access">ప్రతి యాప్ ఎంత స్థలం తీసుకుంటుందో చూడటానికి Findexకు వినియోగ యాక్సెస్ ఇవ్వండి.</string>
+    <string name="analyzer_apps_access">ప్రతి యాప్ ఎంత స్థలం తీసుకుంటుందో చూడటానికి Folviraకు వినియోగ యాక్సెస్ ఇవ్వండి.</string>
     <string name="analyzer_apps_allow">యాక్సెస్ ఇవ్వండి</string>
     <string name="analyzer_other_files">ఇతర ఫైల్‌లు</string>
 
@@ -959,7 +959,7 @@
     <string name="settings_analytics_desc">ఏ స్క్రీన్‌లు మరియు ఫీచర్‌లు ఉపయోగించబడుతున్నాయో సుమారు నగరంతో సహా పంపండి. ఫైల్ పేర్లు లేదా కంటెంట్‌లు ఎప్పుడూ పంపబడవు. ఇది ఆఫ్‌లో ఉన్నప్పుడు కూడా క్రాష్ నివేదికలు పంపబడతాయి.</string>
     <string name="settings_feedback">అభిప్రాయం పంపండి</string>
     <string name="settings_feedback_desc">యాప్‌ను రేట్ చేయండి, ఆలోచనను పంచుకోండి లేదా సమస్యను నివేదించండి</string>
-    <string name="rate_title">Findex మీకు ఎలా అనిపిస్తోంది?</string>
+    <string name="rate_title">Folvira మీకు ఎలా అనిపిస్తోంది?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">మీరు ఏమి చూడాలనుకుంటున్నారు?</string>

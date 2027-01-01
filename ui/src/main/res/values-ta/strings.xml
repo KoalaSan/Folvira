@@ -42,7 +42,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">உங்கள் கோப்புகள், அழகாக ஒழுங்கமைக்கப்பட்டுள்ளன</string>
-    <string name="onboarding_body">உங்கள் சேமிப்பகத்தை உலாவ, நகலெடுக்க, சுருக்க மற்றும் சுத்தம் செய்ய அனைத்து கோப்புகளுக்கும் Findex க்கு அணுகல் தேவை.</string>
+    <string name="onboarding_body">உங்கள் சேமிப்பகத்தை உலாவ, நகலெடுக்க, சுருக்க மற்றும் சுத்தம் செய்ய அனைத்து கோப்புகளுக்கும் Folvira க்கு அணுகல் தேவை.</string>
     <string name="onboarding_point_access">ஒவ்வொரு கோப்புறை, SD கார்டு மற்றும் USB இயக்ககத்தையும் உலாவுங்கள்</string>
     <string name="onboarding_point_fast">பின்னணியில் நகலெடுக்கவும், நகர்த்தவும் மற்றும் சுருக்கவும்</string>
     <string name="onboarding_point_private">எல்லாம் உங்கள் சாதனத்திலேயே இருக்கும்</string>
@@ -56,11 +56,11 @@
     <string name="onboarding_granted">அனுமதிக்கப்பட்டது</string>
     <string name="onboarding_continue">தொடரவும்</string>
     <string name="onboarding_storage_required">தொடர அனைத்து கோப்புகள் அணுகலை அனுமதிக்கவும்</string>
-    <string name="onboarding_notify_hint">அறிவிப்புகள் இல்லாமல், முன்னேற்றம் Findex உள்ளே மட்டுமே காட்டப்படும்</string>
+    <string name="onboarding_notify_hint">அறிவிப்புகள் இல்லாமல், முன்னேற்றம் Folvira உள்ளே மட்டுமே காட்டப்படும்</string>
     <string name="error_no_app">இந்தக் கோப்பைத் திறக்க எந்த செயலியும் இல்லை</string>
-    <string name="save_to_findex">Findex இல் சேமி</string>
+    <string name="save_to_findex">Folvira இல் சேமி</string>
     <string name="save_to_findex_hint">ஒரு கோப்புறையைத் திறந்து, சேமி என்பதைத் தட்டவும்</string>
-    <string name="error_open_unsupported">Findex ஆல் இந்தக் கோப்பைத் திறக்க முடியவில்லை</string>
+    <string name="error_open_unsupported">Folvira ஆல் இந்தக் கோப்பைத் திறக்க முடியவில்லை</string>
 
     <!-- Tabs -->
     <string name="tab_device">சாதனம்</string>
@@ -236,7 +236,7 @@
     <string name="ig_not_found">இந்தச் சாதனத்தில் Instagram ஊடகங்கள் கிடைக்கவில்லை.</string>
     <string name="app_media_files">ஆவணங்கள் &amp; பிற கோப்புகள்</string>
     <string name="app_cleaner_title">செயலித் துப்புரவி</string>
-    <string name="app_cleaner_hint">நீக்கப்பட்ட செயலிகளின் எச்சங்கள் மற்றும் Findex அணுகக்கூடிய தேக்ககம்.</string>
+    <string name="app_cleaner_hint">நீக்கப்பட்ட செயலிகளின் எச்சங்கள் மற்றும் Folvira அணுகக்கூடிய தேக்ககம்.</string>
     <string name="app_cleaner_empty">எச்சங்கள் எதுவும் இல்லை. Android 11 மற்றும் அதற்குப் பிந்தைய பதிப்புகள் பிற செயலிகளின் தனிப்பட்ட தேக்ககத்தை அணுக விடாது.</string>
     <string name="app_leftovers">எஞ்சிய கோப்புறைகள்</string>
     <string name="app_leftovers_desc">Android/media, data மற்றும் obb இல் நிறுவல் நீக்கப்பட்ட செயலிகளின் கோப்புறைகள்</string>
@@ -280,7 +280,7 @@
     <string name="settings_updates">புதுப்பிப்புகள்</string>
     <string name="settings_updates_subtitle">தானியங்கி புதுப்பிப்புகள், வெளியீட்டு அலைவரிசை மற்றும் புதிய பதிப்புச் சரிபார்ப்பு</string>
     <string name="settings_auto_update">தானியங்கி புதுப்பிப்புகள்</string>
-    <string name="settings_auto_update_desc">தினமும் பின்னணியிலும் Findex திறக்கும்போதும் GitHub ஐச் சரிபார்</string>
+    <string name="settings_auto_update_desc">தினமும் பின்னணியிலும் Folvira திறக்கும்போதும் GitHub ஐச் சரிபார்</string>
     <string name="updates_title">புதுப்பிப்புகள்</string>
     <string name="updates_current">நிறுவப்பட்ட பதிப்பு %1$s</string>
     <string name="settings_channel">வெளியீட்டு அலைவரிசை</string>
@@ -303,7 +303,7 @@
     <string name="update_notification_channel_name">செயலி புதுப்பிப்புகள்</string>
     <string name="update_notification_title">புதுப்பிப்பு கிடைக்கிறது: %1$s</string>
     <string name="update_notification_body">வெளியீட்டுக் குறிப்புகளைப் பார்த்து நிறுவத் தட்டவும்</string>
-    <string name="about_title">Findex பற்றி</string>
+    <string name="about_title">Folvira பற்றி</string>
     <string name="about_section_app">செயலி</string>
     <string name="about_version_build">பதிப்பு %1$s · உருவாக்கம் %2$d</string>
     <string name="about_source_code">மூலக் குறியீடு</string>
@@ -312,7 +312,7 @@
     <string name="about_portfolio">பணித்தொகுப்பு</string>
     <string name="about_section_open_source">திறந்த மூலம்</string>
     <string name="about_acknowledgements">நன்றிகள்</string>
-    <string name="about_acknowledgements_subtitle">Findex உருவாக்கப்பட்டுள்ள நூலகங்கள் மற்றும் திட்டங்கள்</string>
+    <string name="about_acknowledgements_subtitle">Folvira உருவாக்கப்பட்டுள்ள நூலகங்கள் மற்றும் திட்டங்கள்</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">காப்பகத்தை உருவாக்கு</string>
@@ -484,11 +484,11 @@
     <string name="network_edit_title">பிணையச் சேவையகத்தைத் திருத்து</string>
     <string name="network_save">சோதித்து சேமி</string>
     <string name="network_password_keep_note">தற்போதைய கடவுச்சொல்லை வைத்திருக்கக் காலியாக விடவும்.</string>
-    <string name="network_password_not_saved_note">சேமிக்கப்படவில்லை. ஒவ்வொரு முறையும் Findex ஐத் திறக்கும்போது ஒருமுறை கேட்கப்படும்.</string>
+    <string name="network_password_not_saved_note">சேமிக்கப்படவில்லை. ஒவ்வொரு முறையும் Folvira ஐத் திறக்கும்போது ஒருமுறை கேட்கப்படும்.</string>
     <string name="network_error_password_required">இணையக் கடவுச்சொல் தேவை</string>
     <string name="network_unlock">திற</string>
     <string name="network_unlock_title">“%1$s” உடன் இணை</string>
-    <string name="network_unlock_body">%1$s க்கான கடவுச்சொல். நீங்கள் Findex ஐ மூடும் வரை வைத்திருக்கப்படும்.</string>
+    <string name="network_unlock_body">%1$s க்கான கடவுச்சொல். நீங்கள் Folvira ஐ மூடும் வரை வைத்திருக்கப்படும்.</string>
     <string name="network_status_offline">துண்டிக்கப்பட்டது. %1$s</string>
     <string name="network_retry">மீண்டும் முயற்சி</string>
     <string name="network_remove">சேவையகத்தை நீக்கு</string>
@@ -653,7 +653,7 @@
     <string name="vault_password_new">புதிய கடவுச்சொல்</string>
     <string name="vault_password_changed">கடவுச்சொல் மாற்றப்பட்டது</string>
     <string name="vault_unreadable_title">பெட்டக விசையைப் படிக்க முடியவில்லை</string>
-    <string name="vault_unreadable_body">குறியாக்கம் செய்யப்பட்ட கோப்புகள் .FindexVault கோப்புறையில் உள்ளன, ஆனால் அதன் vault.key கோப்பு இல்லை அல்லது சேதமடைந்துள்ளது. அவற்றைத் திறக்க காப்புப்பிரதியிலிருந்து vault.key ஐ மீட்டெடுக்கவும். புதிய பெட்டகம் உருவாக்கப்படவில்லை, எனவே கோப்புகள் மீட்கக்கூடியதாகவே உள்ளன.</string>
+    <string name="vault_unreadable_body">குறியாக்கம் செய்யப்பட்ட கோப்புகள் .FolviraVault கோப்புறையில் உள்ளன, ஆனால் அதன் vault.key கோப்பு இல்லை அல்லது சேதமடைந்துள்ளது. அவற்றைத் திறக்க காப்புப்பிரதியிலிருந்து vault.key ஐ மீட்டெடுக்கவும். புதிய பெட்டகம் உருவாக்கப்படவில்லை, எனவே கோப்புகள் மீட்கக்கூடியதாகவே உள்ளன.</string>
     <string name="vault_rebuild_title">முந்தைய நிறுவலிலிருந்து கோப்புகள்</string>
     <string name="vault_rebuild_body">பெட்டகக் கோப்புறையில் குறியாக்கம் செய்யப்பட்ட கோப்புகள் கண்டறியப்பட்டன. அவற்றைப் பட்டியலில் மீட்டெடுக்கவா?</string>
     <string name="vault_rebuild_action">பட்டியலை மீட்டெடு</string>
@@ -750,11 +750,11 @@
     <string name="growth_range_1y">1 வருடம்</string>
     <string name="growth_delta_up">%1$s அதிகரிப்பு</string>
     <string name="growth_delta_down">%1$s குறைவு</string>
-    <string name="growth_empty">இன்னும் போதுமான வரலாறு இல்லை. Findex தினமும் சேமிப்பகத்தைப் பதிவு செய்கிறது.</string>
+    <string name="growth_empty">இன்னும் போதுமான வரலாறு இல்லை. Folvira தினமும் சேமிப்பகத்தைப் பதிவு செய்கிறது.</string>
     <string name="viewer_pdf_dark_pages">இருண்ட பக்கங்கள்</string>
     <string name="settings_builtin_viewers">உள்ளமைக்கப்பட்ட பார்வையாளர்கள்</string>
-    <string name="settings_builtin_viewers_desc">புகைப்படங்கள், காணொளிகள், PDFகள், உரை மற்றும் ஒலியை Findex இல் திறக்கவும். முடக்கினால் இயல்புநிலை செயலிகள் பயன்படும்</string>
-    <string name="widget_label">Findex சேமிப்பகம்</string>
+    <string name="settings_builtin_viewers_desc">புகைப்படங்கள், காணொளிகள், PDFகள், உரை மற்றும் ஒலியை Folvira இல் திறக்கவும். முடக்கினால் இயல்புநிலை செயலிகள் பயன்படும்</string>
+    <string name="widget_label">Folvira சேமிப்பகம்</string>
     <string name="widget_description">சேமிப்பகப் பயன்பாடு, விரைவு சுத்தம் மற்றும் உங்கள் புத்தகக்குறி கோப்புறைகள்</string>
     <string name="widget_used">%1$d%% பயன்படுத்தப்பட்டது</string>
     <string name="widget_free">%2$s இல் %1$s காலி</string>
@@ -781,7 +781,7 @@
     <string name="share_start">பகிர்வதைத் தொடங்கு</string>
     <string name="share_starting">தொடங்குகிறது…</string>
     <string name="share_intro_title">கணினியில் உங்கள் கோப்புகளைத் திறக்கவும்</string>
-    <string name="share_intro_body">Findex இந்தத் தொலைபேசியில் ஒரு சிறிய வலைச் சேவையகத்தைத் தொடங்குகிறது. அதே Wi-Fi அல்லது ஹாட்ஸ்பாட்டில் உள்ள எந்த உலாவியும் ஒருமுறை பயன்படுத்தும் PIN மூலம் அதைத் திறக்கலாம்.</string>
+    <string name="share_intro_body">Folvira இந்தத் தொலைபேசியில் ஒரு சிறிய வலைச் சேவையகத்தைத் தொடங்குகிறது. அதே Wi-Fi அல்லது ஹாட்ஸ்பாட்டில் உள்ள எந்த உலாவியும் ஒருமுறை பயன்படுத்தும் PIN மூலம் அதைத் திறக்கலாம்.</string>
     <string name="share_no_network">முதலில் Wi-Fi உடன் இணையவும் அல்லது ஹாட்ஸ்பாட்டை இயக்கவும்.</string>
     <string name="share_open_url">உங்கள் கணினியில் உள்ள உலாவியில் திறக்கவும்</string>
     <string name="share_pin">PIN</string>
@@ -888,7 +888,7 @@
     <string name="sync_conflict_skip">தவிர்</string>
     <string name="sync_conflict_skip_desc">இரண்டையும் அப்படியே விட்டு முரண்பாட்டைப் புகாரளிக்கவும்.</string>
     <string name="sync_mirror_deletes">நீக்கங்களை ஒத்திசை</string>
-    <string name="sync_mirror_deletes_desc">ஒரு பக்கம் நீக்கப்பட்ட கோப்பு மறு பக்கமும் நீக்கப்படும்: தொலைபேசியில் மறுசுழற்சிக் கூடையில், சேவையகத்தில் .findex-deleted இல். அணைத்தால்: அது திரும்ப நகலெடுக்கப்படும்.</string>
+    <string name="sync_mirror_deletes_desc">ஒரு பக்கம் நீக்கப்பட்ட கோப்பு மறு பக்கமும் நீக்கப்படும்: தொலைபேசியில் மறுசுழற்சிக் கூடையில், சேவையகத்தில் .folvira-deleted இல். அணைத்தால்: அது திரும்ப நகலெடுக்கப்படும்.</string>
     <string name="sync_skip_hidden">மறைந்த கோப்புகளைத் தவிர்</string>
     <string name="sync_skip_hidden_desc">.nomedia மற்றும் .thumbnails போன்ற புள்ளியில் தொடங்கும் பெயர்கள்</string>
     <string name="sync_excludes">விலக்கு</string>
@@ -949,7 +949,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">எடுத்த அல்லது சேர்த்த தேதி</string>
     <string name="analyzer_apps">ஆப்ஸ்</string>
-    <string name="analyzer_apps_access">ஒவ்வொரு ஆப்ஸும் எவ்வளவு இடம் எடுக்கிறது என்பதைப் பார்க்க Findex-க்குப் பயன்பாட்டு அணுகலை அனுமதிக்கவும்.</string>
+    <string name="analyzer_apps_access">ஒவ்வொரு ஆப்ஸும் எவ்வளவு இடம் எடுக்கிறது என்பதைப் பார்க்க Folvira-க்குப் பயன்பாட்டு அணுகலை அனுமதிக்கவும்.</string>
     <string name="analyzer_apps_allow">அணுகலை அனுமதி</string>
     <string name="analyzer_other_files">பிற கோப்புகள்</string>
 
@@ -959,7 +959,7 @@
     <string name="settings_analytics_desc">எந்தத் திரைகளும் அம்சங்களும் பயன்படுத்தப்படுகின்றன என்பதைத் தோராயமான நகரத்துடன் அனுப்பவும். கோப்புப் பெயர்கள் அல்லது உள்ளடக்கங்கள் ஒருபோதும் அனுப்பப்படாது. இது முடக்கப்பட்டிருக்கும்போது கூட செயலிழப்பு அறிக்கைகள் அனுப்பப்படும்.</string>
     <string name="settings_feedback">கருத்து அனுப்பு</string>
     <string name="settings_feedback_desc">ஆப்ஸை மதிப்பிடவும், யோசனையைப் பகிரவும் அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
-    <string name="rate_title">Findex உங்களுக்கு எப்படி உள்ளது?</string>
+    <string name="rate_title">Folvira உங்களுக்கு எப்படி உள்ளது?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">நீங்கள் எதைப் பார்க்க விரும்புகிறீர்கள்?</string>

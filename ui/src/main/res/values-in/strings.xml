@@ -41,7 +41,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">File Anda, tertata dengan rapi</string>
-    <string name="onboarding_body">Findex memerlukan akses ke semua file untuk menjelajah, menyalin, mengompres, dan membersihkan penyimpanan Anda.</string>
+    <string name="onboarding_body">Folvira memerlukan akses ke semua file untuk menjelajah, menyalin, mengompres, dan membersihkan penyimpanan Anda.</string>
     <string name="onboarding_point_access">Jelajahi setiap folder, kartu SD, dan drive USB</string>
     <string name="onboarding_point_fast">Salin, pindahkan, dan zip di latar belakang</string>
     <string name="onboarding_point_private">Semuanya tetap berada di perangkat Anda</string>
@@ -55,11 +55,11 @@
     <string name="onboarding_granted">Diizinkan</string>
     <string name="onboarding_continue">Lanjutkan</string>
     <string name="onboarding_storage_required">Izinkan akses semua file untuk melanjutkan</string>
-    <string name="onboarding_notify_hint">Tanpa notifikasi, progres hanya ditampilkan di dalam Findex</string>
+    <string name="onboarding_notify_hint">Tanpa notifikasi, progres hanya ditampilkan di dalam Folvira</string>
     <string name="error_no_app">Tidak ada aplikasi yang dapat membuka file ini</string>
-    <string name="save_to_findex">Simpan ke Findex</string>
+    <string name="save_to_findex">Simpan ke Folvira</string>
     <string name="save_to_findex_hint">Buka folder, lalu ketuk Simpan</string>
-    <string name="error_open_unsupported">Findex tidak dapat membuka file ini</string>
+    <string name="error_open_unsupported">Folvira tidak dapat membuka file ini</string>
 
     <!-- Tabs -->
     <string name="tab_device">Perangkat</string>
@@ -228,7 +228,7 @@
     <string name="ig_not_found">Media Instagram tidak ditemukan di perangkat ini.</string>
     <string name="app_media_files">Dokumen &amp; file lainnya</string>
     <string name="app_cleaner_title">Pembersih Aplikasi</string>
-    <string name="app_cleaner_hint">Sisa aplikasi yang sudah dihapus dan cache yang dapat dijangkau Findex.</string>
+    <string name="app_cleaner_hint">Sisa aplikasi yang sudah dihapus dan cache yang dapat dijangkau Folvira.</string>
     <string name="app_cleaner_empty">Tidak ada sisa yang ditemukan. Android 11 ke atas membatasi akses ke cache pribadi aplikasi lain.</string>
     <string name="app_leftovers">Folder sisa</string>
     <string name="app_leftovers_desc">Folder aplikasi yang sudah dihapus di Android/media, data, dan obb</string>
@@ -274,7 +274,7 @@
     <string name="settings_updates">Pembaruan</string>
     <string name="settings_updates_subtitle">Pembaruan otomatis, saluran rilis, dan pemeriksaan versi baru</string>
     <string name="settings_auto_update">Pembaruan otomatis</string>
-    <string name="settings_auto_update_desc">Periksa GitHub setiap hari di latar belakang dan saat Findex dibuka</string>
+    <string name="settings_auto_update_desc">Periksa GitHub setiap hari di latar belakang dan saat Folvira dibuka</string>
     <string name="updates_title">Pembaruan</string>
     <string name="updates_current">Versi terpasang %1$s</string>
     <string name="settings_channel">Saluran rilis</string>
@@ -297,7 +297,7 @@
     <string name="update_notification_channel_name">Pembaruan Aplikasi</string>
     <string name="update_notification_title">Pembaruan tersedia: %1$s</string>
     <string name="update_notification_body">Ketuk untuk melihat catatan rilis dan memasang</string>
-    <string name="about_title">Tentang Findex</string>
+    <string name="about_title">Tentang Folvira</string>
     <string name="about_section_app">Aplikasi</string>
     <string name="about_version_build">Versi %1$s · build %2$d</string>
     <string name="about_source_code">Kode sumber</string>
@@ -306,7 +306,7 @@
     <string name="about_portfolio">Portofolio</string>
     <string name="about_section_open_source">Sumber terbuka</string>
     <string name="about_acknowledgements">Ucapan terima kasih</string>
-    <string name="about_acknowledgements_subtitle">Pustaka dan proyek yang digunakan untuk membangun Findex</string>
+    <string name="about_acknowledgements_subtitle">Pustaka dan proyek yang digunakan untuk membangun Folvira</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">Buat Arsip</string>
@@ -475,11 +475,11 @@
     <string name="network_edit_title">Edit server jaringan</string>
     <string name="network_save">Uji dan simpan</string>
     <string name="network_password_keep_note">Kosongkan untuk mempertahankan kata sandi saat ini.</string>
-    <string name="network_password_not_saved_note">Tidak disimpan. Anda akan diminta sekali setiap kali membuka Findex.</string>
+    <string name="network_password_not_saved_note">Tidak disimpan. Anda akan diminta sekali setiap kali membuka Folvira.</string>
     <string name="network_error_password_required">Kata sandi diperlukan untuk terhubung</string>
     <string name="network_unlock">Buka kunci</string>
     <string name="network_unlock_title">Hubungkan ke “%1$s”</string>
-    <string name="network_unlock_body">Kata sandi untuk %1$s. Disimpan hingga Anda menutup Findex.</string>
+    <string name="network_unlock_body">Kata sandi untuk %1$s. Disimpan hingga Anda menutup Folvira.</string>
     <string name="network_status_offline">Terputus. %1$s</string>
     <string name="network_retry">Coba hubungkan lagi</string>
     <string name="network_remove">Hapus server</string>
@@ -641,7 +641,7 @@
     <string name="vault_password_new">Kata sandi baru</string>
     <string name="vault_password_changed">Kata sandi diubah</string>
     <string name="vault_unreadable_title">Kunci brankas tidak dapat dibaca</string>
-    <string name="vault_unreadable_body">File terenkripsi ada di folder .FindexVault, tetapi file vault.key hilang atau rusak. Pulihkan vault.key dari cadangan untuk membukanya. Brankas baru tidak dibuat agar file tetap dapat dipulihkan.</string>
+    <string name="vault_unreadable_body">File terenkripsi ada di folder .FolviraVault, tetapi file vault.key hilang atau rusak. Pulihkan vault.key dari cadangan untuk membukanya. Brankas baru tidak dibuat agar file tetap dapat dipulihkan.</string>
     <string name="vault_rebuild_title">File dari instalasi sebelumnya</string>
     <string name="vault_rebuild_body">File terenkripsi ditemukan di folder brankas. Pulihkan ke daftar?</string>
     <string name="vault_rebuild_action">Pulihkan daftar</string>
@@ -739,11 +739,11 @@
     <string name="growth_range_1y">1 tahun</string>
     <string name="growth_delta_up">Naik %1$s</string>
     <string name="growth_delta_down">Turun %1$s</string>
-    <string name="growth_empty">Belum cukup riwayat. Findex mencatat penyimpanan setiap hari.</string>
+    <string name="growth_empty">Belum cukup riwayat. Folvira mencatat penyimpanan setiap hari.</string>
     <string name="viewer_pdf_dark_pages">Halaman gelap</string>
     <string name="settings_builtin_viewers">Penampil bawaan</string>
-    <string name="settings_builtin_viewers_desc">Buka foto, video, PDF, teks, dan audio di Findex. Nonaktif menggunakan aplikasi default Anda</string>
-    <string name="widget_label">Penyimpanan Findex</string>
+    <string name="settings_builtin_viewers_desc">Buka foto, video, PDF, teks, dan audio di Folvira. Nonaktif menggunakan aplikasi default Anda</string>
+    <string name="widget_label">Penyimpanan Folvira</string>
     <string name="widget_description">Penggunaan penyimpanan, pembersihan cepat, dan folder penanda Anda</string>
     <string name="widget_used">%1$d%% terpakai</string>
     <string name="widget_free">%1$s tersisa dari %2$s</string>
@@ -770,7 +770,7 @@
     <string name="share_start">Mulai berbagi</string>
     <string name="share_starting">Memulai…</string>
     <string name="share_intro_title">Buka file Anda di komputer</string>
-    <string name="share_intro_body">Findex memulai server web kecil di ponsel ini. Browser apa pun di Wi-Fi atau hotspot yang sama dapat membukanya dengan PIN sekali pakai.</string>
+    <string name="share_intro_body">Folvira memulai server web kecil di ponsel ini. Browser apa pun di Wi-Fi atau hotspot yang sama dapat membukanya dengan PIN sekali pakai.</string>
     <string name="share_no_network">Hubungkan ke Wi-Fi atau nyalakan hotspot terlebih dahulu.</string>
     <string name="share_open_url">Buka di browser pada komputer Anda</string>
     <string name="share_pin">PIN</string>
@@ -883,7 +883,7 @@
     <string name="sync_conflict_skip">Lewati</string>
     <string name="sync_conflict_skip_desc">Biarkan keduanya dan laporkan konflik.</string>
     <string name="sync_mirror_deletes">Sinkronkan penghapusan</string>
-    <string name="sync_mirror_deletes_desc">File yang dihapus di satu sisi akan dihapus di sisi lain: ke Keranjang sampah di ponsel, ke .findex-deleted di server. Nonaktif: file disalin kembali.</string>
+    <string name="sync_mirror_deletes_desc">File yang dihapus di satu sisi akan dihapus di sisi lain: ke Keranjang sampah di ponsel, ke .folvira-deleted di server. Nonaktif: file disalin kembali.</string>
     <string name="sync_skip_hidden">Lewati file tersembunyi</string>
     <string name="sync_skip_hidden_desc">Nama yang diawali titik, seperti .nomedia dan .thumbnails</string>
     <string name="sync_excludes">Kecualikan</string>
@@ -940,7 +940,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">Tanggal diambil atau ditambahkan</string>
     <string name="analyzer_apps">Aplikasi</string>
-    <string name="analyzer_apps_access">Untuk melihat ruang yang dipakai tiap aplikasi, izinkan Findex mengakses data penggunaan.</string>
+    <string name="analyzer_apps_access">Untuk melihat ruang yang dipakai tiap aplikasi, izinkan Folvira mengakses data penggunaan.</string>
     <string name="analyzer_apps_allow">Izinkan akses penggunaan</string>
     <string name="analyzer_other_files">File lain</string>
 
@@ -951,7 +951,7 @@
     <string name="settings_feedback">Kirim masukan</string>
     <string name="settings_feedback_desc">Beri nilai aplikasi, bagikan ide, atau laporkan masalah</string>
     <string name="feedback_device_note">Dikirim bersama masukan Anda: versi Android, model ponsel, bahasa, %1$s</string>
-    <string name="rate_title">Bagaimana pendapat Anda tentang Findex?</string>
+    <string name="rate_title">Bagaimana pendapat Anda tentang Folvira?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">Apa yang ingin Anda lihat?</string>

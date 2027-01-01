@@ -49,7 +49,7 @@ class FileOperationExecutor @Inject constructor(
     internal companion object {
         const val BUFFER_SIZE = 256 * 1024
         const val REPORT_INTERVAL_MS = 120L
-        const val TRASH_DIR = ".FindexTrash"
+        const val TRASH_DIR = ".FolviraTrash"
         const val CONTENT_SCHEME = "content://"
     }
 
@@ -489,7 +489,7 @@ class FileOperationExecutor @Inject constructor(
         return src.deleteRecursively()
     }
 
-    /** `<volume root>/.FindexTrash`, so trashing stays a cheap rename on the same volume. */
+    /** `<volume root>/.FolviraTrash`, so trashing stays a cheap rename on the same volume. */
     private fun trashDirFor(file: File): File {
         val roots = context.getExternalFilesDirs(null).filterNotNull().map { it.absolutePath.substringBefore("/Android/data/") }
         val root = selectTrashRoot(roots, file)

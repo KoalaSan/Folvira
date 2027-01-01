@@ -1,3 +1,7 @@
+# Folvira
+
+Independent edition based on Findex. See [Folvira changes, build and updates](FOLVIRA.md). The following original upstream project information is retained for attribution and reference.
+
 <img src="development/docs/brand/app-icon.svg" alt="Findex logo" width="72" />
 
 # Findex

@@ -1,7 +1,6 @@
 package com.aiyu.findex.core.analytics
 
 import com.aiyu.findex.core.model.FileOperation
-import io.github.aiyuayaan.dwell.Dwell
 
 /**
  * Every Dwell event and field, in one place; each one is described in the Dwell admin app. Only app usage goes out:
@@ -34,5 +33,5 @@ object Track {
         is FileOperation.VaultDelete -> "vault_delete"
     }
 
-    private fun send(name: String, field: Pair<String, Any>) = Dwell.track(name, mapOf(field))
+    private fun send(name: String, field: Pair<String, Any>) = Unit
 }

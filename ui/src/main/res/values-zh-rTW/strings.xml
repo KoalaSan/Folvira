@@ -40,7 +40,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">您的檔案，井然有序</string>
-    <string name="onboarding_body">Findex 需要存取所有檔案的權限，才能瀏覽、複製、壓縮及清理您的儲存空間。</string>
+    <string name="onboarding_body">Folvira 需要存取所有檔案的權限，才能瀏覽、複製、壓縮及清理您的儲存空間。</string>
     <string name="onboarding_point_access">瀏覽每個資料夾、SD 卡和 USB 隨身碟</string>
     <string name="onboarding_point_fast">在背景複製、移動與壓縮</string>
     <string name="onboarding_point_private">所有資料皆保留在您的裝置上</string>
@@ -54,11 +54,11 @@
     <string name="onboarding_granted">已允許</string>
     <string name="onboarding_continue">繼續</string>
     <string name="onboarding_storage_required">請允許存取所有檔案以繼續</string>
-    <string name="onboarding_notify_hint">若未開啟通知，進度將僅在 Findex 內顯示</string>
+    <string name="onboarding_notify_hint">若未開啟通知，進度將僅在 Folvira 內顯示</string>
     <string name="error_no_app">沒有應用程式可以開啟此檔案</string>
-    <string name="save_to_findex">儲存至 Findex</string>
+    <string name="save_to_findex">儲存至 Folvira</string>
     <string name="save_to_findex_hint">開啟一個資料夾，然後輕觸「儲存」</string>
-    <string name="error_open_unsupported">Findex 無法開啟此檔案</string>
+    <string name="error_open_unsupported">Folvira 無法開啟此檔案</string>
 
     <!-- Tabs -->
     <string name="tab_device">裝置</string>
@@ -227,7 +227,7 @@
     <string name="ig_not_found">在此裝置上找不到 Instagram 媒體。</string>
     <string name="app_media_files">文件與其他檔案</string>
     <string name="app_cleaner_title">應用程式清理</string>
-    <string name="app_cleaner_hint">已移除應用程式的殘留檔案及 Findex 可存取的快取。</string>
+    <string name="app_cleaner_hint">已移除應用程式的殘留檔案及 Folvira 可存取的快取。</string>
     <string name="app_cleaner_empty">找不到殘留檔案。Android 11 及以上版本會限制存取其他應用程式的私人快取。</string>
     <string name="app_leftovers">殘留資料夾</string>
     <string name="app_leftovers_desc">位於 Android/media、data 與 obb 中已解除安裝應用程式的資料夾</string>
@@ -273,7 +273,7 @@
     <string name="settings_updates">更新</string>
     <string name="settings_updates_subtitle">自動更新、發佈通道與檢查新版本</string>
     <string name="settings_auto_update">自動更新</string>
-    <string name="settings_auto_update_desc">每天在背景及開啟 Findex 時檢查 GitHub 更新</string>
+    <string name="settings_auto_update_desc">每天在背景及開啟 Folvira 時檢查 GitHub 更新</string>
     <string name="updates_title">更新</string>
     <string name="updates_current">目前已安裝版本 %1$s</string>
     <string name="settings_channel">發佈通道</string>
@@ -296,7 +296,7 @@
     <string name="update_notification_channel_name">應用程式更新</string>
     <string name="update_notification_title">有可用更新：%1$s</string>
     <string name="update_notification_body">輕觸以檢視發行說明並安裝</string>
-    <string name="about_title">關於 Findex</string>
+    <string name="about_title">關於 Folvira</string>
     <string name="about_section_app">應用程式</string>
     <string name="about_version_build">版本 %1$s · 組建 %2$d</string>
     <string name="about_source_code">原始碼</string>
@@ -305,7 +305,7 @@
     <string name="about_portfolio">作品集</string>
     <string name="about_section_open_source">開放原始碼</string>
     <string name="about_acknowledgements">致謝</string>
-    <string name="about_acknowledgements_subtitle">Findex 所使用的程式庫與專案</string>
+    <string name="about_acknowledgements_subtitle">Folvira 所使用的程式庫與專案</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">建立壓縮檔</string>
@@ -474,11 +474,11 @@
     <string name="network_edit_title">編輯網路伺服器</string>
     <string name="network_save">測試並儲存</string>
     <string name="network_password_keep_note">留空以保留目前的密碼。</string>
-    <string name="network_password_not_saved_note">未儲存。每次開啟 Findex 時都會詢問您一次。</string>
+    <string name="network_password_not_saved_note">未儲存。每次開啟 Folvira 時都會詢問您一次。</string>
     <string name="network_error_password_required">需要密碼才能連線</string>
     <string name="network_unlock">解鎖</string>
     <string name="network_unlock_title">連線至「%1$s」</string>
-    <string name="network_unlock_body">%1$s 的密碼。將保留至您關閉 Findex。</string>
+    <string name="network_unlock_body">%1$s 的密碼。將保留至您關閉 Folvira。</string>
     <string name="network_status_offline">已中斷連線。%1$s</string>
     <string name="network_retry">重試連線</string>
     <string name="network_remove">移除伺服器</string>
@@ -640,7 +640,7 @@
     <string name="vault_password_new">新密碼</string>
     <string name="vault_password_changed">密碼已變更</string>
     <string name="vault_unreadable_title">無法讀取保險箱金鑰</string>
-    <string name="vault_unreadable_body">加密檔案位於 .FindexVault 資料夾中，但其 vault.key 檔案遺失或已損毀。請從備份還原 vault.key 以開啟它們。系統不會建立新的保險箱，因此檔案仍可復原。</string>
+    <string name="vault_unreadable_body">加密檔案位於 .FolviraVault 資料夾中，但其 vault.key 檔案遺失或已損毀。請從備份還原 vault.key 以開啟它們。系統不會建立新的保險箱，因此檔案仍可復原。</string>
     <string name="vault_rebuild_title">先前安裝留下的檔案</string>
     <string name="vault_rebuild_body">在保險箱資料夾中發現了加密檔案。要將它們還原至清單中嗎？</string>
     <string name="vault_rebuild_action">還原清單</string>
@@ -738,11 +738,11 @@
     <string name="growth_range_1y">1 年</string>
     <string name="growth_delta_up">增加 %1$s</string>
     <string name="growth_delta_down">減少 %1$s</string>
-    <string name="growth_empty">歷史紀錄尚不足。Findex 每天會記錄一次儲存空間。</string>
+    <string name="growth_empty">歷史紀錄尚不足。Folvira 每天會記錄一次儲存空間。</string>
     <string name="viewer_pdf_dark_pages">深色頁面</string>
     <string name="settings_builtin_viewers">內建檢視器</string>
-    <string name="settings_builtin_viewers_desc">在 Findex 內開啟相片、影片、PDF、文字與音訊。關閉則使用您的預設應用程式</string>
-    <string name="widget_label">Findex 儲存空間</string>
+    <string name="settings_builtin_viewers_desc">在 Folvira 內開啟相片、影片、PDF、文字與音訊。關閉則使用您的預設應用程式</string>
+    <string name="widget_label">Folvira 儲存空間</string>
     <string name="widget_description">儲存空間使用狀況、快速清理與您加入書籤的資料夾</string>
     <string name="widget_used">已使用 %1$d%%</string>
     <string name="widget_free">可用 %1$s，共 %2$s</string>
@@ -769,7 +769,7 @@
     <string name="share_start">開始分享</string>
     <string name="share_starting">正在啟動…</string>
     <string name="share_intro_title">在電腦上開啟您的檔案</string>
-    <string name="share_intro_body">Findex 會在此手機上啟動一個小型網頁伺服器。同一 Wi-Fi 或熱點上的任何瀏覽器都能使用一次性 PIN 碼開啟它。</string>
+    <string name="share_intro_body">Folvira 會在此手機上啟動一個小型網頁伺服器。同一 Wi-Fi 或熱點上的任何瀏覽器都能使用一次性 PIN 碼開啟它。</string>
     <string name="share_no_network">請先連線至 Wi-Fi 或開啟熱點。</string>
     <string name="share_open_url">在電腦瀏覽器中開啟</string>
     <string name="share_pin">PIN 碼</string>
@@ -882,7 +882,7 @@
     <string name="sync_conflict_skip">略過</string>
     <string name="sync_conflict_skip_desc">保留兩側檔案並回報衝突。</string>
     <string name="sync_mirror_deletes">同步刪除</string>
-    <string name="sync_mirror_deletes_desc">一側刪除的檔案也會從另一側移除：手機上移至資源回收筒，伺服器上移至 .findex-deleted。關閉時會複製回原處。</string>
+    <string name="sync_mirror_deletes_desc">一側刪除的檔案也會從另一側移除：手機上移至資源回收筒，伺服器上移至 .folvira-deleted。關閉時會複製回原處。</string>
     <string name="sync_skip_hidden">略過隱藏檔案</string>
     <string name="sync_skip_hidden_desc">以點開頭的名稱，例如 .nomedia 和 .thumbnails</string>
     <string name="sync_excludes">排除</string>
@@ -939,7 +939,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">拍攝或新增日期</string>
     <string name="analyzer_apps">應用程式</string>
-    <string name="analyzer_apps_access">如要查看每個應用程式占用的空間，請授予 Findex 使用情況存取權。</string>
+    <string name="analyzer_apps_access">如要查看每個應用程式占用的空間，請授予 Folvira 使用情況存取權。</string>
     <string name="analyzer_apps_allow">授予存取權</string>
     <string name="analyzer_other_files">其他檔案</string>
 
@@ -949,7 +949,7 @@
     <string name="settings_analytics_desc">傳送使用的畫面與功能以及約略城市。絕不傳送檔案名稱或內容。即使關閉此項，當機報告仍會傳送。</string>
     <string name="settings_feedback">傳送意見回饋</string>
     <string name="settings_feedback_desc">為應用程式評分、分享想法或回報問題</string>
-    <string name="rate_title">您覺得 Findex 怎麼樣？</string>
+    <string name="rate_title">您覺得 Folvira 怎麼樣？</string>
 
     <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
     <string name="feedback_device_note">隨意見回饋一同傳送：Android 版本、手機型號、語言、%1$s</string>

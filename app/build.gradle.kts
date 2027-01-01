@@ -7,8 +7,6 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -31,7 +29,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.aiyu.findex"
+        applicationId = "es.koalasan.folvira"
         minSdk = 26
         targetSdk = 35
         // Written by scripts/set-version.mjs in the release PR.
@@ -70,27 +68,35 @@ android {
         keystoreProperties.load(FileInputStream(keystorePropertiesFile))
     }
 
+    val releaseStorePath = System.getenv("ANDROID_KEYSTORE_FILE")
+        ?: keystoreProperties.getProperty("storeFile").orEmpty()
+    val releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+        ?: keystoreProperties.getProperty("storePassword").orEmpty()
+    val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
+        ?: keystoreProperties.getProperty("keyAlias").orEmpty()
+    val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+        ?: keystoreProperties.getProperty("keyPassword").orEmpty()
+    val releaseStoreFile = releaseStorePath.takeIf { it.isNotBlank() }?.let { rootProject.file(it) }
+    val releaseSigningReady = releaseStoreFile?.isFile == true &&
+        releaseStorePassword.isNotEmpty() && releaseKeyAlias.isNotEmpty() && releaseKeyPassword.isNotEmpty()
+
     signingConfigs {
         create("release") {
-            val storeFilePath = System.getenv("ANDROID_KEYSTORE_FILE")
-                ?: keystoreProperties.getProperty("storeFile")
-                ?: "${System.getProperty("user.home")}/Keys/aiyu-soft-android-keys.jsk"
-            val storePass = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                ?: keystoreProperties.getProperty("storePassword")
-                ?: "akaAiyu@03"
-            val alias = System.getenv("ANDROID_KEY_ALIAS")
-                ?: keystoreProperties.getProperty("keyAlias")
-                ?: "findex"
-            val keyPass = System.getenv("ANDROID_KEY_PASSWORD")
-                ?: keystoreProperties.getProperty("keyPassword")
-                ?: "akaAiyu@03"
+            if (releaseSigningReady) {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
 
-            val storeF = file(storeFilePath)
-            if (storeF.exists()) {
-                storeFile = storeF
-                storePassword = storePass
-                keyAlias = alias
-                keyPassword = keyPass
+    // Debug/test tasks do not require a release key or attempt to resolve an empty path.
+    // Packaging a production release must fail rather than accidentally emit an unsigned APK/AAB.
+    tasks.configureEach {
+        if (name in setOf("validateSigningRelease", "packageRelease", "packageReleaseBundle", "signReleaseBundle", "bundleRelease")) {
+            doFirst {
+                check(releaseSigningReady) { "Folvira release signing requires a valid keystore and all signing credentials." }
             }
         }
     }
@@ -149,26 +155,8 @@ dependencies {
     ksp(libs.hilt.compiler)
     ksp(libs.kotlin.metadata.jvm)
 
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.crashlytics)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
-}
-
-// Without google-services.json (not committed) the app builds, and Firebase stays off.
-googleServices {
-    missingGoogleServicesStrategy = com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
-}
-
-// Allow debug builds when google-services.json only registers the release package (com.aiyu.findex).
-val hasDebugGoogleServices = file("src/debug/google-services.json").exists() ||
-    file("google-services.json").let { it.exists() && it.readText().contains("\"com.aiyu.findex.debug\"") }
-if (!hasDebugGoogleServices) {
-    tasks.configureEach {
-        if (name == "processDebugGoogleServices") {
-            enabled = false
-        }
-    }
 }

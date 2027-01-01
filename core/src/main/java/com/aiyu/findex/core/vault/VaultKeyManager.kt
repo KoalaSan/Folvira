@@ -30,7 +30,7 @@ class VaultUnreadableException(cause: Throwable? = null) : Exception("vault.key 
 class VaultKeyManager @Inject constructor(private val dao: VaultDao) {
 
     companion object {
-        const val DIR_NAME = ".FindexVault"
+        const val DIR_NAME = ".FolviraVault"
         const val KEY_FILE = "vault.key"
         const val BLOB_EXT = ".fdxv"
         private const val BIO_ALIAS = "findex_vault_bio"

@@ -41,7 +41,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">ไฟล์ของคุณ จัดระเบียบอย่างสวยงาม</string>
-    <string name="onboarding_body">Findex ต้องการสิทธิ์เข้าถึงไฟล์ทั้งหมดเพื่อเรียกดู คัดลอก บีบอัด และล้างพื้นที่เก็บข้อมูลของคุณ</string>
+    <string name="onboarding_body">Folvira ต้องการสิทธิ์เข้าถึงไฟล์ทั้งหมดเพื่อเรียกดู คัดลอก บีบอัด และล้างพื้นที่เก็บข้อมูลของคุณ</string>
     <string name="onboarding_point_access">เรียกดูทุกโฟลเดอร์ การ์ด SD และไดรฟ์ USB</string>
     <string name="onboarding_point_fast">คัดลอก ย้าย และบีบอัดในพื้นหลัง</string>
     <string name="onboarding_point_private">ทุกอย่างอยู่บนอุปกรณ์ของคุณ</string>
@@ -55,11 +55,11 @@
     <string name="onboarding_granted">อนุญาตแล้ว</string>
     <string name="onboarding_continue">ดำเนินการต่อ</string>
     <string name="onboarding_storage_required">อนุญาตการเข้าถึงไฟล์ทั้งหมดเพื่อดำเนินการต่อ</string>
-    <string name="onboarding_notify_hint">หากไม่มีการแจ้งเตือน ความคืบหน้าจะแสดงเฉพาะภายใน Findex เท่านั้น</string>
+    <string name="onboarding_notify_hint">หากไม่มีการแจ้งเตือน ความคืบหน้าจะแสดงเฉพาะภายใน Folvira เท่านั้น</string>
     <string name="error_no_app">ไม่มีแอปที่สามารถเปิดไฟล์นี้ได้</string>
-    <string name="save_to_findex">บันทึกไปยัง Findex</string>
+    <string name="save_to_findex">บันทึกไปยัง Folvira</string>
     <string name="save_to_findex_hint">เปิดโฟลเดอร์ แล้วแตะบันทึก</string>
-    <string name="error_open_unsupported">Findex ไม่สามารถเปิดไฟล์นี้ได้</string>
+    <string name="error_open_unsupported">Folvira ไม่สามารถเปิดไฟล์นี้ได้</string>
 
     <!-- Tabs -->
     <string name="tab_device">อุปกรณ์</string>
@@ -230,7 +230,7 @@
     <string name="ig_not_found">ไม่พบสื่อของ Instagram ในอุปกรณ์นี้</string>
     <string name="app_media_files">เอกสารและไฟล์อื่นๆ</string>
     <string name="app_cleaner_title">ตัวล้างแอป</string>
-    <string name="app_cleaner_hint">ไฟล์ตกค้างของแอปที่ถูกลบและแคชที่ Findex เข้าถึงได้</string>
+    <string name="app_cleaner_hint">ไฟล์ตกค้างของแอปที่ถูกลบและแคชที่ Folvira เข้าถึงได้</string>
     <string name="app_cleaner_empty">ไม่พบไฟล์ตกค้าง Android 11 ขึ้นไปไม่อนุญาตให้เข้าถึงแคชส่วนตัวของแอปอื่น</string>
     <string name="app_leftovers">โฟลเดอร์ที่ตกค้าง</string>
     <string name="app_leftovers_desc">โฟลเดอร์ของแอปที่ถอนการติดตั้งแล้วใน Android/media, data และ obb</string>
@@ -276,7 +276,7 @@
     <string name="settings_updates">การอัปเดต</string>
     <string name="settings_updates_subtitle">การอัปเดตอัตโนมัติ ช่องทางการเผยแพร่ และการตรวจสอบเวอร์ชันใหม่</string>
     <string name="settings_auto_update">อัปเดตอัตโนมัติ</string>
-    <string name="settings_auto_update_desc">ตรวจสอบ GitHub ทุกวันในพื้นหลังและเมื่อเปิด Findex</string>
+    <string name="settings_auto_update_desc">ตรวจสอบ GitHub ทุกวันในพื้นหลังและเมื่อเปิด Folvira</string>
     <string name="updates_title">การอัปเดต</string>
     <string name="updates_current">เวอร์ชันที่ติดตั้ง %1$s</string>
     <string name="settings_channel">ช่องทางการเผยแพร่</string>
@@ -299,7 +299,7 @@
     <string name="update_notification_channel_name">การอัปเดตแอป</string>
     <string name="update_notification_title">มีอัปเดตใหม่: %1$s</string>
     <string name="update_notification_body">แตะเพื่อดูบันทึกประจำรุ่นและติดตั้ง</string>
-    <string name="about_title">เกี่ยวกับ Findex</string>
+    <string name="about_title">เกี่ยวกับ Folvira</string>
     <string name="about_section_app">แอป</string>
     <string name="about_version_build">เวอร์ชัน %1$s · บิลด์ %2$d</string>
     <string name="about_source_code">ซอร์สโค้ด</string>
@@ -308,7 +308,7 @@
     <string name="about_portfolio">ผลงาน</string>
     <string name="about_section_open_source">โอเพนซอร์ส</string>
     <string name="about_acknowledgements">คำขอบคุณ</string>
-    <string name="about_acknowledgements_subtitle">ไลบรารีและโปรเจกต์ที่ Findex ใช้สร้าง</string>
+    <string name="about_acknowledgements_subtitle">ไลบรารีและโปรเจกต์ที่ Folvira ใช้สร้าง</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">สร้างไฟล์บีบอัด</string>
@@ -477,11 +477,11 @@
     <string name="network_edit_title">แก้ไขเซิร์ฟเวอร์เครือข่าย</string>
     <string name="network_save">ทดสอบและบันทึก</string>
     <string name="network_password_keep_note">เว้นว่างไว้เพื่อคงรหัสผ่านเดิม</string>
-    <string name="network_password_not_saved_note">ไม่ได้บันทึก ระบบจะถามหนึ่งครั้งทุกครั้งที่คุณเปิด Findex</string>
+    <string name="network_password_not_saved_note">ไม่ได้บันทึก ระบบจะถามหนึ่งครั้งทุกครั้งที่คุณเปิด Folvira</string>
     <string name="network_error_password_required">ต้องใช้รหัสผ่านเพื่อเชื่อมต่อ</string>
     <string name="network_unlock">ปลดล็อก</string>
     <string name="network_unlock_title">เชื่อมต่อกับ “%1$s”</string>
-    <string name="network_unlock_body">รหัสผ่านสำหรับ %1$s จะเก็บไว้จนกว่าคุณจะปิด Findex</string>
+    <string name="network_unlock_body">รหัสผ่านสำหรับ %1$s จะเก็บไว้จนกว่าคุณจะปิด Folvira</string>
     <string name="network_status_offline">ขาดการเชื่อมต่อ %1$s</string>
     <string name="network_retry">ลองเชื่อมต่ออีกครั้ง</string>
     <string name="network_remove">ลบเซิร์ฟเวอร์</string>
@@ -643,7 +643,7 @@
     <string name="vault_password_new">รหัสผ่านใหม่</string>
     <string name="vault_password_changed">เปลี่ยนรหัสผ่านแล้ว</string>
     <string name="vault_unreadable_title">ไม่สามารถอ่านคีย์ห้องนิรภัยได้</string>
-    <string name="vault_unreadable_body">ไฟล์ที่เข้ารหัสอยู่ในโฟลเดอร์ .FindexVault แต่ไฟล์ vault.key หายไปหรือเสียหาย โปรดกู้คืน vault.key จากข้อมูลสำรองเพื่อเปิดไฟล์ ระบบจะไม่สร้างห้องนิรภัยใหม่เพื่อให้ไฟล์ยังคงกู้คืนได้</string>
+    <string name="vault_unreadable_body">ไฟล์ที่เข้ารหัสอยู่ในโฟลเดอร์ .FolviraVault แต่ไฟล์ vault.key หายไปหรือเสียหาย โปรดกู้คืน vault.key จากข้อมูลสำรองเพื่อเปิดไฟล์ ระบบจะไม่สร้างห้องนิรภัยใหม่เพื่อให้ไฟล์ยังคงกู้คืนได้</string>
     <string name="vault_rebuild_title">ไฟล์จากการติดตั้งก่อนหน้า</string>
     <string name="vault_rebuild_body">พบไฟล์ที่เข้ารหัสในโฟลเดอร์ห้องนิรภัย กู้คืนไปยังรายการหรือไม่?</string>
     <string name="vault_rebuild_action">กู้คืนรายการ</string>
@@ -741,11 +741,11 @@
     <string name="growth_range_1y">1 ปี</string>
     <string name="growth_delta_up">เพิ่มขึ้น %1$s</string>
     <string name="growth_delta_down">ลดลง %1$s</string>
-    <string name="growth_empty">ยังไม่มีประวัติเพียงพอ Findex บันทึกพื้นที่เก็บข้อมูลทุกวัน</string>
+    <string name="growth_empty">ยังไม่มีประวัติเพียงพอ Folvira บันทึกพื้นที่เก็บข้อมูลทุกวัน</string>
     <string name="viewer_pdf_dark_pages">หน้ากระดาษโทนมืด</string>
     <string name="settings_builtin_viewers">ตัวแสดงผลในตัว</string>
-    <string name="settings_builtin_viewers_desc">เปิดรูปภาพ วิดีโอ PDF ข้อความ และเสียงใน Findex หากปิดจะใช้แอปเริ่มต้นของคุณ</string>
-    <string name="widget_label">พื้นที่เก็บข้อมูล Findex</string>
+    <string name="settings_builtin_viewers_desc">เปิดรูปภาพ วิดีโอ PDF ข้อความ และเสียงใน Folvira หากปิดจะใช้แอปเริ่มต้นของคุณ</string>
+    <string name="widget_label">พื้นที่เก็บข้อมูล Folvira</string>
     <string name="widget_description">การใช้พื้นที่ การล้างด่วน และโฟลเดอร์บุ๊กมาร์กของคุณ</string>
     <string name="widget_used">ใช้ไป %1$d%%</string>
     <string name="widget_free">ว่าง %1$s จาก %2$s</string>
@@ -772,7 +772,7 @@
     <string name="share_start">เริ่มแชร์</string>
     <string name="share_starting">กำลังเริ่ม…</string>
     <string name="share_intro_title">เปิดไฟล์ของคุณบนคอมพิวเตอร์</string>
-    <string name="share_intro_body">Findex จะเริ่มเว็บเซิร์ฟเวอร์ขนาดเล็กบนโทรศัพท์เครื่องนี้ เบราว์เซอร์ใดๆ ใน Wi-Fi หรือฮอตสปอตเดียวกันสามารถเปิดได้ด้วย PIN แบบใช้ครั้งเดียว</string>
+    <string name="share_intro_body">Folvira จะเริ่มเว็บเซิร์ฟเวอร์ขนาดเล็กบนโทรศัพท์เครื่องนี้ เบราว์เซอร์ใดๆ ใน Wi-Fi หรือฮอตสปอตเดียวกันสามารถเปิดได้ด้วย PIN แบบใช้ครั้งเดียว</string>
     <string name="share_no_network">เชื่อมต่อ Wi-Fi หรือเปิดฮอตสปอตก่อน</string>
     <string name="share_open_url">เปิดในเบราว์เซอร์บนคอมพิวเตอร์ของคุณ</string>
     <string name="share_pin">PIN</string>
@@ -885,7 +885,7 @@
     <string name="sync_conflict_skip">ข้าม</string>
     <string name="sync_conflict_skip_desc">ปล่อยไว้ทั้งคู่และรายงานข้อขัดแย้ง</string>
     <string name="sync_mirror_deletes">ซิงค์การลบ</string>
-    <string name="sync_mirror_deletes_desc">ไฟล์ที่ถูกลบในฝั่งหนึ่งจะถูกลบในอีกฝั่งด้วย: ย้ายไปถังรีไซเคิลบนโทรศัพท์ และไปที่ .findex-deleted บนเซิร์ฟเวอร์ หากปิด: จะคัดลอกไฟล์กลับมา</string>
+    <string name="sync_mirror_deletes_desc">ไฟล์ที่ถูกลบในฝั่งหนึ่งจะถูกลบในอีกฝั่งด้วย: ย้ายไปถังรีไซเคิลบนโทรศัพท์ และไปที่ .folvira-deleted บนเซิร์ฟเวอร์ หากปิด: จะคัดลอกไฟล์กลับมา</string>
     <string name="sync_skip_hidden">ข้ามไฟล์ที่ซ่อนอยู่</string>
     <string name="sync_skip_hidden_desc">ชื่อที่ขึ้นต้นด้วยจุด เช่น .nomedia และ .thumbnails</string>
     <string name="sync_excludes">ยกเว้น</string>
@@ -942,7 +942,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">วันที่ถ่ายหรือเพิ่ม</string>
     <string name="analyzer_apps">แอป</string>
-    <string name="analyzer_apps_access">หากต้องการดูว่าแต่ละแอปใช้พื้นที่เท่าใด ให้อนุญาต Findex เข้าถึงข้อมูลการใช้งาน</string>
+    <string name="analyzer_apps_access">หากต้องการดูว่าแต่ละแอปใช้พื้นที่เท่าใด ให้อนุญาต Folvira เข้าถึงข้อมูลการใช้งาน</string>
     <string name="analyzer_apps_allow">อนุญาตการเข้าถึง</string>
     <string name="analyzer_other_files">ไฟล์อื่นๆ</string>
 
@@ -953,7 +953,7 @@
     <string name="settings_feedback">ส่งข้อเสนอแนะ</string>
     <string name="settings_feedback_desc">ให้คะแนนแอป แบ่งปันไอเดีย หรือแจ้งปัญหา</string>
     <string name="feedback_device_note">ส่งพร้อมข้อเสนอแนะของคุณ: เวอร์ชัน Android, รุ่นโทรศัพท์, ภาษา, %1$s</string>
-    <string name="rate_title">คุณชอบ Findex แค่ไหน?</string>
+    <string name="rate_title">คุณชอบ Folvira แค่ไหน?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">คุณอยากเห็นอะไร</string>

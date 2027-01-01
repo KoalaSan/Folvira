@@ -42,7 +42,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_title">آپ کی فائلیں، خوبصورتی سے منظم</string>
-    <string name="onboarding_body">فائلیں براؤز، کاپی، کمپریس کرنے اور اسٹوریج صاف کرنے کے لیے Findex کو تمام فائلوں تک رسائی درکار ہے۔</string>
+    <string name="onboarding_body">فائلیں براؤز، کاپی، کمپریس کرنے اور اسٹوریج صاف کرنے کے لیے Folvira کو تمام فائلوں تک رسائی درکار ہے۔</string>
     <string name="onboarding_point_access">ہر فولڈر، SD کارڈ اور USB ڈرائیو براؤز کریں</string>
     <string name="onboarding_point_fast">پس منظر میں کاپی، منتقل اور زپ کریں</string>
     <string name="onboarding_point_private">سب کچھ آپ کے آلے پر ہی رہتا ہے</string>
@@ -56,11 +56,11 @@
     <string name="onboarding_granted">اجازت مل گئی</string>
     <string name="onboarding_continue">جاری رکھیں</string>
     <string name="onboarding_storage_required">جاری رکھنے کے لیے تمام فائلوں تک رسائی کی اجازت دیں</string>
-    <string name="onboarding_notify_hint">اطلاعات کے بغیر، پیش رفت صرف Findex کے اندر دکھائی دے گی</string>
+    <string name="onboarding_notify_hint">اطلاعات کے بغیر، پیش رفت صرف Folvira کے اندر دکھائی دے گی</string>
     <string name="error_no_app">کوئی ایپ اس فائل کو نہیں کھول سکتی</string>
-    <string name="save_to_findex">Findex میں محفوظ کریں</string>
+    <string name="save_to_findex">Folvira میں محفوظ کریں</string>
     <string name="save_to_findex_hint">ایک فولڈر کھولیں، پھر محفوظ کریں پر ٹیپ کریں</string>
-    <string name="error_open_unsupported">Findex اس فائل کو نہیں کھول سکتا</string>
+    <string name="error_open_unsupported">Folvira اس فائل کو نہیں کھول سکتا</string>
 
     <!-- Tabs -->
     <string name="tab_device">آلہ</string>
@@ -238,7 +238,7 @@
     <string name="ig_not_found">اس آلے پر Instagram میڈیا نہیں ملا۔</string>
     <string name="app_media_files">دستاویزات اور دیگر فائلیں</string>
     <string name="app_cleaner_title">ایپ کلینر</string>
-    <string name="app_cleaner_hint">ہٹائی گئی ایپس کے بچے ہوئے حصے اور کیشے جن تک Findex رسائی حاصل کر سکتا ہے۔</string>
+    <string name="app_cleaner_hint">ہٹائی گئی ایپس کے بچے ہوئے حصے اور کیشے جن تک Folvira رسائی حاصل کر سکتا ہے۔</string>
     <string name="app_cleaner_empty">کوئی بچی ہوئی فائلیں نہیں ملیں۔ Android 11 اور اس کے بعد کے ورژن دوسری ایپس کے نجی کیشے تک رسائی روک دیتے ہیں۔</string>
     <string name="app_leftovers">بچے ہوئے فولڈرز</string>
     <string name="app_leftovers_desc">ان انسٹال شدہ ایپس کے فولڈرز جو Android/media، data اور obb میں ہیں</string>
@@ -282,7 +282,7 @@
     <string name="settings_updates">اپ ڈیٹس</string>
     <string name="settings_updates_subtitle">خودکار اپ ڈیٹس، ریلیز چینل اور نئے ورژن کی جانچ</string>
     <string name="settings_auto_update">خودکار اپ ڈیٹس</string>
-    <string name="settings_auto_update_desc">پس منظر میں روزانہ اور Findex کھلنے پر GitHub چیک کریں</string>
+    <string name="settings_auto_update_desc">پس منظر میں روزانہ اور Folvira کھلنے پر GitHub چیک کریں</string>
     <string name="updates_title">اپ ڈیٹس</string>
     <string name="updates_current">انسٹال شدہ ورژن %1$s</string>
     <string name="settings_channel">ریلیز چینل</string>
@@ -305,7 +305,7 @@
     <string name="update_notification_channel_name">ایپ اپ ڈیٹس</string>
     <string name="update_notification_title">اپ ڈیٹ دستیاب: %1$s</string>
     <string name="update_notification_body">ریلیز نوٹس دیکھنے اور انسٹال کرنے کے لیے ٹیپ کریں</string>
-    <string name="about_title">Findex کے بارے میں</string>
+    <string name="about_title">Folvira کے بارے میں</string>
     <string name="about_section_app">ایپ</string>
     <string name="about_version_build">ورژن %1$s · بلڈ %2$d</string>
     <string name="about_source_code">سورس کوڈ</string>
@@ -314,7 +314,7 @@
     <string name="about_portfolio">پورٹ فولیو</string>
     <string name="about_section_open_source">اوپن سورس</string>
     <string name="about_acknowledgements">اعترافات</string>
-    <string name="about_acknowledgements_subtitle">لائبریریاں اور پروجیکٹس جن پر Findex بنایا گیا ہے</string>
+    <string name="about_acknowledgements_subtitle">لائبریریاں اور پروجیکٹس جن پر Folvira بنایا گیا ہے</string>
 
     <!-- Compression & Extraction -->
     <string name="compress_dialog_title">آرکائیو بنائیں</string>
@@ -486,11 +486,11 @@
     <string name="network_edit_title">نیٹ ورک سرور میں ترمیم کریں</string>
     <string name="network_save">ٹیسٹ کریں اور محفوظ کریں</string>
     <string name="network_password_keep_note">موجودہ پاس ورڈ برقرار رکھنے کے لیے خالی چھوڑ دیں۔</string>
-    <string name="network_password_not_saved_note">محفوظ نہیں ہے۔ ہر بار Findex کھولنے پر آپ سے ایک بار پوچھا جائے گا۔</string>
+    <string name="network_password_not_saved_note">محفوظ نہیں ہے۔ ہر بار Folvira کھولنے پر آپ سے ایک بار پوچھا جائے گا۔</string>
     <string name="network_error_password_required">منسلک ہونے کے لیے پاس ورڈ درکار ہے</string>
     <string name="network_unlock">ان لاک کریں</string>
     <string name="network_unlock_title">“%1$s” سے منسلک ہوں</string>
-    <string name="network_unlock_body">%1$s کے لیے پاس ورڈ۔ جب تک آپ Findex بند نہ کریں محفوظ رہتا ہے۔</string>
+    <string name="network_unlock_body">%1$s کے لیے پاس ورڈ۔ جب تک آپ Folvira بند نہ کریں محفوظ رہتا ہے۔</string>
     <string name="network_status_offline">منقطع۔ %1$s</string>
     <string name="network_retry">دوبارہ جڑنے کی کوشش کریں</string>
     <string name="network_remove">سرور ہٹائیں</string>
@@ -655,7 +655,7 @@
     <string name="vault_password_new">نیا پاس ورڈ</string>
     <string name="vault_password_changed">پاس ورڈ تبدیل ہو گیا</string>
     <string name="vault_unreadable_title">والٹ کلید پڑھی نہیں جا سکتی</string>
-    <string name="vault_unreadable_body">انکرپٹڈ فائلیں .FindexVault فولڈر میں ہیں، لیکن اس کی vault.key فائل غائب یا خراب ہے۔ انہیں کھولنے کے لیے بیک اپ سے vault.key بحال کریں۔ نیا والٹ نہیں بنایا گیا تاکہ فائلیں قابل بحالی رہیں۔</string>
+    <string name="vault_unreadable_body">انکرپٹڈ فائلیں .FolviraVault فولڈر میں ہیں، لیکن اس کی vault.key فائل غائب یا خراب ہے۔ انہیں کھولنے کے لیے بیک اپ سے vault.key بحال کریں۔ نیا والٹ نہیں بنایا گیا تاکہ فائلیں قابل بحالی رہیں۔</string>
     <string name="vault_rebuild_title">پچھلی انسٹالیشن کی فائلیں</string>
     <string name="vault_rebuild_body">والٹ فولڈر میں انکرپٹڈ فائلیں ملی ہیں۔ انہیں فہرست میں بحال کریں؟</string>
     <string name="vault_rebuild_action">فہرست بحال کریں</string>
@@ -746,11 +746,11 @@
     <string name="growth_range_1y">1 سال</string>
     <string name="growth_delta_up">%1$s اضافہ</string>
     <string name="growth_delta_down">%1$s کمی</string>
-    <string name="growth_empty">ابھی کافی تاریخ موجود نہیں ہے۔ Findex روزانہ اسٹوریج ریکارڈ کرتا ہے۔</string>
+    <string name="growth_empty">ابھی کافی تاریخ موجود نہیں ہے۔ Folvira روزانہ اسٹوریج ریکارڈ کرتا ہے۔</string>
     <string name="viewer_pdf_dark_pages">تاریک صفحات</string>
     <string name="settings_builtin_viewers">بلٹ ان ویوئرز</string>
-    <string name="settings_builtin_viewers_desc">تصاویر، ویڈیوز، PDFs، متن اور آڈیو Findex میں کھولیں۔ بند ہونے پر آپ کی ڈیفالٹ ایپس استعمال ہوں گی</string>
-    <string name="widget_label">Findex اسٹوریج</string>
+    <string name="settings_builtin_viewers_desc">تصاویر، ویڈیوز، PDFs، متن اور آڈیو Folvira میں کھولیں۔ بند ہونے پر آپ کی ڈیفالٹ ایپس استعمال ہوں گی</string>
+    <string name="widget_label">Folvira اسٹوریج</string>
     <string name="widget_description">اسٹوریج کا استعمال، فوری صفائی اور آپ کے بک مارک کردہ فولڈرز</string>
     <string name="widget_used">%1$d%% استعمال شدہ</string>
     <string name="widget_free">%2$s میں سے %1$s خالی</string>
@@ -777,7 +777,7 @@
     <string name="share_start">شیئرنگ شروع کریں</string>
     <string name="share_starting">شروع ہو رہا ہے…</string>
     <string name="share_intro_title">کمپیوٹر پر اپنی فائلیں کھولیں</string>
-    <string name="share_intro_body">Findex اس فون پر ایک چھوٹا ویب سرور شروع کرتا ہے۔ اسی Wi-Fi یا ہاٹ اسپاٹ پر کوئی بھی براؤزر ایک بار استعمال ہونے والے PIN کے ساتھ اسے کھول سکتا ہے۔</string>
+    <string name="share_intro_body">Folvira اس فون پر ایک چھوٹا ویب سرور شروع کرتا ہے۔ اسی Wi-Fi یا ہاٹ اسپاٹ پر کوئی بھی براؤزر ایک بار استعمال ہونے والے PIN کے ساتھ اسے کھول سکتا ہے۔</string>
     <string name="share_no_network">پہلے Wi-Fi سے جڑیں یا ہاٹ اسپاٹ آن کریں۔</string>
     <string name="share_open_url">اپنے کمپیوٹر پر براؤزر میں کھولیں</string>
     <string name="share_pin">PIN</string>
@@ -889,7 +889,7 @@
     <string name="sync_conflict_skip">چھوڑ دیں</string>
     <string name="sync_conflict_skip_desc">دونوں کو ویسا ہی رہنے دیں اور تصادم کی اطلاع دیں۔</string>
     <string name="sync_mirror_deletes">حذف شدہ کو سنک کریں</string>
-    <string name="sync_mirror_deletes_desc">ایک طرف سے حذف کی گئی فائل دوسری طرف سے بھی ہٹا دی جاتی ہے: فون پر ری سائیکل بن میں، سرور پر .findex-deleted میں۔ بند: یہ واپس کاپی ہو جاتی ہے۔</string>
+    <string name="sync_mirror_deletes_desc">ایک طرف سے حذف کی گئی فائل دوسری طرف سے بھی ہٹا دی جاتی ہے: فون پر ری سائیکل بن میں، سرور پر .folvira-deleted میں۔ بند: یہ واپس کاپی ہو جاتی ہے۔</string>
     <string name="sync_skip_hidden">پوشیدہ فائلیں چھوڑ دیں</string>
     <string name="sync_skip_hidden_desc">نقطے سے شروع ہونے والے نام، جیسے .nomedia اور .thumbnails</string>
     <string name="sync_excludes">مستثنیٰ کریں</string>
@@ -950,7 +950,7 @@
     <!-- Date added and app sizes -->
     <string name="sort_date_added">لینے یا شامل کرنے کی تاریخ</string>
     <string name="analyzer_apps">ایپس</string>
-    <string name="analyzer_apps_access">ہر ایپ کتنی جگہ لیتی ہے یہ دیکھنے کے لیے Findex کو استعمال تک رسائی دیں۔</string>
+    <string name="analyzer_apps_access">ہر ایپ کتنی جگہ لیتی ہے یہ دیکھنے کے لیے Folvira کو استعمال تک رسائی دیں۔</string>
     <string name="analyzer_apps_allow">رسائی دیں</string>
     <string name="analyzer_other_files">دیگر فائلیں</string>
 
@@ -960,7 +960,7 @@
     <string name="settings_analytics_desc">تقریباً شہر کے ساتھ کون سی اسکرینیں اور خصوصیات استعمال ہوئیں یہ بھیجیں۔ فائل کے نام یا مواد کبھی نہیں۔ یہ بند ہونے پر بھی کریش رپورٹس بھیجی جاتی ہیں۔</string>
     <string name="settings_feedback">تاثرات بھیجیں</string>
     <string name="settings_feedback_desc">ایپ کی درجہ بندی کریں، کوئی خیال شیئر کریں یا مسئلے کی اطلاع دیں</string>
-    <string name="rate_title">آپ کو Findex کیسا لگا؟</string>
+    <string name="rate_title">آپ کو Folvira کیسا لگا؟</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">آپ کیا دیکھنا چاہیں گے؟</string>
