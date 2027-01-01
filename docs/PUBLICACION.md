@@ -40,3 +40,5 @@ El actualizador de Folvira permite elegir canal estable, beta o alpha, comprobar
 `build-release.sh` exige las variables locales `ANDROID_KEYSTORE_FILE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` y `FOLVIRA_SIGNER_SHA256`; no las incluye en el repositorio. Genera y verifica los archivos de `dist/`, sin publicar nada.
 
 **Nunca** publiques una compilación debug, una APK sin firma o una APK firmada con una clave nueva que no pueda actualizar las instalaciones anteriores.
+
+**Entornos de firma y publicación:** configurar los secretos de la clave únicamente en el entorno `folvira-signing`, limitado a `master`. Mantener `FOLVIRA_SIGNER_SHA256` como variable no secreta del repositorio para ambas fases. El trabajo de publicación se ejecuta en `folvira-production`, igualmente limitado a `master`.
