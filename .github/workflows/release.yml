@@ -17,6 +17,8 @@ jobs:
   build:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: folvira-production
+    environment: folvira-signing
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
