@@ -42,3 +42,14 @@ El actualizador de Folvira permite elegir canal estable, beta o alpha, comprobar
 **Nunca** publiques una compilación debug, una APK sin firma o una APK firmada con una clave nueva que no pueda actualizar las instalaciones anteriores.
 
 **Entornos de firma y publicación:** configurar los secretos de la clave únicamente en el entorno `folvira-signing`, limitado a `master`. Mantener `FOLVIRA_SIGNER_SHA256` como variable no secreta del repositorio para ambas fases. El trabajo de publicación se ejecuta en `folvira-production`, igualmente limitado a `master`.
+
+
+## Validación de producción sin firma
+
+La acción [Validate Folvira production variant](https://github.com/KoalaSan/Folvira/actions/workflows/production-validation.yml) compila la **misma variante release** con optimización R8, reducción de recursos, identificador de producción y configuración de arquitectura. Para comprobarla antes de configurar la clave de firma, utiliza el modo explícito de validación sin firma:
+
+```bash
+./gradlew --no-daemon -PfolviraUnsignedProductionValidation=true :app:assembleRelease
+```
+
+El resultado **no se firma, no es instalable ni se publica**, y CI conserva únicamente los informes de validación, no el APK. El proceso de publicación firmado desactiva expresamente esa opción y exige las credenciales y la identidad de firma persistente.

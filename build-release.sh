@@ -17,7 +17,7 @@ test -x "$APKSIGNER" && test -x "$AAPT"
 keytool -list -keystore "$ANDROID_KEYSTORE_FILE" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" >/dev/null
 
 # Real project tests, not only the app module (which currently has no unit-test sources).
-bash gradlew --no-daemon :core:testDebugUnitTest :ui:testDebugUnitTest :app:assembleRelease
+bash gradlew --no-daemon -PfolviraUnsignedProductionValidation=false :core:testDebugUnitTest :ui:testDebugUnitTest :app:assembleRelease
 
 apk=app/build/outputs/apk/release/app-release.apk
 test -f "$apk"

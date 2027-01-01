@@ -1,0 +1,72 @@
+name: Validate Folvira production variant
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/production-validation.yml'
+      - 'app/**'
+      - 'core/**'
+      - 'ui/**'
+      - 'baselineprofile/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'version.properties'
+      - 'build-release.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: folvira-production-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0' 'build-tools;37.0.0'
+      - name: Compile real release variant without a private key
+        run: |
+          set -euo pipefail
+          mkdir -p production-validation
+          bash gradlew --no-daemon -PfolviraUnsignedProductionValidation=true :app:assembleRelease 2>&1 | tee production-validation/build.log
+      - name: Verify production identity, R8 and unsigned APK structure
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version=//p' version.properties)"
+          code="$(sed -n 's/^build=//p' version.properties)"
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          test -f "$apk"
+          test -s app/build/outputs/mapping/release/mapping.txt
+          unzip -tq "$apk"
+          "$tools/aapt2" dump badging "$apk" > production-validation/apk-info.txt
+          grep -F "package: name='es.koalasan.folvira' versionCode='$code' versionName='$version'" production-validation/apk-info.txt
+          if grep -F 'application-debuggable' production-validation/apk-info.txt; then
+            echo "::error::Release variant must not be debuggable"; exit 1
+          fi
+          unzip -Z1 "$apk" | awk -F/ '$1 == "lib" && NF >= 3 {print $2}' | sort -u > production-validation/native-abis.txt
+          diff -u <(printf '%s\n' arm64-v8a armeabi-v7a x86_64) production-validation/native-abis.txt
+          if "$tools/apksigner" verify --print-certs "$apk" > production-validation/unsigned-check.txt 2>&1; then
+            echo "::error::This credential-free validation unexpectedly produced a signed APK"; exit 1
+          fi
+          sha256sum "$apk" > production-validation/unsigned-sha256.txt
+          printf 'Release variant built, production package verified, non-debuggable, R8 mapping generated, expected ABIs, unsigned. Not installable or published.\n' > production-validation/status.txt
+      - name: Retain validation reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folvira-production-validation-${{ github.run_id }}
+          path: |
+            production-validation/*.txt
+            production-validation/build.log
+          retention-days: 14

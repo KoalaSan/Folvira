@@ -80,6 +80,11 @@ android {
     val releaseSigningReady = releaseStoreFile?.isFile == true &&
         releaseStorePassword.isNotEmpty() && releaseKeyAlias.isNotEmpty() && releaseKeyPassword.isNotEmpty()
 
+    // Explicit, credential-free CI check of the real production variant. This is not installable
+    // and is never published. The signed release entry point forces the property to false.
+    val unsignedProductionValidation = providers.gradleProperty("folviraUnsignedProductionValidation")
+        .map { it == "true" }.orElse(false).get()
+
     signingConfigs {
         create("release") {
             if (releaseSigningReady) {
@@ -96,7 +101,7 @@ android {
     tasks.configureEach {
         if (name in setOf("validateSigningRelease", "packageRelease", "packageReleaseBundle", "signReleaseBundle", "bundleRelease")) {
             doFirst {
-                check(releaseSigningReady) { "Folvira release signing requires a valid keystore and all signing credentials." }
+                check(releaseSigningReady || unsignedProductionValidation) { "Folvira release signing requires a valid keystore and all signing credentials." }
             }
         }
     }
@@ -107,7 +112,7 @@ android {
             isShrinkResources = true
             // 32-bit x86 has no real devices left; x86_64 stays for emulators and baseline profiles.
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (unsignedProductionValidation) null else signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
