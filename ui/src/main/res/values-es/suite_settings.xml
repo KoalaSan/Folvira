@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suite_app_purpose">Gestor de archivos y herramientas de almacenamiento</string>
+    <string name="suite_debug_build">Compilación de prueba</string>
+    <string name="suite_maintainer_name">Nicolás Rivas (@KoalaSan)</string>
+    <string name="suite_maintainer_role">Adaptación independiente y mantenimiento de Folvira</string>
+    <string name="suite_github_updates">Actualizaciones desde GitHub</string>
+    <string name="suite_diagnostics_privacy">Diagnóstico y privacidad</string>
+    <string name="suite_privacy_title">Privacidad y permisos</string>
+    <string name="suite_privacy_subtitle">Sin estadísticas de uso; acceso a archivos, red e informes voluntarios</string>
+    <string name="suite_about_subtitle">Versión %1$s · responsable, licencias y créditos</string>
+    <string name="suite_release_notes">Versiones y cambios</string>
+    <string name="suite_license">Licencia de código abierto</string>
+    <string name="suite_credits_subtitle">Proyecto original Findex y bibliotecas de terceros</string>
+    <string name="suite_original_project">Proyecto original y autores</string>
+    <string name="suite_upstream_role">Desarrollo y autoría original de Findex</string>
+    <string name="suite_source_attribution">Origen y atribuciones</string>
+</resources>

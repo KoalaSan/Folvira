@@ -1,0 +1,123 @@
+package com.aiyu.findex
+
+import android.content.Intent
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.util.regex.Pattern
+
+/** Exercises the actual Home -> Settings navigation on a disposable debug emulator. */
+@RunWith(AndroidJUnit4::class)
+class FolviraSettingsFlowTest {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val context = instrumentation.targetContext
+    private val device = UiDevice.getInstance(instrumentation)
+    private val evidence = File(context.getExternalFilesDir(null), "suite-settings").apply { mkdirs() }
+
+    private fun swipeDownPage() {
+        device.swipe(device.displayWidth / 2, device.displayHeight * 4 / 5,
+            device.displayWidth / 2, device.displayHeight / 4, 25)
+        device.waitForIdle(1_000)
+    }
+    private fun toTop() {
+        repeat(5) {
+            device.swipe(device.displayWidth / 2, device.displayHeight / 4,
+                device.displayWidth / 2, device.displayHeight * 4 / 5, 23)
+            device.waitForIdle(800)
+        }
+    }
+    private fun text(label: String, scroll: Boolean = true): UiObject2 {
+        repeat(if (scroll) 12 else 1) {
+            val pattern = Pattern.compile(Pattern.quote(label), Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE)
+            val node = device.wait(Until.findObject(By.text(label)), 1_000)
+                ?: device.findObject(By.text(Pattern.compile(".*" + pattern.pattern() + ".*", pattern.flags())))
+            if (node != null && node.visibleBounds.height() > 0) return node
+            if (scroll) swipeDownPage()
+        }
+        throw AssertionError("Missing visible text: $label")
+    }
+    private fun click(label: String) {
+        text(label).click()
+        device.waitForIdle(1_000)
+    }
+    private fun checked(label: String): Boolean {
+        var node: UiObject2? = text(label)
+        repeat(6) {
+            val current = node ?: return@repeat
+            if (current.isCheckable) return current.isChecked
+            node = current.parent
+        }
+        throw AssertionError("No accessible checkable row: $label")
+    }
+    private fun snapshot(name: String) {
+        device.waitForIdle(1_500)
+        assertTrue(device.takeScreenshot(File(evidence, "$name.png")))
+    }
+    private fun openSettings(label: String) {
+        val button = device.wait(Until.findObject(By.desc(label)), 15_000)
+            ?: throw AssertionError("Home settings entry not found: $label")
+        button.click()
+        device.waitForIdle(1_500)
+    }
+
+    @Test fun settingsAboutCreditsAndPersistentOptions() {
+        assertTrue("Validation package only", context.packageName.endsWith(".debug"))
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        context.startActivity(intent)
+        openSettings("Settings")
+        text("Folvira", false); text("Version 0.1.1", false)
+        click("Light")
+        toTop(); snapshot("01-settings-light")
+
+        val oldHidden = checked("Show hidden files")
+        click("Show hidden files")
+        assertNotEquals("Switch actually changes", oldHidden, checked("Show hidden files"))
+        device.pressBack()
+        openSettings("Settings")
+        assertNotEquals("Switch persisted after navigation", oldHidden, checked("Show hidden files"))
+        click("Show hidden files")
+        assertEquals(oldHidden, checked("Show hidden files"))
+        toTop(); click("Dark"); toTop(); snapshot("02-settings-dark")
+
+        click("GitHub updates")
+        text("Automatic updates", false)
+        text("Check for updates")
+        device.pressBack()
+        click("Report a problem")
+        text("Preview", false)
+        text("Clear diagnostics", false)
+        device.pressBack()
+        // Open the existing About route; no external links are opened by the test.
+        click("About Folvira")
+        text("Nicolás Rivas (@KoalaSan)", false)
+        text("Open-source license")
+        snapshot("03-about-dark")
+        click("Acknowledgements")
+        text("Findex · aiyu-ayaan", false)
+        text("Apache-2.0")
+        snapshot("04-original-credits")
+        device.pressBack()
+        device.pressBack()
+        toTop()
+        click("Language")
+        click("Español")
+        device.waitForIdle(3_000)
+        // The system recreates the activity for an app-locale change; return from the language page.
+        if (device.hasObject(By.text("Idioma"))) device.pressBack()
+        if (device.hasObject(By.desc("Ajustes"))) openSettings("Ajustes")
+        toTop()
+        text("Ajustes", false); text("Apariencia")
+        snapshot("05-ajustes-es")
+        click("Acerca de Folvira")
+        text("Nicolás Rivas (@KoalaSan)")
+        snapshot("06-acerca-es")
+    }
+}
