@@ -48,6 +48,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -201,12 +202,15 @@ fun FindexApp(
     val current = settings ?: return // the splash stays up until settings are known
     SideEffect(onReady)
     SideEffect { InAppViewers.enabled = current.builtInViewers }
+    val context = LocalContext.current
+    // Match the actual HomeRoute eligibility (including already granted permissions).
+    val homeReady = context.hasStorageAccess() && (current.onboardingDone || context.hasNotificationAccess())
     val showingCrashOffer by crashOfferVisible.collectAsStateWithLifecycle()
     val manualPanel = remember { mutableStateOf(false) }
     val panelHost = remember(viewModel) { UpdatePanelHost(manualPanel, viewModel::canInstall,
         viewModel::installUpdate, viewModel::retryUpdate, viewModel::dismissUpdate) }
-    LifecycleResumeEffect(current.onboardingDone) {
-        if (current.onboardingDone) viewModel.refreshForegroundUpdates()
+    LifecycleResumeEffect(homeReady) {
+        if (homeReady) viewModel.refreshForegroundUpdates()
         onPauseOrDispose { }
     }
 
@@ -243,7 +247,7 @@ fun FindexApp(
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-                if (current.onboardingDone && !showingCrashOffer && !manualPanel.value) UpdateDialog(
+                if (homeReady && !showingCrashOffer && !manualPanel.value) UpdateDialog(
                     state = updateState,
                     installed = viewModel.installedVersion,
                     canInstall = viewModel.canInstall(),

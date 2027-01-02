@@ -16,6 +16,8 @@ import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.core.vault.VaultSession
 import com.aiyu.findex.ui.FindexApp
 import com.aiyu.findex.ui.navigation.LaunchRequests
+import com.aiyu.findex.ui.util.hasStorageAccess
+import com.aiyu.findex.ui.util.hasNotificationAccess
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -74,7 +76,11 @@ class MainActivity : ComponentActivity() {
             // Wait for the real app content and existing permission onboarding. Never interrupt setup.
             repeat(60) { if (!contentReady) delay(50) }
             if (!contentReady || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) ||
-                isFinishing || isDestroyed || crashDialogs.isNotEmpty() || !settingsRepo.settings.first().onboardingDone) return@launch
+                isFinishing || isDestroyed || crashDialogs.isNotEmpty()) return@launch
+            val settings = settingsRepo.settings.first()
+            // Exactly the same eligibility as FindexNavigation's HomeRoute. Users with
+            // pre-granted permissions may never have written onboarding_done.
+            if (!hasStorageAccess() || (!settings.onboardingDone && !hasNotificationAccess())) return@launch
             SuiteReports.offerPending(this@MainActivity, "KoalaSan/Folvira") { dialog ->
                 crashDialogs.add(dialog)
                 crashOfferVisible.value = true

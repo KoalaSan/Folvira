@@ -102,7 +102,7 @@ class AppViewModel @Inject constructor(
         foregroundJob = viewModelScope.launch {
             val s = settingsRepository.settings.first()
             val now = SystemClock.elapsedRealtime()
-            if (!s.autoUpdate || !s.onboardingDone || !UpdateNoticePolicy.shouldCheck(lastForegroundCheck, now)) return@launch
+            if (!s.autoUpdate || !UpdateNoticePolicy.shouldCheck(lastForegroundCheck, now)) return@launch
             lastForegroundCheck = now
             updates.check(s.updateChannel ?: UpdateChannel.forVersion(updates.installedName))
         }
