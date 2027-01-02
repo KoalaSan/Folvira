@@ -264,6 +264,7 @@ fun FindexApp(
                     installed = viewModel.installedVersion,
                     canInstall = viewModel.canInstall(),
                     onInstall = viewModel::installUpdate,
+                    onRetry = viewModel::retryUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
                 // Counted once for each launch, not again after a rotation.

@@ -152,11 +152,24 @@ class AppViewModel @Inject constructor(
         }
     }
 
+    fun retryUpdate() {
+        viewModelScope.launch {
+            val s = settingsRepository.settings.first()
+            settingsRepository.setDismissedUpdateVersion(null)
+            updates.check(s.updateChannel ?: UpdateChannel.forVersion(updates.installedName), manual = true)
+        }
+    }
+
     fun dismissUpdate() {
-        (updates.state.value as? UpdateState.Available)?.let { offer ->
+        val version = when (val state = updates.state.value) {
+            is UpdateState.Available -> state.release.version
+            is UpdateState.Ready -> state.release.version
+            else -> null
+        }
+        if (version != null) {
             val now = System.currentTimeMillis()
             foregroundClock.value = now
-            viewModelScope.launch { settingsRepository.setDismissedUpdateVersion(UpdateNoticePolicy.key(offer.release.version), now) }
+            viewModelScope.launch { settingsRepository.setDismissedUpdateVersion(UpdateNoticePolicy.key(version), now) }
         }
         updates.dismiss()
     }

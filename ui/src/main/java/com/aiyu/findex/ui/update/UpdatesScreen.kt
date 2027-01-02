@@ -88,7 +88,7 @@ fun UpdatesScreen(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewMode
                     ChannelSelector(channel, viewModel::setChannel)
                     val status = when (val u = updateState) {
                         UpdateState.Checking -> stringResource(R.string.update_checking)
-                        UpdateState.UpToDate -> stringResource(R.string.update_up_to_date)
+                        UpdateState.UpToDate, UpdateState.ManualUpToDate -> stringResource(R.string.update_up_to_date)
                         is UpdateState.Available -> stringResource(R.string.update_available_row, u.release.name)
                         else -> stringResource(R.string.updates_current, viewModel.installedVersion)
                     }

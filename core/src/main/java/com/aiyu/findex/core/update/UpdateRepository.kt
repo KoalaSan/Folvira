@@ -31,6 +31,7 @@ sealed interface UpdateState {
     data object Idle : UpdateState
     data object Checking : UpdateState
     data object UpToDate : UpdateState
+    data object ManualUpToDate : UpdateState
     data class Available(val release: Release, val apk: ReleaseAsset) : UpdateState
     data class Downloading(val release: Release, val progress: Float) : UpdateState
     data class Ready(val release: Release, val file: File) : UpdateState
@@ -74,7 +75,7 @@ class UpdateRepository @Inject constructor(@ApplicationContext private val conte
                 val pick = Releases.pick(parse(connection.inputStream.bufferedReader().readText()), installed, channel)
                 // A release whose Android job failed has no APK and is not an offer.
                 val apk = pick?.let(Releases::apkFor)
-                if (pick != null && apk != null) UpdateState.Available(pick, apk) else UpdateState.UpToDate
+                if (pick != null && apk != null) UpdateState.Available(pick, apk) else if (manual) UpdateState.ManualUpToDate else UpdateState.UpToDate
             } finally {
                 connection.disconnect()
             }

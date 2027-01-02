@@ -69,6 +69,17 @@ class FolviraSettingsFlowTest {
         device.waitForIdle(1_500)
     }
 
+    private fun waitForSafeUpdateClose(): UiObject2 {
+        repeat(40) {
+            // The currently published version is normally up to date; an offline check
+            // may fail, and a later public release may be offered. Never install here.
+            val safe = device.findObject(By.text("OK")) ?: device.findObject(By.text("Cancel")) ?: device.findObject(By.text("Later"))
+            if (safe != null) return safe
+            Thread.sleep(1000)
+        }
+        throw AssertionError("Manual update check did not produce its bottom panel")
+    }
+
     @Test fun settingsAboutCreditsAndPersistentOptions() {
         assertTrue("Validation package only", context.packageName.endsWith(".debug"))
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
@@ -92,11 +103,16 @@ class FolviraSettingsFlowTest {
         click("GitHub updates")
         text("Automatic updates", false)
         text("Check for updates")
-        snapshot("09-updates")
+        snapshot("09-updates-settings")
+        click("Check for updates")
+        val updateClose = waitForSafeUpdateClose()
+        snapshot("10-update-check-result")
+        updateClose.click()
+        device.waitForIdle(1_500)
         device.pressBack()
         click("Report a problem")
         text("Preview", false)
-        text("Clear diagnostics", false)
+        text("Crash history", false)
         device.pressBack()
         // Open the existing About route; no external links are opened by the test.
         click("About Folvira")
