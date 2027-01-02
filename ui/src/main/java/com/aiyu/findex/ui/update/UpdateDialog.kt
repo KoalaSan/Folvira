@@ -31,6 +31,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -44,6 +46,16 @@ import com.aiyu.findex.core.update.Release
 import com.aiyu.findex.core.update.UpdateState
 import com.aiyu.findex.core.update.Version
 import com.aiyu.findex.ui.R
+
+/** One shared updater controller; the manual destination temporarily owns the same panel. */
+internal class UpdatePanelHost(
+    val manualActive: MutableState<Boolean>,
+    val canInstall: () -> Boolean,
+    val onInstall: () -> Unit,
+    val onRetry: () -> Unit,
+    val onDismiss: () -> Unit
+)
+internal val LocalUpdatePanelHost = staticCompositionLocalOf<UpdatePanelHost?> { null }
 
 private fun versionLabel(version: Version): String = "${version.major}.${version.minor}.${version.patch}" + when (version.stage) {
     Version.ALPHA -> "-alpha.${version.stageNumber}"

@@ -114,8 +114,8 @@ internal fun FolviraSection(title: String, content: @Composable ColumnScope.() -
 }
 
 @Composable
-internal fun FolviraAction(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit, destination: Boolean = false, enabled: Boolean = true) =
-    FolviraRow(title, subtitle, icon, Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick), enabled) {
+internal fun FolviraAction(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit, destination: Boolean = false, enabled: Boolean = true, modifier: Modifier = Modifier) =
+    FolviraRow(title, subtitle, icon, modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick), enabled) {
         if (destination) Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 

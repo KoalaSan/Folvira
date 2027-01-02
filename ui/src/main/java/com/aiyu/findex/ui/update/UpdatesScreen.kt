@@ -24,9 +24,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -43,6 +52,8 @@ import com.aiyu.findex.ui.components.*
 import com.aiyu.findex.ui.theme.Dimens
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -54,20 +65,44 @@ class UpdatesViewModel @Inject constructor(private val repo: SettingsRepository,
     val installedVersion = updates.installedName
     fun setAutoUpdate(on: Boolean) = viewModelScope.launch { repo.setAutoUpdate(on) }
     fun setChannel(channel: UpdateChannel) = viewModelScope.launch { repo.setUpdateChannel(channel) }
-    fun checkNow(channel: UpdateChannel) = viewModelScope.launch {
-        // Install runs through the global dialog, so a hand check must offer even a release put off with "Not now".
-        repo.setDismissedUpdateVersion(null)
-        updates.check(channel, manual = true)
+    private val _manualChecking = MutableStateFlow(false)
+    val manualChecking = _manualChecking.asStateFlow()
+    fun checkNow(channel: UpdateChannel) {
+        if (_manualChecking.value) return
+        _manualChecking.value = true
+        viewModelScope.launch {
+            try {
+                // The same verified updater handles manual checks and the root's automatic offers.
+                repo.setDismissedUpdateVersion(null)
+                updates.check(channel, manual = true)
+            } finally { _manualChecking.value = false }
+        }
     }
 }
 
 /** Existing update route, retaining the shared global dialog and verified installer. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun UpdatesScreen(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewModel()) {
     val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val updateState by viewModel.state.collectAsStateWithLifecycle()
     val app = installedFolvira()
-    Scaffold(topBar = {
+    val host = LocalUpdatePanelHost.current
+    val manualChecking by viewModel.manualChecking.collectAsStateWithLifecycle()
+    var manualRequested by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(manualRequested, host) { host?.manualActive?.value = manualRequested }
+    DisposableEffect(host) { onDispose { host?.manualActive?.value = false } }
+    if (manualRequested && host != null) {
+        val presented = if (manualChecking) UpdateState.Checking else if (updateState == UpdateState.UpToDate) UpdateState.ManualUpToDate else updateState
+        UpdateDialog(state = presented, installed = viewModel.installedVersion,
+            canInstall = host.canInstall(), onInstall = host.onInstall, onRetry = host.onRetry,
+            onDismiss = {
+                host.onDismiss()
+                manualRequested = false
+                host.manualActive.value = false
+            })
+    }
+    Scaffold(modifier = Modifier.semantics { testTagsAsResourceId = true }, topBar = {
         TopAppBar(
             title = { Text(stringResource(R.string.updates_title)) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } }
@@ -93,7 +128,7 @@ fun UpdatesScreen(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewMode
                         else -> stringResource(R.string.updates_current, viewModel.installedVersion)
                     }
                     FolviraAction(stringResource(R.string.settings_check_updates), status, Icons.Rounded.Refresh,
-                        { viewModel.checkNow(channel) }, enabled = updateState != UpdateState.Checking && updateState !is UpdateState.Downloading)
+                        { manualRequested = true; host?.manualActive?.value = true; viewModel.checkNow(channel) }, enabled = !manualChecking && updateState != UpdateState.Checking && updateState !is UpdateState.Downloading, modifier = Modifier.testTag("folvira_check_updates"))
                 }
             }
         }

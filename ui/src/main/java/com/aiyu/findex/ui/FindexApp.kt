@@ -130,6 +130,8 @@ import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
 import com.aiyu.findex.ui.theme.isDark
 import com.aiyu.findex.ui.update.UpdateDialog
+import com.aiyu.findex.ui.update.UpdatePanelHost
+import com.aiyu.findex.ui.update.LocalUpdatePanelHost
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
 import com.aiyu.findex.ui.navigation.AboutRoute
@@ -210,6 +212,9 @@ fun FindexApp(
         owner as? Activity
     }
     val crashDialogs = remember { mutableStateListOf<Dialog>() }
+    val manualPanel = remember { mutableStateOf(false) }
+    val panelHost = remember(viewModel) { UpdatePanelHost(manualPanel, viewModel::canInstall,
+        viewModel::installUpdate, viewModel::retryUpdate, viewModel::dismissUpdate) }
     LifecycleResumeEffect(current.onboardingDone) {
         if (current.onboardingDone) {
             reportActivity?.let { activity ->
@@ -255,11 +260,12 @@ fun FindexApp(
                 snackbarHostState.showSnackbar(message)
             }
         }
-        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently) {
+        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently,
+            LocalUpdatePanelHost provides panelHost) {
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-                if (current.onboardingDone && crashDialogs.isEmpty()) UpdateDialog(
+                if (current.onboardingDone && crashDialogs.isEmpty() && !manualPanel.value) UpdateDialog(
                     state = updateState,
                     installed = viewModel.installedVersion,
                     canInstall = viewModel.canInstall(),
