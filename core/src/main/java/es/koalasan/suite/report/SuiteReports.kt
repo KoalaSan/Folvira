@@ -18,7 +18,6 @@ import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Local, bounded, privacy-safe diagnostics. No network, telemetry, token or account access. */
@@ -33,7 +32,7 @@ object SuiteReports {
     }.getOrDefault(JSONArray())
     private val repoName = Regex("KoalaSan/[A-Za-z0-9._-]+")
     private val codeName = Regex("[A-Za-z0-9_.$<>-]{1,140}")
-    private fun text(es: String, en: String): String = if (Locale.getDefault().language == "es") es else en
+    private fun text(context: Context, es: String, en: String): String = if (context.resources.configuration.locales[0].language == "es") es else en
 
     /** Keep only exception class + code frame names, never messages, Logcat or personal contents. */
     @JvmStatic fun install(context: Context) {
@@ -76,11 +75,11 @@ object SuiteReports {
         if (!CrashOfferPolicy.pending(readCrashes(activity).length() > 0, generation, prefs.getLong(OFFERED, -1L))) return false
         val acknowledge = { prefs.edit().putLong(OFFERED, generation).apply() }
         val dialog = AlertDialog.Builder(activity)
-            .setTitle(text("Folvira se cerró inesperadamente", "Folvira closed unexpectedly"))
-            .setMessage(text("Se ha guardado un diagnóstico técnico en este dispositivo. No contiene nombres, rutas o contenido de archivos ni mensajes de la excepción. Puedes revisarlo, preparar un informe o dejarlo para más tarde. No se envía nada automáticamente.", "A technical diagnostic was saved on this device. It contains no filenames, file paths or contents, or exception messages. You can review it, prepare a report or leave it for later. Nothing is sent automatically."))
-            .setNegativeButton(text("Más tarde", "Later")) { _, _ -> acknowledge() }
-            .setNeutralButton(text("Ver historial", "View history")) { _, _ -> acknowledge(); history(activity, repo, onDialog) }
-            .setPositiveButton(text("Preparar informe", "Prepare report")) { _, _ -> acknowledge(); show(activity, repo, onDialog) }
+            .setTitle(text(activity, "Folvira se cerró inesperadamente", "Folvira closed unexpectedly"))
+            .setMessage(text(activity, "Se ha guardado un diagnóstico técnico en este dispositivo. No contiene nombres, rutas o contenido de archivos ni mensajes de la excepción. Puedes revisarlo, preparar un informe o dejarlo para más tarde. No se envía nada automáticamente.", "A technical diagnostic was saved on this device. It contains no filenames, file paths or contents, or exception messages. You can review it, prepare a report or leave it for later. Nothing is sent automatically."))
+            .setNegativeButton(text(activity, "Más tarde", "Later")) { _, _ -> acknowledge() }
+            .setNeutralButton(text(activity, "Ver historial", "View history")) { _, _ -> acknowledge(); history(activity, repo, onDialog) }
+            .setPositiveButton(text(activity, "Preparar informe", "Prepare report")) { _, _ -> acknowledge(); show(activity, repo, onDialog) }
             .create()
         dialog.setOnCancelListener { acknowledge() }
         dialog.show()
@@ -114,24 +113,24 @@ object SuiteReports {
     private fun history(activity: Activity, repo: String, onDialog: (Dialog) -> Unit) {
         val summary = crashSummary(activity)
         val view = TextView(activity).apply {
-            text = summary.ifBlank { SuiteReports.text("No hay fallos guardados.", "No saved crashes.") }
+            text = summary.ifBlank { SuiteReports.text(activity, "No hay fallos guardados.", "No saved crashes.") }
             setTextIsSelectable(true)
             setPadding(24,16,24,16)
         }
-        val dialog = AlertDialog.Builder(activity).setTitle(text("Historial de fallos (local)", "Crash history (local)"))
+        val dialog = AlertDialog.Builder(activity).setTitle(text(activity, "Historial de fallos (local)", "Crash history (local)"))
             .setView(ScrollView(activity).apply { addView(view) })
-            .setNegativeButton(text("Cerrar", "Close"), null)
-            .setNeutralButton(text("Borrar historial", "Clear history")) { _, _ ->
-                val confirm = AlertDialog.Builder(activity).setTitle(text("¿Borrar solo los diagnósticos?", "Clear diagnostics only?"))
-                    .setMessage(text("Tus archivos, papelera, bóveda y ajustes no se modificarán.", "Your files, recycle bin, vault and settings will not change."))
+            .setNegativeButton(text(activity, "Cerrar", "Close"), null)
+            .setNeutralButton(text(activity, "Borrar historial", "Clear history")) { _, _ ->
+                val confirm = AlertDialog.Builder(activity).setTitle(text(activity, "¿Borrar solo los diagnósticos?", "Clear diagnostics only?"))
+                    .setMessage(text(activity, "Tus archivos, papelera, bóveda y ajustes no se modificarán.", "Your files, recycle bin, vault and settings will not change."))
                     .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(text("Borrar", "Clear")) { _, _ ->
+                    .setPositiveButton(text(activity, "Borrar", "Clear")) { _, _ ->
                         val prefs = store(activity)
                         prefs.edit().remove("crashes").putLong(OFFERED, prefs.getLong(GENERATION, 0L)).apply()
                     }.show()
                 onDialog(confirm)
             }
-            .setPositiveButton(text("Preparar informe", "Prepare report")) { _, _ -> show(activity, repo, onDialog) }
+            .setPositiveButton(text(activity, "Preparar informe", "Prepare report")) { _, _ -> show(activity, repo, onDialog) }
             .show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).isEnabled = summary.isNotBlank()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = summary.isNotBlank()
@@ -147,27 +146,27 @@ object SuiteReports {
             orientation = LinearLayout.VERTICAL
             setPadding((20 * dp).toInt(), (12 * dp).toInt(), (20 * dp).toInt(), (8 * dp).toInt())
         }
-        val intro = TextView(activity).apply { text = SuiteReports.text("Describe el problema. No introduzcas contraseñas, nombres, rutas o contenido de archivos, direcciones de servidores ni texto privado.", "Describe the problem. Do not enter passwords, filenames, file paths or contents, server addresses or private typed text.") }
+        val intro = TextView(activity).apply { text = SuiteReports.text(activity, "Describe el problema. No introduzcas contraseñas, nombres, rutas o contenido de archivos, direcciones de servidores ni texto privado.", "Describe the problem. Do not enter passwords, filenames, file paths or contents, server addresses or private typed text.") }
         layout.addView(intro)
-        val categories = arrayOf(text("Cierre inesperado", "Crash"), text("Interfaz", "Interface"), text("Actualización", "Update"), text("Función", "Feature"), text("Rendimiento", "Performance"), text("Otro", "Other"))
+        val categories = arrayOf(text(activity, "Cierre inesperado", "Crash"), text(activity, "Interfaz", "Interface"), text(activity, "Actualización", "Update"), text(activity, "Función", "Feature"), text(activity, "Rendimiento", "Performance"), text(activity, "Otro", "Other"))
         val category = Spinner(activity).apply { adapter = ArrayAdapter(activity, android.R.layout.simple_spinner_dropdown_item, categories) }
         layout.addView(category)
         val details = EditText(activity).apply {
-            hint = SuiteReports.text("¿Qué ha pasado? ¿Cómo se reproduce?", "What happened? How can it be reproduced?")
+            hint = SuiteReports.text(activity, "¿Qué ha pasado? ¿Cómo se reproduce?", "What happened? How can it be reproduced?")
             setSingleLine(false); minLines = 3; maxLines = 6
             filters = arrayOf(InputFilter.LengthFilter(700))
         }
         layout.addView(details)
         val include = CheckBox(activity).apply {
-            text = SuiteReports.text("Incluir fallos técnicos locales (opcional)", "Include local technical crash summaries (optional)")
+            text = SuiteReports.text(activity, "Incluir fallos técnicos locales (opcional)", "Include local technical crash summaries (optional)")
             isChecked = false
         }
         layout.addView(include)
         val scroll = ScrollView(activity).apply { addView(layout) }
-        val dialog = AlertDialog.Builder(activity).setTitle(text("Reportar un problema", "Report a problem"))
+        val dialog = AlertDialog.Builder(activity).setTitle(text(activity, "Reportar un problema", "Report a problem"))
             .setView(scroll).setNegativeButton(android.R.string.cancel, null)
-            .setNeutralButton(text("Historial de fallos", "Crash history")) { _, _ -> history(activity, repo, onDialog) }
-            .setPositiveButton(text("Vista previa", "Preview")) { _, _ ->
+            .setNeutralButton(text(activity, "Historial de fallos", "Crash history")) { _, _ -> history(activity, repo, onDialog) }
+            .setPositiveButton(text(activity, "Vista previa", "Preview")) { _, _ ->
                 val type = categories[category.selectedItemPosition]
                 preview(activity, repo, type, details.text.toString(), include.isChecked, onDialog)
             }.show()
@@ -194,18 +193,18 @@ object SuiteReports {
             }
             appendLine(); appendLine("Report prepared voluntarily in the app. No Logcat, identifiers, private app data or exception messages collected.")
         }
-        val content = TextView(a).apply { text = SuiteReports.text("Si el repositorio es público, el informe también podrá ser público. Revisa y elimina cualquier dato privado antes de abrir GitHub. Tú decides si lo publicas.\n\n", "If the repository is public, the report may also be public. Review and remove private information before opening GitHub. You decide whether to publish it.\n\n") + body; setTextIsSelectable(true); setPadding(24,16,24,16) }
-        val dialog = AlertDialog.Builder(a).setTitle(text("Revisa el informe", "Review report"))
+        val content = TextView(a).apply { text = SuiteReports.text(a, "Si el repositorio es público, el informe también podrá ser público. Revisa y elimina cualquier dato privado antes de abrir GitHub. Tú decides si lo publicas.\n\n", "If the repository is public, the report may also be public. Review and remove private information before opening GitHub. You decide whether to publish it.\n\n") + body; setTextIsSelectable(true); setPadding(24,16,24,16) }
+        val dialog = AlertDialog.Builder(a).setTitle(text(a, "Revisa el informe", "Review report"))
             .setView(ScrollView(a).apply { addView(content) })
             .setNegativeButton(android.R.string.cancel, null)
-            .setNeutralButton(text("Compartir texto", "Share text")) { _, _ ->
-                a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "$title\n\n$body"), text("Compartir diagnóstico", "Share diagnostics")))
+            .setNeutralButton(text(a, "Compartir texto", "Share text")) { _, _ ->
+                a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "$title\n\n$body"), text(a, "Compartir diagnóstico", "Share diagnostics")))
             }
-            .setPositiveButton(text("Abrir informe en GitHub", "Open GitHub report")) { _, _ ->
+            .setPositiveButton(text(a, "Abrir informe en GitHub", "Open GitHub report")) { _, _ ->
                 val parts = repo.split('/')
                 val url = Uri.Builder().scheme("https").authority("github.com").appendPath(parts[0]).appendPath(parts[1]).appendPath("issues").appendPath("new").appendQueryParameter("title", title).appendQueryParameter("body", body.take(3500)).build()
                 try { a.startActivity(Intent(Intent.ACTION_VIEW, url)) } catch (_: Exception) {
-                    AlertDialog.Builder(a).setMessage(text("No hay navegador disponible. Usa Compartir texto para exportar el informe.", "No browser available. Use Share text to export the report.")).setPositiveButton(android.R.string.ok, null).show()
+                    AlertDialog.Builder(a).setMessage(text(a, "No hay navegador disponible. Usa Compartir texto para exportar el informe.", "No browser available. Use Share text to export the report.")).setPositiveButton(android.R.string.ok, null).show()
                 }
             }.show()
         onDialog(dialog)

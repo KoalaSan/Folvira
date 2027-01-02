@@ -50,14 +50,20 @@ class FolviraCrashFlowTest {
 
     @Test fun pendingCrashAfterReopenHistoryAndExplicitClear() {
         assertTrue(context.packageName.endsWith(".debug"))
-        if (Build.VERSION.SDK_INT >= 33) context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags("en")
+        if (Build.VERSION.SDK_INT >= 33) {
+            val manager = context.getSystemService(LocaleManager::class.java)
+            manager.applicationLocales = LocaleList.forLanguageTags("en")
+            repeat(20) { if (manager.applicationLocales.isEmpty || manager.applicationLocales[0].language != "en") Thread.sleep(250) }
+            assertEquals("en", manager.applicationLocales[0].language)
+        }
         val saved = prefs.all.toMap()
         try {
             prefs.edit().clear().commit()
             capture(1L)
             launch()
-            assertTrue(has("Folvira closed unexpectedly"))
-            snapshot("07-crash-offer")
+            val firstOffer = has("Folvira closed unexpectedly")
+            snapshot(if (firstOffer) "07-crash-offer" else "07-crash-offer-missing")
+            assertTrue("A captured synthetic crash must be offered by actual MainActivity after reopen", firstOffer)
             click("Later")
             assertEquals(1L, prefs.getLong("crash_offered_generation", -1L))
             assertTrue(prefs.getString("crashes", "")!!.contains("SyntheticFixture"))

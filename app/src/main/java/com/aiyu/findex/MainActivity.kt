@@ -1,5 +1,6 @@
 package com.aiyu.findex
 
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -8,17 +9,29 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import com.aiyu.findex.core.settings.AppLocale
+import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.core.vault.VaultSession
 import com.aiyu.findex.ui.FindexApp
 import com.aiyu.findex.ui.navigation.LaunchRequests
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import es.koalasan.suite.report.SuiteReports
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject lateinit var vaultSession: VaultSession
+    @Inject lateinit var settingsRepo: SettingsRepository
+    private val crashDialogs = mutableListOf<Dialog>()
+    private val crashOfferVisible = MutableStateFlow(false)
+    private var crashCheck: Job? = null
 
     // Per activity: another app's "Open with" starts a fresh instance in its own task, and a shared state
     // would let an older Findex instance consume the request instead.
@@ -50,8 +63,36 @@ class MainActivity : ComponentActivity() {
         }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { FindexApp(onReady = { contentReady = true }, externalIntents = externalIntents) }
+        setContent { FindexApp(onReady = { contentReady = true }, externalIntents = externalIntents, crashOfferVisible = crashOfferVisible) }
         if (savedInstanceState == null) forwardFolder(intent)
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        crashCheck?.cancel()
+        crashCheck = lifecycleScope.launch {
+            // Wait for the real app content and existing permission onboarding. Never interrupt setup.
+            repeat(60) { if (!contentReady) delay(50) }
+            if (!contentReady || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) ||
+                isFinishing || isDestroyed || crashDialogs.isNotEmpty() || !settingsRepo.settings.first().onboardingDone) return@launch
+            SuiteReports.offerPending(this@MainActivity, "KoalaSan/Folvira") { dialog ->
+                crashDialogs.add(dialog)
+                crashOfferVisible.value = true
+                dialog.setOnDismissListener {
+                    crashDialogs.remove(dialog)
+                    crashOfferVisible.value = crashDialogs.isNotEmpty()
+                }
+            }
+        }
+    }
+
+    override fun onStop() {
+        crashCheck?.cancel()
+        // A system/background dismissal is not a user's acknowledgement.
+        crashDialogs.toList().forEach { it.dismiss() }
+        crashDialogs.clear()
+        crashOfferVisible.value = false
+        super.onStop()
     }
 
     override fun onUserLeaveHint() {
