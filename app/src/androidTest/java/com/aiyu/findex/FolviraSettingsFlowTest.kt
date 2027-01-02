@@ -69,6 +69,19 @@ class FolviraSettingsFlowTest {
         device.waitForIdle(1_500)
     }
 
+    private fun waitForSafeUpdateClose(): UiObject2 {
+        repeat(65) {
+            // The currently published version is normally up to date; an offline check
+            // may fail, and a later public release may be offered. Never install here.
+            val safe = device.findObject(By.text(Pattern.compile("(?i)^(ok|cancel|later)$")))
+            if (safe != null) return safe
+            if (it == 2 || it == 20 || it == 40) snapshot("10-update-check-attempt-$it")
+            if (it == 20 || it == 40) swipeDownPage()
+            Thread.sleep(1000)
+        }
+        throw AssertionError("Manual update check did not produce its bottom panel")
+    }
+
     @Test fun settingsAboutCreditsAndPersistentOptions() {
         assertTrue("Validation package only", context.packageName.endsWith(".debug"))
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
@@ -92,10 +105,23 @@ class FolviraSettingsFlowTest {
         click("GitHub updates")
         text("Automatic updates", false)
         text("Check for updates")
-        device.pressBack()
+        snapshot("09-updates-settings")
+        val manualAction = device.wait(Until.findObject(By.res("folvira_check_updates")), 10_000)
+            ?: throw AssertionError("Accessible manual update action is missing")
+        assertTrue("Manual update action clickable", manualAction.isClickable)
+        manualAction.click()
+        val updateClose = waitForSafeUpdateClose()
+        snapshot("10-update-check-result")
+        updateClose.click()
+        device.wait(Until.gone(By.text(Pattern.compile("(?i)^(ok|cancel|later)$"))), 10_000)
+        device.waitForIdle(1_000)
+        val updateBack = device.wait(Until.findObject(By.desc("Back")), 10_000)
+            ?: throw AssertionError("Updates back action unavailable after closing the panel")
+        updateBack.click()
+        text("Settings", false)
         click("Report a problem")
         text("Preview", false)
-        text("Clear diagnostics", false)
+        text("Crash history", false)
         device.pressBack()
         // Open the existing About route; no external links are opened by the test.
         click("About Folvira")

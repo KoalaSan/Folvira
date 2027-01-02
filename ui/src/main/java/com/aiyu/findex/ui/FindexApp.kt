@@ -1,5 +1,7 @@
 package com.aiyu.findex.ui
 
+import androidx.lifecycle.compose.LifecycleResumeEffect
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -46,6 +48,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -122,6 +125,8 @@ import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
 import com.aiyu.findex.ui.theme.isDark
 import com.aiyu.findex.ui.update.UpdateDialog
+import com.aiyu.findex.ui.update.UpdatePanelHost
+import com.aiyu.findex.ui.update.LocalUpdatePanelHost
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
 import com.aiyu.findex.ui.navigation.AboutRoute
@@ -164,6 +169,7 @@ import android.net.Uri
 import android.content.Intent
 import androidx.core.content.IntentCompat
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.ui.util.IncomingFiles
 import com.aiyu.findex.ui.shortcuts.AppShortcut
@@ -188,13 +194,25 @@ val LocalOpenSettings = staticCompositionLocalOf<() -> Unit> { {} }
 fun FindexApp(
     onReady: () -> Unit = {},
     externalIntents: MutableStateFlow<Intent?> = MutableStateFlow(null),
-    viewModel: AppViewModel = hiltViewModel()
+    viewModel: AppViewModel = hiltViewModel(),
+    crashOfferVisible: StateFlow<Boolean> = MutableStateFlow(false)
 ) {
     setSingletonImageLoaderFactory { context -> findexImageLoader(context) }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val current = settings ?: return // the splash stays up until settings are known
     SideEffect(onReady)
     SideEffect { InAppViewers.enabled = current.builtInViewers }
+    val context = LocalContext.current
+    // Match the actual HomeRoute eligibility (including already granted permissions).
+    val homeReady = context.hasStorageAccess() && (current.onboardingDone || context.hasNotificationAccess())
+    val showingCrashOffer by crashOfferVisible.collectAsStateWithLifecycle()
+    val manualPanel = remember { mutableStateOf(false) }
+    val panelHost = remember(viewModel) { UpdatePanelHost(manualPanel, viewModel::canInstall,
+        viewModel::installUpdate, viewModel::retryUpdate, viewModel::dismissUpdate) }
+    LifecycleResumeEffect(homeReady) {
+        if (homeReady) viewModel.refreshForegroundUpdates()
+        onPauseOrDispose { }
+    }
 
     FindexTheme(darkTheme = current.themeMode.isDark(), dynamicColor = current.dynamicColor, amoled = current.amoled) {
         val snackbarHostState = remember { SnackbarHostState() }
@@ -224,15 +242,17 @@ fun FindexApp(
                 snackbarHostState.showSnackbar(message)
             }
         }
-        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently) {
+        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently,
+            LocalUpdatePanelHost provides panelHost) {
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-                UpdateDialog(
+                if (homeReady && !showingCrashOffer && !manualPanel.value) UpdateDialog(
                     state = updateState,
                     installed = viewModel.installedVersion,
                     canInstall = viewModel.canInstall(),
                     onInstall = viewModel::installUpdate,
+                    onRetry = viewModel::retryUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
                 // Counted once for each launch, not again after a rotation.

@@ -15,4 +15,9 @@
     <string name="suite_original_project">Proyecto original y autores</string>
     <string name="suite_upstream_role">Desarrollo y autoría original de Findex</string>
     <string name="suite_source_attribution">Origen y atribuciones</string>
+    <string name="suite_update_status_downloading">Descargando actualización</string>
+    <string name="suite_update_status_ready">Actualización verificada</string>
+    <string name="suite_update_available_desc">Descarga y verifica el APK de GitHub dentro de Folvira. Android te pedirá confirmar la instalación.</string>
+    <string name="suite_update_ready_desc">El APK está verificado. Android te pedirá confirmar la instalación.</string>
+    <string name="suite_update_retry">Reintentar</string>
 </resources>
