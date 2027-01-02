@@ -70,11 +70,13 @@ class FolviraSettingsFlowTest {
     }
 
     private fun waitForSafeUpdateClose(): UiObject2 {
-        repeat(40) {
+        repeat(65) {
             // The currently published version is normally up to date; an offline check
             // may fail, and a later public release may be offered. Never install here.
-            val safe = device.findObject(By.text("OK")) ?: device.findObject(By.text("Cancel")) ?: device.findObject(By.text("Later"))
+            val safe = device.findObject(By.text(Pattern.compile("(?i)^(ok|cancel|later)$")))
             if (safe != null) return safe
+            if (it == 2 || it == 20 || it == 40) snapshot("10-update-check-attempt-$it")
+            if (it == 20 || it == 40) swipeDownPage()
             Thread.sleep(1000)
         }
         throw AssertionError("Manual update check did not produce its bottom panel")

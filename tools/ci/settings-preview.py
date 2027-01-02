@@ -66,7 +66,10 @@ def thumbnail(path):
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR",struct.pack(">IIBBBBB",nw,nh,8,2,0,0,0))
             + chunk(b"IDAT",zlib.compress(b"".join(output),6)) + chunk(b"IEND",b""))
 
-for path in sorted(Path("reports/settings-ui/suite-settings").glob("[0-9][0-9]-*.png")):
+paths = sorted(Path("reports/settings-ui/suite-settings").glob("[0-9][0-9]-*.png"))
+final = Path("reports/settings-ui/final.png")
+if final.exists(): paths.append(final)
+for path in paths:
     try:
         encoded = base64.b64encode(thumbnail(path)).decode("ascii")
         parts = [encoded[i:i+8000] for i in range(0,len(encoded),8000)]

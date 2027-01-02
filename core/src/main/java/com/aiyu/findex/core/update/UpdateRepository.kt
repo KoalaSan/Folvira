@@ -62,7 +62,9 @@ class UpdateRepository @Inject constructor(@ApplicationContext private val conte
     }
 
     private fun performCheck(channel: UpdateChannel, manual: Boolean) {
-        if (_state.value is UpdateState.Downloading || _state.value is UpdateState.Ready) return
+        val current = _state.value
+        if (current is UpdateState.Downloading || current is UpdateState.Ready ||
+            (!manual && (current is UpdateState.ManualUpToDate || current is UpdateState.Checking || current is UpdateState.Failed))) return
         if (manual) _state.value = UpdateState.Checking
         val result = runCatching {
             val connection = (URL(Releases.API).openConnection() as HttpURLConnection).apply {
