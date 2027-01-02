@@ -73,7 +73,7 @@ object SuiteReports {
         val prefs = store(activity)
         val generation = prefs.getLong(GENERATION, 0L)
         if (!CrashOfferPolicy.pending(readCrashes(activity).length() > 0, generation, prefs.getLong(OFFERED, -1L))) return false
-        val acknowledge = { prefs.edit().putLong(OFFERED, generation).apply() }
+        val acknowledge = { prefs.edit().putLong(OFFERED, generation).commit() }
         val dialog = AlertDialog.Builder(activity)
             .setTitle(text(activity, "Folvira se cerró inesperadamente", "Folvira closed unexpectedly"))
             .setMessage(text(activity, "Se ha guardado un diagnóstico técnico en este dispositivo. No contiene nombres, rutas o contenido de archivos ni mensajes de la excepción. Puedes revisarlo, preparar un informe o dejarlo para más tarde. No se envía nada automáticamente.", "A technical diagnostic was saved on this device. It contains no filenames, file paths or contents, or exception messages. You can review it, prepare a report or leave it for later. Nothing is sent automatically."))
@@ -126,7 +126,7 @@ object SuiteReports {
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(text(activity, "Borrar", "Clear")) { _, _ ->
                         val prefs = store(activity)
-                        prefs.edit().remove("crashes").putLong(OFFERED, prefs.getLong(GENERATION, 0L)).apply()
+                        prefs.edit().remove("crashes").putLong(OFFERED, prefs.getLong(GENERATION, 0L)).commit()
                     }.show()
                 onDialog(confirm)
             }

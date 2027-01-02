@@ -16,6 +16,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.util.regex.Pattern
 
 /** Local synthetic technical history on a fresh debug emulator; does not read or write files managed by Folvira. */
 @RunWith(AndroidJUnit4::class)
@@ -39,11 +40,12 @@ class FolviraCrashFlowTest {
     }
     private fun restart() { device.pressHome(); device.waitForIdle(1_000); launch() }
     private fun click(label: String) {
-        val target = device.wait(Until.findObject(By.text(label)), 10_000)
-            ?: device.wait(Until.findObject(By.text(label.uppercase())), 2_000)
-            ?: device.wait(Until.findObject(By.textContains(label)), 2_000)
+        val target = device.wait(Until.findObject(By.text(Pattern.compile("^"+Pattern.quote(label)+"$", Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE))), 15_000)
             ?: throw AssertionError("Missing action: $label")
-        target.click(); device.waitForIdle(1_000)
+        val clickable = if (target.isClickable) target else target.parent
+        check(clickable != null && clickable.isClickable) { "Action not clickable: $label" }
+        clickable.click()
+        device.waitForIdle(1_000)
     }
     private fun has(label: String) = device.wait(Until.hasObject(By.textContains(label)), 15_000)
     private fun snapshot(name: String) { assertTrue(device.takeScreenshot(File(evidence, "$name.png"))) }
@@ -65,6 +67,8 @@ class FolviraCrashFlowTest {
             snapshot(if (firstOffer) "07-crash-offer" else "07-crash-offer-missing")
             assertTrue("A captured synthetic crash must be offered by actual MainActivity after reopen", firstOffer)
             click("Later")
+            assertTrue("Later closes the actual offer", device.wait(Until.gone(By.text("Folvira closed unexpectedly")), 10_000))
+            repeat(20) { if (prefs.getLong("crash_offered_generation", -1L) != 1L) Thread.sleep(250) }
             assertEquals(1L, prefs.getLong("crash_offered_generation", -1L))
             assertTrue(prefs.getString("crashes", "")!!.contains("SyntheticFixture"))
             restart()
@@ -78,6 +82,7 @@ class FolviraCrashFlowTest {
             click("Clear history")
             assertTrue(has("Clear diagnostics only?"))
             click("Clear")
+            repeat(20) { if (prefs.getString("crashes", null) != null) Thread.sleep(250) }
             assertNull("Only diagnostic history removed", prefs.getString("crashes", null))
             restart()
             assertFalse("Cleared history not reoffered", device.wait(Until.hasObject(By.text("Folvira closed unexpectedly")), 5_000))
