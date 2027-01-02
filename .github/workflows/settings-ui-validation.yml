@@ -50,6 +50,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash tools/ci/settings-ui.sh ${{ matrix.font }}
+      - name: Small previews of synthetic screenshots
+        if: always()
+        run: python3 tools/ci/settings-preview.py
       - name: Retain UI evidence only
         if: always()
         uses: actions/upload-artifact@v4

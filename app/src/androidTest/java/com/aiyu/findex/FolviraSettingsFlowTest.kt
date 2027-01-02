@@ -1,6 +1,8 @@
 package com.aiyu.findex
 
 import android.content.Intent
+import android.app.LocaleManager
+import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -109,10 +111,21 @@ class FolviraSettingsFlowTest {
         toTop()
         click("Language")
         click("Español")
+        // On API 33+ locale changes recreate the activity asynchronously. Wait for the
+        // actual per-app locale setting, then enter Settings again through Home.
+        if (Build.VERSION.SDK_INT >= 33) {
+            val localeManager = context.getSystemService(LocaleManager::class.java)
+            var applied = false
+            repeat(30) {
+                val locales = localeManager.applicationLocales
+                if (!locales.isEmpty && locales[0].language == "es") { applied = true; return@repeat }
+                Thread.sleep(500)
+            }
+            assertTrue("Spanish locale actually applied", applied)
+        }
         device.waitForIdle(3_000)
-        // The system recreates the activity for an app-locale change; return from the language page.
-        if (device.hasObject(By.text("Idioma"))) device.pressBack()
-        if (device.hasObject(By.desc("Ajustes"))) openSettings("Ajustes")
+        context.startActivity(intent)
+        openSettings("Ajustes")
         toTop()
         text("Ajustes", false); text("Apariencia")
         snapshot("05-ajustes-es")
