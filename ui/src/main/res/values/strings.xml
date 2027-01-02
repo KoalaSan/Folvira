@@ -288,7 +288,7 @@
     <string name="settings_updates">Updates</string>
     <string name="settings_updates_subtitle">Automatic updates, release channel and checking for a new version</string>
     <string name="settings_auto_update">Automatic updates</string>
-    <string name="settings_auto_update_desc">Check GitHub daily in the background and when Folvira opens</string>
+    <string name="settings_auto_update_desc">Check GitHub daily in the background and when Folvira opens or returns to the foreground</string>
     <string name="updates_title">Updates</string>
     <string name="updates_current">Installed version %1$s</string>
     <string name="settings_channel">Release channel</string>
@@ -304,9 +304,10 @@
     <string name="update_subtitle">%1$s · you are on %2$s</string>
     <string name="update_whats_new">What\'s new</string>
     <string name="update_install">Install</string>
+    <string name="update_now">Update now</string>
     <string name="update_allow_install">Allow installing</string>
     <string name="update_downloading">Downloading… %1$d%%</string>
-    <string name="update_not_now">Not now</string>
+    <string name="update_not_now">Later</string>
     <string name="update_failed">Update failed</string>
     <string name="update_notification_channel_name">App Updates</string>
     <string name="update_notification_title">Update available: %1$s</string>

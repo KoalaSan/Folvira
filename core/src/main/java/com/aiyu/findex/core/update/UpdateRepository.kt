@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -42,6 +44,7 @@ sealed interface UpdateState {
 @Singleton
 class UpdateRepository @Inject constructor(@ApplicationContext private val context: Context) {
     private val downloads = File(context.cacheDir, "updates")
+    private val checkMutex = Mutex()
     private val _state = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val state: StateFlow<UpdateState> = _state.asStateFlow()
 
@@ -49,10 +52,18 @@ class UpdateRepository @Inject constructor(@ApplicationContext private val conte
     private val installed = Version.parse(installedName)
 
     /** [manual] reports "up to date"; the launch check stays silent about it. */
-    suspend fun check(channel: UpdateChannel, manual: Boolean = false) = withContext(Dispatchers.IO) {
-        if (_state.value is UpdateState.Downloading) return@withContext
+    suspend fun check(channel: UpdateChannel, manual: Boolean = false): Unit = withContext(Dispatchers.IO) {
+        if (manual) {
+            checkMutex.withLock { performCheck(channel, true) }
+        } else if (checkMutex.tryLock()) {
+            try { performCheck(channel, false) } finally { checkMutex.unlock() }
+        }
+    }
+
+    private fun performCheck(channel: UpdateChannel, manual: Boolean) {
+        if (_state.value is UpdateState.Downloading || _state.value is UpdateState.Ready) return
         if (manual) _state.value = UpdateState.Checking
-        _state.value = runCatching {
+        val result = runCatching {
             val connection = (URL(Releases.API).openConnection() as HttpURLConnection).apply {
                 setRequestProperty("Accept", "application/vnd.github+json")
                 connectTimeout = 10_000
@@ -67,7 +78,8 @@ class UpdateRepository @Inject constructor(@ApplicationContext private val conte
             } finally {
                 connection.disconnect()
             }
-        }.getOrElse { if (manual) UpdateState.Failed(it.message ?: "The update check failed") else UpdateState.Idle }
+        }.getOrElse { if (manual) UpdateState.Failed(it.message ?: "The update check failed") else return }
+        if (_state.value !is UpdateState.Downloading && _state.value !is UpdateState.Ready) _state.value = result
     }
 
     internal fun parse(body: String): List<Release> {

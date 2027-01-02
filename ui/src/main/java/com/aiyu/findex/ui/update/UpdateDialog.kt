@@ -66,7 +66,7 @@ fun UpdateDialog(state: UpdateState, installed: String, canInstall: Boolean, onI
         confirmButton = {
             if (state !is UpdateState.Downloading) {
                 TextButton(onClick = onInstall) {
-                    Text(stringResource(if (state is UpdateState.Ready && !canInstall) R.string.update_allow_install else R.string.update_install))
+                    Text(stringResource(when { state is UpdateState.Available -> R.string.update_now; state is UpdateState.Ready && !canInstall -> R.string.update_allow_install; else -> R.string.update_install }))
                 }
             }
         },

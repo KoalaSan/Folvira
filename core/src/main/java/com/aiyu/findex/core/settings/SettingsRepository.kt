@@ -14,6 +14,7 @@ import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.ThemeMode
 import com.aiyu.findex.core.update.UpdateChannel
+import com.aiyu.findex.core.update.UpdateSnooze
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -41,6 +42,7 @@ class SettingsRepository @Inject constructor(
         val updateChannel = stringPreferencesKey("update_channel")
         val lastNotifiedUpdateVersion = stringPreferencesKey("last_notified_update_version")
         val dismissedUpdateVersion = stringPreferencesKey("dismissed_update_version")
+        val dismissedUpdateAt = longPreferencesKey("dismissed_update_at")
         val storageHistory = booleanPreferencesKey("storage_history")
         val textWrap = booleanPreferencesKey("text_wrap")
         val analytics = booleanPreferencesKey("analytics")
@@ -84,8 +86,8 @@ class SettingsRepository @Inject constructor(
     }
 
     val lastNotifiedUpdateVersion: Flow<String?> = context.dataStore.data.map { it[Keys.lastNotifiedUpdateVersion] }
-    /** The release the user answered "Not now" to; the global dialog stays quiet until a newer one. */
-    val dismissedUpdateVersion: Flow<String?> = context.dataStore.data.map { it[Keys.dismissedUpdateVersion] }
+    /** Atomically read the version and time so an old permanent dismissal cannot suppress a release. */
+    val updateSnooze: Flow<UpdateSnooze> = context.dataStore.data.map { UpdateSnooze(it[Keys.dismissedUpdateVersion], it[Keys.dismissedUpdateAt] ?: 0L) }
 
     suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.themeMode] = mode.name }
     suspend fun setDynamicColor(enabled: Boolean) = edit { it[Keys.dynamicColor] = enabled }
@@ -97,8 +99,9 @@ class SettingsRepository @Inject constructor(
     suspend fun setUpdateChannel(channel: UpdateChannel) = edit { it[Keys.updateChannel] = channel.name }
     suspend fun setLastNotifiedUpdateVersion(version: String) = edit { it[Keys.lastNotifiedUpdateVersion] = version }
     /** Null forgets the dismissal, e.g. when the user checks for updates by hand. */
-    suspend fun setDismissedUpdateVersion(version: String?) = edit {
-        if (version == null) it.remove(Keys.dismissedUpdateVersion) else it[Keys.dismissedUpdateVersion] = version
+    suspend fun setDismissedUpdateVersion(version: String?, timestamp: Long = System.currentTimeMillis()) = edit {
+        if (version == null) { it.remove(Keys.dismissedUpdateVersion); it.remove(Keys.dismissedUpdateAt) }
+        else { it[Keys.dismissedUpdateVersion] = version; it[Keys.dismissedUpdateAt] = timestamp }
     }
     suspend fun setStorageHistory(enabled: Boolean) = edit { it[Keys.storageHistory] = enabled }
     suspend fun countOpen(now: Long) = edit {

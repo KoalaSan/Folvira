@@ -20,3 +20,5 @@ test -n "$apk" && test -n "$testapk"
 sleep 2
 "${adb_cmd[@]}" shell am instrument -w -r -e class com.aiyu.findex.FolviraSettingsFlowTest "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee reports/settings-ui/instrumentation.txt
 grep -F 'OK (1 test)' reports/settings-ui/instrumentation.txt
+"${adb_cmd[@]}" shell am instrument -w -r -e class com.aiyu.findex.FolviraCrashFlowTest "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee reports/settings-ui/crash-instrumentation.txt
+grep -F 'OK (1 test)' reports/settings-ui/crash-instrumentation.txt

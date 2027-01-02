@@ -52,7 +52,7 @@ class UpdateCheckWorker(
         updateRepo.check(channel, manual = false)
 
         val state = updateRepo.state.value
-        if (state is UpdateState.Available) {
+        if (state is UpdateState.Available && UpdateNoticePolicy.shouldPrompt(state.release.version, settingsRepo.updateSnooze.first(), System.currentTimeMillis())) {
             val versionTag = state.release.name
             val lastNotified = settingsRepo.lastNotifiedUpdateVersion.first()
             if (lastNotified != versionTag && canPostNotification(applicationContext)) {

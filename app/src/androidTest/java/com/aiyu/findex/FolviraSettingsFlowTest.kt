@@ -92,6 +92,7 @@ class FolviraSettingsFlowTest {
         click("GitHub updates")
         text("Automatic updates", false)
         text("Check for updates")
+        snapshot("09-updates")
         device.pressBack()
         click("Report a problem")
         text("Preview", false)

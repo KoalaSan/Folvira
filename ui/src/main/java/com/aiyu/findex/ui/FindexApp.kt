@@ -1,5 +1,13 @@
 package com.aiyu.findex.ui
 
+import android.app.Activity
+import android.app.Dialog
+import android.content.ContextWrapper
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import es.koalasan.suite.report.SuiteReports
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -195,6 +203,29 @@ fun FindexApp(
     val current = settings ?: return // the splash stays up until settings are known
     SideEffect(onReady)
     SideEffect { InAppViewers.enabled = current.builtInViewers }
+    val context = LocalContext.current
+    val reportActivity = remember(context) {
+        var owner = context
+        while (owner is ContextWrapper && owner !is Activity && owner.baseContext !== owner) owner = owner.baseContext
+        owner as? Activity
+    }
+    val crashDialogs = remember { mutableStateListOf<Dialog>() }
+    LifecycleResumeEffect(current.onboardingDone) {
+        if (current.onboardingDone) {
+            reportActivity?.let { activity ->
+                SuiteReports.offerPending(activity, "KoalaSan/Folvira") { dialog ->
+                    crashDialogs.add(dialog)
+                    dialog.setOnDismissListener { crashDialogs.remove(dialog) }
+                }
+            }
+            viewModel.refreshForegroundUpdates()
+        }
+        onPauseOrDispose {
+            // A background/rotation dismissal is not a user's acknowledgement of a crash.
+            crashDialogs.toList().forEach { it.dismiss() }
+            crashDialogs.clear()
+        }
+    }
 
     FindexTheme(darkTheme = current.themeMode.isDark(), dynamicColor = current.dynamicColor, amoled = current.amoled) {
         val snackbarHostState = remember { SnackbarHostState() }
@@ -228,7 +259,7 @@ fun FindexApp(
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-                UpdateDialog(
+                if (current.onboardingDone && crashDialogs.isEmpty()) UpdateDialog(
                     state = updateState,
                     installed = viewModel.installedVersion,
                     canInstall = viewModel.canInstall(),

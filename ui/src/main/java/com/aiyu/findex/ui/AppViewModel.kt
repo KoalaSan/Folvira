@@ -19,6 +19,9 @@ import com.aiyu.findex.core.update.UpdateChannel
 import com.aiyu.findex.core.update.UpdateCheckScheduler
 import com.aiyu.findex.core.update.UpdateRepository
 import com.aiyu.findex.core.update.UpdateState
+import com.aiyu.findex.core.update.UpdateNoticePolicy
+import android.os.SystemClock
+import kotlinx.coroutines.Job
 import com.aiyu.findex.core.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharedFlow
@@ -56,9 +59,12 @@ class AppViewModel @Inject constructor(
 
     val operationResults: SharedFlow<OperationResult> = operationManager.results
 
-    /** The release the user put off with "Not now" is not offered again on every start. */
-    val updateState: StateFlow<UpdateState> = combine(updates.state, settingsRepository.dismissedUpdateVersion) { state, dismissed ->
-        if (state is UpdateState.Available && state.release.name == dismissed) UpdateState.Idle else state
+    private val foregroundClock = MutableStateFlow(System.currentTimeMillis())
+    private var lastForegroundCheck: Long? = null
+    private var foregroundJob: Job? = null
+    /** Snoozes expire by version; the foreground clock also refreshes this decision on resume. */
+    val updateState: StateFlow<UpdateState> = combine(updates.state, settingsRepository.updateSnooze, foregroundClock) { state, snooze, now ->
+        if (state is UpdateState.Available && !UpdateNoticePolicy.shouldPrompt(state.release.version, snooze, now)) UpdateState.Idle else state
     }.stateIn(viewModelScope, SharingStarted.Eagerly, UpdateState.Idle)
     val installedVersion: String get() = updates.installedName
 
@@ -69,11 +75,6 @@ class AppViewModel @Inject constructor(
                 .collect { StorageWidget.refresh(context) }
         }
         viewModelScope.launch { trashRepository.purgeExpired() }
-        // Once per process: the global update dialog appears when this finds a newer release.
-        viewModelScope.launch {
-            val s = settingsRepository.settings.first()
-            if (s.autoUpdate) updates.check(s.updateChannel ?: UpdateChannel.forVersion(updates.installedName))
-        }
         viewModelScope.launch {
             settingsRepository.settings
                 .map { it.autoUpdate }
@@ -91,6 +92,19 @@ class AppViewModel @Inject constructor(
                 .map { it.cleanupReminder }
                 .distinctUntilChanged()
                 .collect { enabled -> cleanupReminderScheduler.sync(enabled) }
+        }
+    }
+
+    /** Check from the actual foreground lifecycle; keep repeated resume events inexpensive. */
+    fun refreshForegroundUpdates() {
+        foregroundClock.value = System.currentTimeMillis()
+        if (foregroundJob?.isActive == true) return
+        foregroundJob = viewModelScope.launch {
+            val s = settingsRepository.settings.first()
+            val now = SystemClock.elapsedRealtime()
+            if (!s.autoUpdate || !s.onboardingDone || !UpdateNoticePolicy.shouldCheck(lastForegroundCheck, now)) return@launch
+            lastForegroundCheck = now
+            updates.check(s.updateChannel ?: UpdateChannel.forVersion(updates.installedName))
         }
     }
 
@@ -140,7 +154,9 @@ class AppViewModel @Inject constructor(
 
     fun dismissUpdate() {
         (updates.state.value as? UpdateState.Available)?.let { offer ->
-            viewModelScope.launch { settingsRepository.setDismissedUpdateVersion(offer.release.name) }
+            val now = System.currentTimeMillis()
+            foregroundClock.value = now
+            viewModelScope.launch { settingsRepository.setDismissedUpdateVersion(UpdateNoticePolicy.key(offer.release.version), now) }
         }
         updates.dismiss()
     }
