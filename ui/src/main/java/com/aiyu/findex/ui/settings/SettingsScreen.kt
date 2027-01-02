@@ -1,25 +1,19 @@
 package com.aiyu.findex.ui.settings
 
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Feedback
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import android.os.Build
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import es.koalasan.suite.report.SuiteReports
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Contrast
@@ -36,31 +30,24 @@ import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.foundation.clickable
-import com.aiyu.findex.core.update.UpdateRepository
-import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material.icons.rounded.Feedback
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,14 +55,13 @@ import androidx.lifecycle.viewModelScope
 import com.aiyu.findex.core.model.ThemeMode
 import com.aiyu.findex.core.settings.AppLocale
 import com.aiyu.findex.core.settings.SettingsRepository
+import com.aiyu.findex.core.update.UpdateRepository
 import com.aiyu.findex.ui.R
-import com.aiyu.findex.ui.components.readableGutter
-import com.aiyu.findex.ui.components.SectionHeader
-import com.aiyu.findex.ui.components.groupedShape
-import com.aiyu.findex.ui.components.SettingItem
+import com.aiyu.findex.ui.components.*
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.theme.isDark
 import dagger.hilt.android.lifecycle.HiltViewModel
+import es.koalasan.suite.report.SuiteReports
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -108,148 +94,94 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val loaded by viewModel.settings.collectAsStateWithLifecycle()
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val appearanceCount = if (dynamicSupported) 4 else 3
-    val currentLanguage = AppLocale.current(LocalContext.current)
     val context = LocalContext.current
+    val currentLanguage = AppLocale.current(context)
+    val app = installedFolvira()
+    val open = rememberFolviraLink()
 
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            MediumFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.nav_settings)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
-                scrollBehavior = scrollBehavior
-            )
-        }
-    ) { padding ->
-        // Nothing until the saved values arrive: drawing defaults first makes switches slide into place.
+    Scaffold(topBar = {
+        TopAppBar(
+            title = { Text(stringResource(R.string.nav_settings)) },
+            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } }
+        )
+    }) { padding ->
         val settings = loaded ?: return@Scaffold
         LazyColumn(
-            contentPadding = PaddingValues(
-                start = readableGutter(), end = readableGutter(),
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Dimens.xxl
-            ),
-            verticalArrangement = Arrangement.spacedBy(Dimens.xxs)
+            contentPadding = PaddingValues(start = readableGutter(), end = readableGutter(),
+                top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + Dimens.xxl),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            item { SectionHeader(stringResource(R.string.settings_appearance)) }
+            item { FolviraHeader(app) }
             item {
-                Surface(shape = groupedShape(0, appearanceCount), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    Column(Modifier.fillMaxWidth().padding(Dimens.lg)) {
-                        Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
-                        Spacer(Modifier.height(Dimens.md))
-                        // Connected button group: one choice, shapes morph on selection.
-                        val options = listOf(
-                            Triple(ThemeMode.SYSTEM, R.string.settings_theme_system, Icons.Rounded.Contrast),
-                            Triple(ThemeMode.LIGHT, R.string.settings_theme_light, Icons.Rounded.LightMode),
-                            Triple(ThemeMode.DARK, R.string.settings_theme_dark, Icons.Rounded.DarkMode)
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                            options.forEachIndexed { index, (mode, label, icon) ->
-                                ToggleButton(
-                                    checked = settings.themeMode == mode,
-                                    onCheckedChange = { viewModel.setTheme(mode) },
-                                    shapes = when (index) {
-                                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                        options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                                    },
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Icon(icon, contentDescription = null, modifier = Modifier.padding(end = Dimens.xs).height(ToggleButtonDefaults.IconSize))
-                                    Text(stringResource(label), maxLines = 1)
-                                }
-                            }
-                        }
+                FolviraSection(stringResource(R.string.settings_appearance)) {
+                    ThemeSelection(settings.themeMode, viewModel::setTheme)
+                    FolviraToggle(stringResource(R.string.settings_amoled), stringResource(R.string.settings_amoled_desc),
+                        Icons.Rounded.NightsStay, settings.amoled, viewModel::setAmoled, enabled = settings.themeMode.isDark())
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        FolviraToggle(stringResource(R.string.settings_dynamic_color), stringResource(R.string.settings_dynamic_color_desc),
+                            Icons.Rounded.Palette, settings.dynamicColor, viewModel::setDynamic)
                     }
+                    FolviraAction(stringResource(R.string.settings_language),
+                        if (currentLanguage.isEmpty()) stringResource(R.string.settings_language_system) else AppLocale.nativeName(currentLanguage),
+                        Icons.Rounded.Language, onOpenLanguage, destination = true)
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.NightsStay, R.string.settings_amoled, R.string.settings_amoled_desc, settings.amoled, viewModel::setAmoled, groupedShape(1, appearanceCount), enabled = settings.themeMode.isDark())
-            }
-            if (dynamicSupported) {
-                item {
-                    SwitchRow(Icons.Rounded.Palette, R.string.settings_dynamic_color, R.string.settings_dynamic_color_desc, settings.dynamicColor, viewModel::setDynamic, groupedShape(2, appearanceCount))
+                FolviraSection(stringResource(R.string.settings_files)) {
+                    FolviraToggle(stringResource(R.string.show_hidden_files), stringResource(R.string.settings_show_hidden_desc), Icons.Rounded.Visibility, settings.showHidden, viewModel::setHidden)
+                    FolviraToggle(stringResource(R.string.settings_grid), stringResource(R.string.settings_grid_desc), Icons.Rounded.GridView, settings.gridView, viewModel::setGrid)
+                    FolviraToggle(stringResource(R.string.settings_builtin_viewers), stringResource(R.string.settings_builtin_viewers_desc), Icons.Rounded.Preview, settings.builtInViewers, viewModel::setBuiltInViewers)
+                    FolviraToggle(stringResource(R.string.settings_delete_permanently), stringResource(R.string.settings_delete_permanently_desc), Icons.Rounded.DeleteForever, settings.deletePermanently, viewModel::setDeletePermanently)
+                    FolviraToggle(stringResource(R.string.settings_storage_history), stringResource(R.string.settings_storage_history_desc), Icons.Rounded.History, settings.storageHistory, viewModel::setStorageHistory)
+                    FolviraToggle(stringResource(R.string.settings_cleanup_reminder), stringResource(R.string.settings_cleanup_reminder_desc), Icons.Rounded.CleaningServices, settings.cleanupReminder, viewModel::setCleanupReminder)
                 }
             }
             item {
-                SettingItem(
-                    headlineContent = { Text(stringResource(R.string.settings_language)) },
-                    supportingContent = {
-                        Text(
-                            if (currentLanguage.isEmpty()) {
-                                stringResource(R.string.settings_language_system)
-                            } else {
-                                AppLocale.nativeName(currentLanguage)
-                            }
-                        )
-                    },
-                    leadingContent = { Icon(Icons.Rounded.Language, null) },
-                    modifier = Modifier.clip(groupedShape(appearanceCount - 1, appearanceCount)).clickable(onClick = onOpenLanguage)
-                )
-            }
-            item { SectionHeader(stringResource(R.string.settings_files)) }
-            item { SwitchRow(Icons.Rounded.Visibility, R.string.show_hidden_files, R.string.settings_show_hidden_desc, settings.showHidden, viewModel::setHidden, groupedShape(0, 6)) }
-            item { SwitchRow(Icons.Rounded.GridView, R.string.settings_grid, R.string.settings_grid_desc, settings.gridView, viewModel::setGrid, groupedShape(1, 6)) }
-            item { SwitchRow(Icons.Rounded.Preview, R.string.settings_builtin_viewers, R.string.settings_builtin_viewers_desc, settings.builtInViewers, viewModel::setBuiltInViewers, groupedShape(2, 6)) }
-            item { SwitchRow(Icons.Rounded.DeleteForever, R.string.settings_delete_permanently, R.string.settings_delete_permanently_desc, settings.deletePermanently, viewModel::setDeletePermanently, groupedShape(3, 6)) }
-            item { SwitchRow(Icons.Rounded.History, R.string.settings_storage_history, R.string.settings_storage_history_desc, settings.storageHistory, viewModel::setStorageHistory, groupedShape(4, 6)) }
-            item { SwitchRow(Icons.Rounded.CleaningServices, R.string.settings_cleanup_reminder, R.string.settings_cleanup_reminder_desc, settings.cleanupReminder, viewModel::setCleanupReminder, groupedShape(5, 6)) }
-            item { SectionHeader(stringResource(R.string.settings_updates)) }
-            item {
-                SettingItem(
-                    headlineContent = { Text(stringResource(R.string.settings_updates)) },
-                    supportingContent = { Text(stringResource(R.string.settings_updates_subtitle)) },
-                    leadingContent = { Icon(Icons.Rounded.SystemUpdate, null) },
-                    modifier = Modifier.clip(groupedShape(0, 1)).clickable(onClick = onOpenUpdates)
-                )
+                FolviraSection(stringResource(R.string.settings_updates)) {
+                    FolviraAction(stringResource(R.string.suite_github_updates), stringResource(R.string.settings_updates_subtitle),
+                        Icons.Rounded.SystemUpdate, onOpenUpdates, destination = true)
+                }
             }
             item {
-                SettingItem(
-                    headlineContent = { Text(stringResource(R.string.report_problem)) },
-                    supportingContent = { Text(stringResource(R.string.report_problem_desc)) },
-                    leadingContent = { Icon(Icons.Rounded.Feedback, null) },
-                    modifier = Modifier.clip(groupedShape(0, 1)).clickable { context.findActivity()?.let { SuiteReports.show(it, "KoalaSan/Folvira") } }
-                )
+                FolviraSection(stringResource(R.string.suite_diagnostics_privacy)) {
+                    FolviraAction(stringResource(R.string.report_problem), stringResource(R.string.report_problem_desc), Icons.Rounded.Feedback,
+                        { context.findActivity()?.let { SuiteReports.show(it, "KoalaSan/Folvira") } })
+                    FolviraAction(stringResource(R.string.suite_privacy_title), stringResource(R.string.suite_privacy_subtitle), Icons.Rounded.PrivacyTip,
+                        { open(FOLVIRA_PRIVACY) })
+                }
             }
-            item { SectionHeader(stringResource(R.string.settings_about)) }
             item {
-                SettingItem(
-                    headlineContent = { Text(stringResource(R.string.about_title)) },
-                    supportingContent = { Text(stringResource(R.string.settings_about_subtitle, viewModel.installedVersion)) },
-                    leadingContent = { Icon(Icons.Rounded.Info, null) },
-                    modifier = Modifier.clip(groupedShape(0, 1)).clickable(onClick = onOpenAbout)
-                )
+                FolviraSection(stringResource(R.string.settings_about)) {
+                    FolviraAction(stringResource(R.string.about_title), stringResource(R.string.suite_about_subtitle, app.version),
+                        Icons.Rounded.Info, onOpenAbout, destination = true)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun SwitchRow(
-    icon: ImageVector,
-    titleRes: Int,
-    descRes: Int,
-    checked: Boolean,
-    onChange: (Boolean) -> Unit,
-    shape: androidx.compose.ui.graphics.Shape,
-    enabled: Boolean = true
-) {
-    // M3 disabled content opacity; the row's container stays solid so the group doesn't break up.
-    val content = Modifier.alpha(if (enabled) 1f else 0.38f)
-    SettingItem(
-        headlineContent = { Text(stringResource(titleRes), content) },
-        supportingContent = { Text(stringResource(descRes), content) },
-        leadingContent = { Icon(icon, null, content) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
-        modifier = Modifier
-            .clip(shape)
-            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
-    )
+private fun ThemeSelection(selected: ThemeMode, select: (ThemeMode) -> Unit) {
+    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceBright) {
+        Column(Modifier.padding(16.dp).selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
+            val choices = listOf(
+                Triple(ThemeMode.SYSTEM, R.string.settings_theme_system, Icons.Rounded.Contrast),
+                Triple(ThemeMode.LIGHT, R.string.settings_theme_light, Icons.Rounded.LightMode),
+                Triple(ThemeMode.DARK, R.string.settings_theme_dark, Icons.Rounded.DarkMode)
+            )
+            for ((mode, title, icon) in choices) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(selected = selected == mode, role = Role.RadioButton, onClick = { select(mode) }),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(icon, null)
+                    Text(stringResource(title), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    RadioButton(selected = selected == mode, onClick = null)
+                }
+            }
+        }
+    }
 }
-
-
 
 // Compose may wrap the Activity when applying the app's selected locale.
 private tailrec fun Context.findActivity(): Activity? = when (this) {

@@ -956,8 +956,8 @@
 
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Análisis y comentarios</string>
-    <string name="settings_analytics">Estadísticas de uso</string>
-    <string name="settings_analytics_desc">Envía qué pantallas y funciones se usan, con una ciudad aproximada. Nunca nombres ni contenido de archivos. Los informes de fallos se envían incluso cuando esto está desactivado.</string>
+    <string name="settings_analytics">Estadísticas de uso (inactivas)</string>
+    <string name="settings_analytics_desc">Folvira no envía estadísticas de uso ni informes automáticos de fallos. Este ajuste antiguo está inactivo.</string>
     <string name="settings_feedback">Enviar comentarios</string>
     <string name="settings_feedback_desc">Califica la app, comparte una idea o informa un problema</string>
     <string name="rate_title">¿Qué te parece Folvira?</string>
