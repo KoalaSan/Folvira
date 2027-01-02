@@ -35,7 +35,7 @@ fi
 curl --proto '=https' --proto-redir '=https' --fail --location --retry 3 \
     'https://github.com/KoalaSan/Folvira/releases/download/v0.1.1/Folvira-0.1.1.apk' -o "$old"
 printf '%s  %s\n' "$old_sha" "$old" | sha256sum --check
-(cd "$candidate" && sha256sum --check SHA256SUMS)
+(cd "$candidate" && sha256sum --check SHA256SUMS.txt)
 python3 - "$candidate" <<'PY'
 import hashlib, json, pathlib, sys, zipfile
 root = pathlib.Path(sys.argv[1])
